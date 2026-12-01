@@ -1,0 +1,194 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1288" viewBox="0 0 1240 1288"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1288" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">08 - How pipelines and notebooks convert, and what is left for a person</text>
+<text x="30" y="68" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#263238">A. Pipeline activities (migration/convert_pipeline.py)</text>
+<rect x="30" y="85" width="250" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="103" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Synapse activity</text>
+<rect x="280" y="85" width="220" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="103" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Fabric activity</text>
+<rect x="500" y="85" width="440" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="508" y="103" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">What the converter does</text>
+<rect x="940" y="85" width="270" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="103" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Manual review line</text>
+<rect x="30" y="118" width="250" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="136" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SynapseNotebook</text>
+<rect x="280" y="118" width="220" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="136" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">TridentNotebook</text>
+<rect x="500" y="118" width="440" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="508" y="136" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">notebookId = the notebook&#x27;s logicalId, workspaceId</text>
+<text x="508" y="153" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">all zeros, parameters kept; the pool reference</text>
+<text x="508" y="170" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">is dropped</text>
+<rect x="940" y="118" width="270" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="136" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">explicit session sizing (Medium);</text>
+<text x="948" y="153" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">notebook not in the mapping: Fail</text>
+<text x="948" y="170" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">placeholder (High)</text>
+<rect x="30" y="185" width="250" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="203" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">ExecutePipeline</text>
+<rect x="280" y="185" width="220" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="203" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">InvokePipeline</text>
+<text x="288" y="220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(InvokeFabricPipeline)</text>
+<rect x="500" y="185" width="440" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="508" y="203" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pipelineId = the child&#x27;s logicalId; connection</text>
+<text x="508" y="220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">placeholder &lt;conn-pipeline-invoke&gt;</text>
+<rect x="940" y="185" width="270" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="203" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">child not in the mapping: Fail</text>
+<text x="948" y="220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">placeholder (High)</text>
+<rect x="30" y="235" width="250" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="253" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SqlPoolStoredProcedure</text>
+<rect x="280" y="235" width="220" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="253" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">SqlServerStoredProcedure</text>
+<rect x="500" y="235" width="440" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="508" y="253" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">runs on the Warehouse of the mapping (wh_sales),</text>
+<text x="508" y="270" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">with artifactId and endpoint placeholders</text>
+<rect x="940" y="235" width="270" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="253" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">always (Medium): deploy the</text>
+<text x="948" y="270" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">rewritten procedure first;</text>
+<text x="948" y="287" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">no target Warehouse: Fail (High)</text>
+<rect x="30" y="302" width="250" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="320" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Copy</text>
+<rect x="280" y="302" width="220" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="320" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Copy</text>
+<rect x="500" y="302" width="440" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="508" y="320" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the datasets are inlined (Fabric pipelines have none);</text>
+<text x="508" y="337" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">each linked service becomes a connection</text>
+<text x="508" y="354" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">placeholder</text>
+<rect x="940" y="302" width="270" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="320" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">staging used; a dataset or</text>
+<text x="948" y="337" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">connection not resolved: Fail</text>
+<rect x="30" y="369" width="250" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="387" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">ForEach, IfCondition,</text>
+<text x="38" y="404" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Until, Switch</text>
+<rect x="280" y="369" width="220" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="387" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the same</text>
+<rect x="500" y="369" width="440" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="508" y="387" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">inner activities converted by the same rules</text>
+<rect x="940" y="369" width="270" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="387" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<rect x="30" y="419" width="250" height="101" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Lookup, SetVariable,</text>
+<text x="38" y="454" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">AppendVariable, Filter, Wait,</text>
+<text x="38" y="471" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Fail, Script, WebActivity,</text>
+<text x="38" y="488" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">GetMetadata, Delete,</text>
+<text x="38" y="505" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">SqlServerStoredProcedure</text>
+<rect x="280" y="419" width="220" height="101" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the same</text>
+<rect x="500" y="419" width="440" height="101" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="508" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">copied as they are</text>
+<rect x="940" y="419" width="270" height="101" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<rect x="30" y="520" width="250" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="538" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">any other type</text>
+<rect x="280" y="520" width="220" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="538" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Fail</text>
+<rect x="500" y="520" width="440" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="508" y="538" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">same name and dependencies: the pipeline imports,</text>
+<text x="508" y="555" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">and a run stops loudly at that point</text>
+<rect x="940" y="520" width="270" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="538" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">always (High): rebuild it, e.g. a</text>
+<text x="948" y="555" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">data flow as a notebook or</text>
+<text x="948" y="572" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Dataflow Gen2</text>
+<text x="30" y="627" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#263238">B. Notebook features (migration/convert_notebook.py)</text>
+<rect x="30" y="644" width="330" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="662" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Synapse notebook feature</text>
+<rect x="360" y="644" width="450" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="368" y="662" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Fabric notebook</text>
+<rect x="810" y="644" width="400" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="818" y="662" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Manual review line</text>
+<rect x="30" y="677" width="330" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="695" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">mssparkutils</text>
+<rect x="360" y="677" width="450" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="368" y="695" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">notebookutils; the import line goes (built into Fabric)</text>
+<rect x="810" y="677" width="400" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="818" y="695" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<rect x="30" y="710" width="330" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="728" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">abfss:// data-lake roots</text>
+<rect x="360" y="710" width="450" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="368" y="728" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">OneLake roots from the paths of mapping.json</text>
+<rect x="810" y="710" width="400" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="818" y="728" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a data-lake path not in the mapping</text>
+<rect x="30" y="743" width="330" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="761" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">%%sql, %%spark, %%sparkr cells</text>
+<rect x="360" y="743" width="450" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="368" y="761" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Spark SQL, Scala, R cells (# MAGIC lines)</text>
+<rect x="810" y="743" width="400" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="818" y="761" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<rect x="30" y="776" width="330" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="794" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">%%pyspark</text>
+<rect x="360" y="776" width="450" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="368" y="794" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">dropped: Python is the default</text>
+<rect x="810" y="776" width="400" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="818" y="794" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<rect x="30" y="809" width="330" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="827" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">%%configure, %run, %pip</text>
+<rect x="360" y="809" width="450" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="368" y="827" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">kept</text>
+<rect x="810" y="809" width="400" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="818" y="827" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">listed for review</text>
+<rect x="30" y="842" width="330" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="860" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">%%csharp and unknown magics</text>
+<rect x="360" y="842" width="450" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="368" y="860" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">kept as # MAGIC comments</text>
+<rect x="810" y="842" width="400" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="818" y="860" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">listed: Fabric has no .NET for Spark</text>
+<rect x="30" y="875" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="893" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">synapsesql connector, getSecret with</text>
+<text x="38" y="910" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a linked service, TokenLibrary</text>
+<rect x="360" y="875" width="450" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="368" y="893" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">kept, with a # MANUAL REVIEW: comment above the cell</text>
+<rect x="810" y="875" width="400" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="818" y="893" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">listed for review (High)</text>
+<rect x="30" y="925" width="330" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="943" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Spark pool settings (a365ComputeOptions)</text>
+<rect x="360" y="925" width="450" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="368" y="943" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">dropped; the default lakehouse lh_silver is set</text>
+<rect x="810" y="925" width="400" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="818" y="943" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<rect x="30" y="958" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="976" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">cells that touch Fabric (spark.,</text>
+<text x="38" y="993" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">notebookutils, OneLake paths)</text>
+<rect x="360" y="958" width="450" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="368" y="976" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">start with # fabric-only, so the local test</text>
+<text x="368" y="993" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">loader skips them</text>
+<rect x="810" y="958" width="400" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="818" y="976" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<text x="30" y="1048" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#263238">C. For this workload: the 4 review lines (review_pipelines.csv, review_notebooks.csv)</text>
+<rect x="30" y="1065" width="210" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1083" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Item</text>
+<rect x="240" y="1065" width="200" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="248" y="1083" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Activity or cell</text>
+<rect x="440" y="1065" width="80" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="448" y="1083" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Effort</text>
+<rect x="520" y="1065" width="690" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="528" y="1083" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Action</text>
+<rect x="30" y="1098" width="210" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1116" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">pl_daily_sales</text>
+<rect x="240" y="1098" width="200" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="248" y="1116" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Load fact sales</text>
+<rect x="440" y="1098" width="80" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="448" y="1116" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Medium</text>
+<rect x="520" y="1098" width="690" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="528" y="1116" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">deploy the rewritten procedure (target/warehouse) before the first run; check its parameters</text>
+<rect x="30" y="1131" width="210" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1149" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">pl_transform_tables</text>
+<rect x="240" y="1131" width="200" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="248" y="1149" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Clean table</text>
+<rect x="440" y="1131" width="80" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="448" y="1149" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Medium</text>
+<rect x="520" y="1131" width="690" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="528" y="1149" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">put the session sizing in the Fabric environment env_spark_medium</text>
+<rect x="30" y="1164" width="210" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1182" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">nb_build_sales_items</text>
+<rect x="240" y="1164" width="200" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="248" y="1182" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">cell 2: %%configure</text>
+<rect x="440" y="1164" width="80" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="448" y="1182" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Medium</text>
+<rect x="520" y="1164" width="690" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="528" y="1182" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">check the sizes against the Fabric capacity, or move them to the environment</text>
+<rect x="30" y="1197" width="210" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1215" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">nb_build_sales_items</text>
+<rect x="240" y="1197" width="200" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="248" y="1215" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">cell 7: synapsesql</text>
+<rect x="440" y="1197" width="80" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="448" y="1215" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">High</text>
+<rect x="520" y="1197" width="690" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="528" y="1215" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">remove the write: wh_sales reads lh_silver.dbo.&lt;table&gt; by a cross-database query</text>
+<text x="30" y="1256.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">target/fabric is the raw converter output, and the tests check that it stays so; the review lines are fixed by a person in a second commit.</text>
+<text x="30" y="1275.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">A Fail placeholder keeps the activity&#x27;s name and dependencies, so the pipeline still imports.</text></svg>

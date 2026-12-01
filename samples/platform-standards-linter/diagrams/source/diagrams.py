@@ -8,6 +8,11 @@ Writes, next to this folder:
     01_governance_loop.svg   written rules, linter and review, findings, shared-code fix, sharper rule
     02_linter_run.svg        the checks the linter runs over a workspace export, with one finding each
     03_review_example.svg    the column-map fix: intraday-only tables skipped before, mapped after
+    04_data_model.svg        the rule catalogue, the export the linter reads, its findings, the column-map tables
+    05_folder_map.svg        every folder and important file, what it is and which step of the loop it serves
+    06_tests.svg             each test module, what it proves and which fake data it uses
+    07_architecture.svg      where each part lives and runs: workspace, export, build pipeline, review, release
+    08_rule_checks.svg       the 6 automated rules: what each check reads, catches, lets through, with examples
 
 Colours, rules and checklist: tools/diagrams/README.md.
 The example findings below hold placeholders such as <GUID>, never a real ID.
@@ -98,6 +103,26 @@ def red_arrow(s, points, label=None, label_at=None, label_anchor="middle"):
     first = len(s.parts)
     s.arrow(points, label=label, label_at=label_at, color=RED, label_anchor=label_anchor)
     s.parts[first] = s.parts[first].replace("url(#arrow)", "url(#arrow_red)")
+
+
+def table_fit(col_widths, rows, size, name):
+    """Print a warning when a table cell text would leave its cell."""
+    for row in rows:
+        for c, (cell, width) in enumerate(zip(row, col_widths)):
+            for line in (cell if isinstance(cell, list) else [cell]):
+                if text_width(line, size, c == 0) > width - 14:
+                    print("WARNING %s: cell too wide: %s" % (name, line))
+
+
+def table(s, x, y, col_widths, rows, name, size=12, row_kinds=None):
+    """svgkit's table, with the fit check first. Returns the height."""
+    table_fit(col_widths, rows, size, name)
+    return s.table(x, y, col_widths, rows, size=size, row_kinds=row_kinds)
+
+
+def heading(s, x, y, text):
+    """A bold section heading, left aligned."""
+    s.text(x, y, [text], size=14, anchor="start", color="#263238", bold_first=True)
 
 
 def finish(s, name, notes):
@@ -300,8 +325,302 @@ def draw_review_example():
         "A table in both drivers (SYS_A AFKO) is mapped once (UNION). Proof: a dry run in a rolled-back transaction, "
         "and test_std_column_map.py."])
 
+# ---------------------------------------------------------------------------
+# 04 Data model
+# ---------------------------------------------------------------------------
+
+def draw_data_model():
+    s = Svg(WIDTH, 1580, "Data model: the rules, the export the linter reads, its findings, the column-map tables")
+
+    # A. The rule catalogue
+    heading(s, 30, 68, "A. The rule catalogue: standards/architecture_rules.md")
+    areas = [["Area", "Prefix", "Rules", "Automated (the linter)", "Review"],
+             ["Layers", "LAY", "5", "LAY-01, LAY-04", "3"],
+             ["Naming", "NAM", "3", "NAM-01", "2"],
+             ["Keys and members", "KEY", "3", "-", "3"],
+             ["History", "HIS", "3", "-", "3"],
+             ["Config and metadata", "CFG", "4", "CFG-02", "3"],
+             ["Quality", "DQ", "3", "DQ-01", "2"],
+             ["Orchestration", "ORC", "4", "-", "4"],
+             ["Deployment", "DEP", "3", "DEP-01", "2"],
+             ["Total", "8 areas", "28", "6 rules", "22"]]
+    table(s, 30, 85, [190, 80, 60, 190, 90], areas, "areas")
+    row_parts = [["Column of a rule row", "What it holds, with an example"],
+                 ["ID", ["area prefix and a number, unique: LAY-01"]],
+                 ["Rule", ["the rule in one sentence: Bronze lands the whole", "source table, with no row filter in the load config"]],
+                 ["Why", ["the reason: a filter chosen for one product hides", "rows from every other product"]],
+                 ["Check", ["automated = the linter checks it on every change;", "review = a person checks it with the review checklist"]]]
+    table(s, 700, 85, [160, 350], row_parts, "rule row")
+    decisions = [["Open decision", "Status"],
+                 ["Calculated tables in models (a DAX date table)", "open"],
+                 ["Uniqueness check per grain (KEY-03): linter or review", "open"]]
+    table(s, 700, 320, [420, 90], decisions, "open decisions")
+
+    # B. What the linter reads and writes
+    heading(s, 30, 460, "B. What the linter reads (one workspace export) and what it writes")
+    s.container(30, 475, 830, 330, "Workspace export (fixtures/workspace_clean and fixtures/workspace_bad are two of them)")
+    inputs = [["File of the export", "What the linter reads", "Rules"],
+              ["fabric/<name>.<Type>/.platform", "folder name and type; metadata.displayName", "NAM-01"],
+              ["fabric/<name>.<Type>/ every file", "every GUID, with its line", "DEP-01"],
+              [["fabric/<model>.SemanticModel/", "definition/**/*.tmdl"], "lines column <name> = <expression>", "LAY-04"],
+              ["config/load_table.csv", ["load_id, source_system, source_table, load_mode,", "row_filter, owner_pipeline, is_active"],
+               ["LAY-01,", "CFG-02"]],
+              ["config/gold_table.csv", "table_name, subject_area, is_active", "DQ-01"],
+              ["config/dq_check.csv", ["check_id, target_table, check_type,", "check_rule, is_active"], "DQ-01"]]
+    table(s, 45, 505, [270, 400, 115], inputs, "inputs")
+    card(s, 930, 530, 280, 200, ["Finding", "one per violation:", "rule_id, file (relative path),", "line (from 1), message",
+                                 "*printed as", "rule ID file:line message,", "then Findings: <count>",
+                                 "exit code 1 on any finding"], kind="ok", size=12)
+    s.arrow([(830, 630), (928, 630)], label="6 checks", label_at=(889, 624))
+
+    # C. Column-map tables
+    heading(s, 30, 850, "C. Column-map tables in sqldb_meta (sql/00_meta_tables.sql), used by the shared procedure")
+    batch = [["meta.load_table", "batch driver"], ["load_id", "key"], ["source_system", "SYS_A, SYS_B"],
+             ["source_table", "KNA1, VBAK, AFKO, ..."], ["load_mode", "FULL, DELTA"],
+             ["row_filter", "must stay empty (LAY-01)"], ["owner_pipeline", "one owner (CFG-02)"], ["is_active", "1 or 0"]]
+    intraday = [["meta.load_table_intraday", "intraday driver"], ["intraday_id", "key"], ["source_system", "SYS_A, SYS_B"],
+                ["source_table", "AFRU, AFKO, ..."], ["interval_minutes", "change capture, minutes"],
+                ["owner_pipeline", "the intraday pipeline"], ["is_active", "1 or 0"]]
+    columns = [["meta.source_column", "source data dictionary"], ["source_system", "key, with the two below"],
+               ["source_table", "AFKO, AFRU, ..."], ["column_name", "AUFNR, RUECK, ..."],
+               ["column_text", "Order number; blank if none"], ["column_position", "order in the table"]]
+    h_batch = table(s, 30, 870, [150, 220], batch, "load_table")
+    h_intra = table(s, 435, 870, [180, 190], intraday, "load_table_intraday")
+    h_cols = table(s, 840, 870, [150, 220], columns, "source_column")
+    proc_y = 870 + h_batch + 45
+    card(s, 330, proc_y, 580, 74, ["meta.usp_build_column_map (the shared procedure)",
+                                   "tables: both drivers, by UNION (before the fix: the batch driver only)",
+                                   "adds a map row for every source column that has none yet"], size=12)
+    s.arrow([(215, 870 + h_batch), (215, proc_y + 37), (328, proc_y + 37)], label="read", label_at=(223, 870 + h_batch + 26),
+            label_anchor="start")
+    s.arrow([(620, 870 + h_intra), (620, proc_y - 2)], label="read since the fix", label_at=(628, 870 + h_intra + 30),
+            label_anchor="start")
+    s.arrow([(1025, 870 + h_cols), (1025, proc_y + 37), (912, proc_y + 37)], label="read", label_at=(1033, 870 + h_cols + 30),
+            label_anchor="start")
+    map_y = proc_y + 74 + 50
+    column_map = [["meta.column_map", "the Silver name of every source column"], ["map_id", "identity"],
+                  [["source_system,", "source_table,", "source_column"], ["unique together: one map row per", "source column"]],
+                  ["destination_column", ["column_text in snake case (Order number ->", "order_number), else lower(column_name)"]],
+                  ["column_position", "order in the Silver view"], ["created_at", "time of the insert (UTC)"]]
+    h_map = table(s, 330, map_y, [170, 410], column_map, "column_map")
+    s.arrow([(620, proc_y + 74), (620, map_y - 2)], label="insert only: never update or delete",
+            label_at=(628, proc_y + 74 + 30), label_anchor="start")
+    card(s, 960, map_y + 60, 250, 70, ["Silver views", "generated from meta.column_map"], kind="existing", size=12)
+    s.arrow([(910, map_y + 95), (958, map_y + 95)])
+    s.h = map_y + h_map + 22
+    finish(s, "04_data_model.svg", [
+        "A: the rules file. B: the inputs and the output of tools/lint_platform.py. C: the tables of the shared-code fix "
+        "(diagram 03); their names come from sql/00_meta_tables.sql."])
+
+
+# ---------------------------------------------------------------------------
+# 05 Folder map
+# ---------------------------------------------------------------------------
+
+def draw_folder_map():
+    s = Svg(WIDTH, 900, "Folder map: what each folder holds and which step of the loop it serves")
+    steps = [(["Written rules", "28 rules, 8 areas"], "new"), (["Linter", "6 automated rules"], "new"),
+             (["Review", "22 review rules"], "actor"), (["Findings", "a decision each"], "ok"),
+             (["Shared-code fix", "additive only"], "new"), (["Sharper rule", "back to step 1"], "new")]
+    x = 30
+    for i, (lines, kind) in enumerate(steps):
+        card(s, x, 62, 170, 56, lines, kind=kind, step=i + 1, size=12)
+        if i:
+            s.arrow([(x - 32, 90), (x - 2, 90)])
+        x += 202
+    rows = [["Folder or file", "What it is", "Serves step"],
+            ["standards/architecture_rules.md",
+             ["28 rules in 8 areas (layers, naming, keys and members, history, config and",
+              "metadata, quality, orchestration, deployment); each rule: ID, rule, why, check"],
+             ["1 the written rules", "6 a sharper rule lands here first"]],
+            ["tools/lint_platform.py", ["the linter: reads a workspace export (Fabric git items plus a config CSV",
+                                        "export); prints rule ID file:line message; exit code 1 on any finding"],
+             "2 the linter"],
+            ["fixtures/workspace_clean/", ["a tiny export with no findings: two notebooks, a pipeline, a semantic",
+                                           "model, three config CSVs"], ["2 the linter (input)", "tests"]],
+            ["fixtures/workspace_bad/", ["the same export with one or two planted violations of each automated",
+                                         "rule; the marker @@HARDCODED_ID@@ stands where the tests plant a GUID"],
+             ["2 the linter (input)", "tests"]],
+            ["reviews/review_checklist.md", ["how a notebook or pipeline is reviewed: writers and schedules, concurrency,",
+                                             "grain and keys, parity, failure handling, shared assets, readability"],
+             "3 the review"],
+            ["reviews/example_review.md", ["a fictitious review of a calendar overwritten nightly by two pipelines,",
+                                           "with evidence, impact and the fix asked per finding"],
+             ["3 the review", "4 the findings"]],
+            ["sql/00_meta_tables.sql", ["the metadata tables of the column-mapping procedure: two driver tables,",
+                                        "the source column catalogue, the column map"], "5 the shared-code fix"],
+            ["sql/sp_build_column_map_before.sql", "the shared procedure before the fix: tables from the batch driver only",
+             "5 the shared-code fix"],
+            ["sql/sp_build_column_map_fixed.sql", ["after the fix: the union of the batch and intraday drivers; insert-only;",
+                                                   "a database guard; a dry run inside a rolled-back transaction"],
+             "5 the shared-code fix"],
+            ["sql/column_map.py", "the procedure's logic in Python, before and after, so the tests can compare the two",
+             ["5 the proof", "tests"]],
+            ["tests/", "pytest, pure Python (no Spark): 5 modules (diagram 06)", "proves steps 2 and 5"],
+            ["diagrams/, diagram.md", ["these pictures and source/diagrams.py (drawn with tools/diagrams/svgkit.py);",
+                                       "diagram.md: the loop as a Mermaid chart"], "reading aid"]]
+    h = table(s, 30, 150, [290, 620, 270], rows, "folder map")
+    s.h = 150 + h + 22
+    finish(s, "05_folder_map.svg", [
+        "Numbers in dark circles = the steps of one turn of the governance loop (diagram 01), in execution order. "
+        "The last column names the step a file serves."])
+
+
+# ---------------------------------------------------------------------------
+# 06 Tests
+# ---------------------------------------------------------------------------
+
+def draw_tests():
+    s = Svg(WIDTH, 800, "Tests: each module, what it proves and the fake data it uses")
+    s.text(195, 70, ["Fake data or fixture"], size=13, bold_first=True)
+    s.text(565, 70, ["Test module (tests/)"], size=13, bold_first=True)
+    s.text(985, 70, ["What it proves"], size=13, bold_first=True)
+    rows = [
+        (["fixtures/ (conftest.py)", "workspace_clean, read in place;", "workspace_bad, copied per test with a",
+          "made-up GUID planted for the marker"],
+         ["test_std_linter_fixtures.py", "the two stored exports"],
+         ["Every planted violation, nothing else", "exact rule ID, file and line; every automated rule is",
+          "planted; the clean export gives none; the stored copy", "holds no real GUID; printed lines and exit codes"]),
+        (["make_workspace (conftest.py)", "a small export written per test into a", "temporary folder; empty config CSVs",
+          "fill the gaps"],
+         ["test_std_linter_rules.py", "each check alone"],
+         ["Each check flags and lets through the right lines", "names and display names; calculated columns versus",
+          "measures and quoted names; spaces-only filters; inactive", "rows; multi-line CSV fields; DQ match without case;",
+          "one owner per system and table"]),
+        (["made-up GUIDs", "built at test time (uuid5), plus", "all-zero placeholders and logicalIds"],
+         ["test_std_guid_rule.py", "DEP-01"],
+         ["Only all-zero placeholders pass", "fully zero, logicalIds, upper case pass; real-looking",
+          "GUIDs and one non-zero early block fail; GUIDs found", "with their line in any item file; config IDs are not",
+          "item IDs"]),
+        (["driver rows in the test", "batch: SYS_A AFKO, AFPO; SYS_B AFKO;", "intraday: SYS_A AFRU, AFKO;",
+          "an existing map for SYS_A AFKO"],
+         ["test_std_column_map.py", "sql/column_map.py and the T-SQL"],
+         ["The fix maps intraday-only tables and only adds", "before the fix the intraday-only table gets no columns,",
+          "after it, it does; existing names are kept; a table in", "both drivers is mapped once; a second run adds nothing;",
+          "the T-SQL reads both drivers, never updates or deletes"]),
+        (["standards/architecture_rules.md", "and the linter's AUTOMATED_RULES", "and CHECKS lists"],
+         ["test_std_rules_catalogue.py", "the rules file and the linter agree"],
+         ["The rules file and the linter agree", "unique rule IDs; 8 areas; the areas table matches the",
+          "rules; every rule has a reason and a check; the", "automated rules are exactly the linter's checks"]),
+    ]
+    y = 90
+    for fixture, module, proves in rows:
+        card(s, 30, y, 330, 104, fixture, kind="existing", size=12)
+        card(s, 420, y, 290, 104, module, size=12)
+        card(s, 770, y, 440, 104, proves, kind="ok", size=12)
+        s.arrow([(360, y + 52), (418, y + 52)])
+        s.arrow([(710, y + 52), (768, y + 52)])
+        y += 122
+    s.text(30, y + 14, ["Run from the repository root (Python 3.8 venv with pytest; pure Python, no Spark):"], size=12.5,
+           anchor="start", color=NOTES_COLOR, bold_first=True)
+    s.text(30, y + 36, [".venv\\Scripts\\python -m pytest samples/platform-standards-linter/tests"], size=12.5,
+           anchor="start", color=NOTES_COLOR)
+    s.h = y + 62
+    finish(s, "06_tests.svg", ["Each row: the fake data on the left is what the test module in the middle reads; "
+                               "the right box is what the module proves."])
+
+
+# ---------------------------------------------------------------------------
+# 07 Architecture
+# ---------------------------------------------------------------------------
+
+def draw_architecture():
+    s = Svg(WIDTH, 600, "Architecture: where each part lives and runs")
+
+    # The rules feed both ways of checking
+    card(s, 370, 60, 840, 56, ["standards/architecture_rules.md",
+                               "28 rules in 8 areas: 6 checked by the linter (automated), 22 by a reviewer (review)"])
+
+    # Where the change starts
+    card(s, 40, 150, 240, 70, ["Engineer", "changes a notebook,", "pipeline or model"], kind="actor", step=1, person=True,
+         size=12)
+    card(s, 40, 270, 240, 70, ["Fabric workspace", "development; items", "synced to git"], kind="existing", size=12)
+    s.db(40, 395, 240, 100, ["sqldb_meta", "metadata database: load,", "Gold and DQ config; the", "shared procedures"],
+         kind="existing", size=12)
+    s.arrow([(160, 220), (160, 268)])
+
+    # The export
+    s.container(350, 240, 260, 280, "Workspace export")
+    badge(s, 350, 240, 2)
+    card(s, 370, 270, 220, 70, ["fabric/", "items in Fabric git format:", ".platform, item files, .tmdl"], kind="existing",
+         size=12)
+    card(s, 370, 410, 220, 80, ["config/", "CSV export of sqldb_meta:", "load_table, gold_table,", "dq_check"],
+         kind="existing", size=12)
+    s.arrow([(280, 305), (368, 305)], label="git sync", label_at=(318, 299))
+    s.arrow([(280, 450), (368, 450)], label="CSV export", label_at=(318, 444))
+
+    # The build pipeline runs the linter
+    s.container(650, 160, 270, 360, "Build pipeline")
+    card(s, 670, 195, 230, 80, ["tools/lint_platform.py", "the 6 automated rules on", "the whole export"], step=3, size=12)
+    s.arrow([(785, 116), (785, 193)], label="6 automated rules", label_at=(793, 140), label_anchor="start")
+    s.arrow([(590, 305), (624, 305), (624, 225), (668, 225)])
+    s.arrow([(590, 450), (638, 450), (638, 255), (668, 255)])
+    s.decision(785, 400, 190, 90, ["Any", "finding?"])
+    s.arrow([(785, 275), (785, 353)])
+    card(s, 670, 545, 230, 44, ["Exit code 1", "the change is blocked"], kind="error", size=12)
+    red_arrow(s, [(785, 445), (785, 543)], label="yes", label_at=(793, 500), label_anchor="start")
+
+    # Review, then release
+    card(s, 970, 360, 240, 80, ["Reviewer", "review_checklist.md;", "writers in other workspaces"], kind="actor", step=4,
+         person=True, size=12)
+    s.arrow([(1090, 116), (1090, 358)], label="22 review rules", label_at=(1098, 240), label_anchor="start")
+    s.arrow([(880, 400), (968, 400)], label="no", label_at=(924, 394))
+    card(s, 970, 500, 240, 70, ["Release pipeline", "to test, then production"], kind="existing", step=5, size=12)
+    s.arrow([(1090, 440), (1090, 498)], label="approved", label_at=(1098, 474), label_anchor="start")
+    s.h = 610
+    finish(s, "07_architecture.svg", [
+        "Numbers in dark circles = the execution order for one change. Dashed frames = what the export holds and what "
+        "the build pipeline runs.",
+        "The build and release pipeline files are not part of this sample: the linter is a plain script with an exit code."])
+
+
+# ---------------------------------------------------------------------------
+# 08 Rule checks
+# ---------------------------------------------------------------------------
+
+def draw_rule_checks():
+    s = Svg(WIDTH, 900, "The 6 automated rules: what each check reads, catches and lets through")
+    rows = [["Rule", "Check (function)", "Reads", "Catches", "Lets through", "Example in fixtures/workspace_bad"],
+            ["NAM-01", "check_item_names", [".platform of every", "item folder"],
+             ["no type prefix (nb_, pl_, sm_, lh_);", "not lowercase snake case;", "nb_ or pl_ without a verb and a",
+              "thing; displayName not the folder"],
+             ["nb_load_sales,", "pl_load_sales_intraday;", "sm_sales, lh_gold: one word", "is enough there"],
+             ["nb_BuildCustomer: not lowercase", "snake case; pl_deliveries: needs", "pl_<verb>_<thing>"]],
+            ["DEP-01", "check_hardcoded_ids", ["every file of every", "item"],
+             ["a GUID that is not an all-zero", "placeholder"],
+             ["logicalIds: zeros plus a", "counter, upper case too;", "IDs in config/ (they", "belong there)"],
+             ["pipeline-content.json:53 of", "pl_load_sales: the ID the tests", "plant for @@HARDCODED_ID@@"]],
+            ["LAY-04", "check_calculated_columns", [".tmdl files of", "semantic models"],
+             ["a line column <name> = <expr>,", "with a quoted or a bare name"],
+             ["measures; source columns", "(no = sign); .tmdl files", "outside a semantic model"],
+             ["fact_sales_order.tmdl:22 margin;", "dim_customer.tmdl:16", "'Customer Label'"]],
+            ["LAY-01", "check_bronze_row_filters", ["config/", "load_table.csv"],
+             ["a row_filter on any row, active", "or not: an inactive row can be", "switched on"],
+             ["blank or spaces-only", "filters"],
+             ["load_table.csv:2 KNA1 (SYS_A):", "LAND1 = 'DE'; line 4 VBAK:", "ERDAT >= '20240101'"]],
+            ["DQ-01", "check_gold_dq_coverage", ["config/gold_table.csv,", "config/dq_check.csv"],
+             ["an active Gold table with no", "active check (names matched", "without case)"],
+             ["inactive Gold tables", "(dim_sales_channel_old)"],
+             ["gold_table.csv:4 fact_delivery:", "no check; line 5 dim_material:", "only an inactive check"]],
+            ["CFG-02", "check_source_owners", ["config/", "load_table.csv"],
+             ["an active source table (per", "source system) with no owner", "pipeline, or with more than one"],
+             ["the same owner on", "several rows; inactive", "rows"],
+             ["load_table.csv:5 VBAP (SYS_A):", "pl_load_sales and", "pl_load_sales_intraday;", "line 8 LIKP: no owner"]]]
+    h = table(s, 30, 60, [80, 190, 160, 270, 210, 270], rows, "rule checks")
+    s.h = 60 + h + 22
+    finish(s, "08_rule_checks.svg", [
+        "Rows in the order lint_workspace runs the checks (its CHECKS list). Every check adds its findings; none stops "
+        "the run.",
+        "Run on the stored bad export, the linter gives 10 findings: every planted one except DEP-01, which only the "
+        "tests plant."])
+
 
 if __name__ == "__main__":
     draw_governance_loop()
     draw_linter_run()
     draw_review_example()
+    draw_data_model()
+    draw_folder_map()
+    draw_tests()
+    draw_architecture()
+    draw_rule_checks()

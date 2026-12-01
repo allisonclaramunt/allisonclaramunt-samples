@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="802" viewBox="0 0 1240 802"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="802" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">How it is tested: each test module, what it proves and the fake data it uses</text>
+<rect x="30" y="60" width="370" height="68.5" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="215.0" y="80.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">conftest.py (repository root)</text>
+<text x="215.0" y="98.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">one local SparkSession (UTC); load_notebook</text>
+<text x="215.0" y="115.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">skips the cells marked # fabric-only</text>
+<rect x="435" y="60" width="370" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="80.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">tests/conftest.py</text>
+<text x="620.0" y="98.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">fixtures: both notebooks, every fake table</text>
+<text x="620.0" y="115.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">by lakehouse.table, the check rows</text>
+<rect x="840" y="60" width="370" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1025.0" y="80.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">dq_sample_helpers.py</text>
+<text x="1025.0" y="98.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">fixed run time 2026-11-28 06:00 UTC, a local</text>
+<text x="1025.0" y="115.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">table reader, make_check</text>
+<text x="30" y="160" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Every test module below uses the three shared files above.</text>
+<text x="30" y="192" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Test module</text>
+<text x="330" y="192" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">What it proves</text>
+<text x="920" y="192" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Fake data it uses</text>
+<rect x="330" y="207" width="530" height="156.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="595.0" y="227.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Each check finds exactly what was planted</text>
+<text x="595.0" y="245.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">the 11 checks give the planted status, failed rows and sample keys</text>
+<text x="595.0" y="262.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">measured values: 104 h, 8 h, 12 rows, 0 rows, 1254.75 of gaps</text>
+<text x="595.0" y="280.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a blank counts as missing; unique_key keeps to its row filter</text>
+<text x="595.0" y="297.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">clean data passes one check of every type</text>
+<text x="595.0" y="315.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">freshness reads the data&#x27;s age, not the refresh time; an empty table fails</text>
+<text x="595.0" y="332.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">reconciliation: 0.5 % and 0.15 % pass company 1000, 0.1 % fails it;</text>
+<text x="595.0" y="350.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a group missing on one side fails</text>
+<rect x="30" y="207" width="240" height="156.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="150.0" y="280.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">test_dq_check_types.py</text>
+<text x="150.0" y="297.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the seven check types</text>
+<rect x="920" y="207" width="290" height="156.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1065.0" y="253.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">data/dq_check.csv</text>
+<text x="1065.0" y="271.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">data/lh_gold/*.csv and</text>
+<text x="1065.0" y="288.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">lh_bronze/billing_totals.csv;</text>
+<text x="1065.0" y="306.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">inline clean tables;</text>
+<text x="1065.0" y="323.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">run time 2026-11-28 06:00 UTC</text>
+<path d="M270,285.0 L328,285.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="275.2" y="267.0" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="299" y="279.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">proves</text>
+<path d="M860,285.0 L918,285.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="868.5" y="267.0" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="889" y="279.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">using</text>
+<rect x="330" y="383.0" width="530" height="156.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="595.0" y="403.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">A broken check becomes error; the rest still run</text>
+<text x="595.0" y="421.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a missing table, a misspelt type, a missing column, a bad config value</text>
+<text x="595.0" y="438.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">become error with the reason; failed_row_count stays NULL, never 0</text>
+<text x="595.0" y="456.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">one result shape; 11 result rows, 7 of them fail</text>
+<text x="595.0" y="473.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">summary: 11 checks, 4 passed, 7 failed; problem_count 7</text>
+<text x="595.0" y="491.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a check with no result counts: check 9 left out gives problem_count 8</text>
+<text x="595.0" y="508.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">quality and freshness groups split; an inactive check is skipped</text>
+<text x="595.0" y="526.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">dim_check: one row per check, stops on a repeated id; own workspace paths</text>
+<rect x="30" y="383.0" width="240" height="156.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="150.0" y="456.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">test_dq_runner.py</text>
+<text x="150.0" y="473.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the check runner</text>
+<rect x="920" y="383.0" width="290" height="156.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1065.0" y="438.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">data/dq_check.csv</text>
+<text x="1065.0" y="456.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">and the fake tables;</text>
+<text x="1065.0" y="473.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">broken check rows 21 to 24</text>
+<text x="1065.0" y="491.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">built with make_check</text>
+<path d="M270,461.0 L328,461.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="275.2" y="443.0" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="299" y="455.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">proves</text>
+<path d="M860,461.0 L918,461.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="868.5" y="443.0" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="889" y="455.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">using</text>
+<rect x="330" y="559.0" width="530" height="103.5" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="595.0" y="579.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Every source read is logged once, with its role</text>
+<text x="595.0" y="597.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">read_with_lineage notes each table it reads</text>
+<text x="595.0" y="614.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a table read twice gives one lineage row</text>
+<text x="595.0" y="632.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">an unknown role is refused before anything is read</text>
+<text x="595.0" y="649.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">the sources_json parameter becomes rows with the table&#x27;s columns</text>
+<rect x="30" y="559.0" width="240" height="103.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="150.0" y="605.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">test_monitoring_lineage.py</text>
+<text x="150.0" y="623.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the lineage helper</text>
+<rect x="920" y="559.0" width="290" height="103.5" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1065.0" y="588.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">inline tables</text>
+<text x="1065.0" y="605.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">lh_silver.vbrp, lh_silver.kna1;</text>
+<text x="1065.0" y="623.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">source lists with the roles</text>
+<text x="1065.0" y="640.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">grain, text, master_data, lookup</text>
+<path d="M270,610.75 L328,610.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="275.2" y="592.75" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="299" y="604.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">proves</text>
+<path d="M860,610.75 L918,610.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="868.5" y="592.75" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="889" y="604.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">using</text>
+<rect x="30" y="692.5" width="1180" height="51.0" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="620.0" y="713.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Run from the repository root</text>
+<text x="620.0" y="730.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">.venv\Scripts\python -m pytest samples/data-quality-monitoring/tests</text>
+<text x="30" y="782" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="769" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="782" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this sample</text>
+<rect x="255.0" y="769" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="277.0" y="782" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="433.9" y="769" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="455.9" y="782" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<rect x="562.4" y="769" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="584.4" y="782" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

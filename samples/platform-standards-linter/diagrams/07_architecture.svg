@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="684" viewBox="0 0 1240 684"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="684" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Architecture: where each part lives and runs</text>
+<rect x="370" y="60" width="840" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="790.0" y="82.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">standards/architecture_rules.md</text>
+<text x="790.0" y="99.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">28 rules in 8 areas: 6 checked by the linter (automated), 22 by a reviewer (review)</text>
+<rect x="40" y="150" width="240" height="70" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.6"/>
+<text x="182.0" y="170.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#4a148c">Engineer</text>
+<text x="182.0" y="187.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4a148c">changes a notebook,</text>
+<text x="182.0" y="204.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4a148c">pipeline or model</text>
+<circle cx="64" cy="176.0" r="7" fill="#ffffff" stroke="#6a1b9a" stroke-width="1.8"/>
+<path d="M52,199.0 Q52,185.0 64,185.0 Q76,185.0 76,199.0 Z" fill="#ffffff" stroke="#6a1b9a" stroke-width="1.8"/>
+<circle cx="43" cy="153" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="43" y="157.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<rect x="40" y="270" width="240" height="70" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="160.0" y="290.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Fabric workspace</text>
+<text x="160.0" y="307.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">development; items</text>
+<text x="160.0" y="324.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">synced to git</text>
+<path d="M40,405 A120.0,10 0 0,1 280,405 L280,485 A120.0,10 0 0,1 40,485 Z" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<path d="M40,405 A120.0,10 0 0,0 280,405" fill="none" stroke="#546e7a" stroke-width="1.6"/>
+<text x="160.0" y="427.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sqldb_meta</text>
+<text x="160.0" y="444.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">metadata database: load,</text>
+<text x="160.0" y="461.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Gold and DQ config; the</text>
+<text x="160.0" y="478.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">shared procedures</text>
+<path d="M160,220 L160,268" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="350" y="240" width="260" height="280" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="364" y="260.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Workspace export</text>
+<circle cx="353" cy="243" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="353" y="247.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<rect x="370" y="270" width="220" height="70" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="480.0" y="290.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">fabric/</text>
+<text x="480.0" y="307.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">items in Fabric git format:</text>
+<text x="480.0" y="324.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">.platform, item files, .tmdl</text>
+<rect x="370" y="410" width="220" height="80" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="480.0" y="427.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">config/</text>
+<text x="480.0" y="444.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">CSV export of sqldb_meta:</text>
+<text x="480.0" y="461.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">load_table, gold_table,</text>
+<text x="480.0" y="478.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">dq_check</text>
+<path d="M280,305 L368,305" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="287.6" y="281" width="60.8" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="318" y="293.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">git sync</text>
+<path d="M280,450 L368,450" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="281.0" y="426" width="74.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="318" y="438.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">CSV export</text>
+<rect x="650" y="160" width="270" height="360" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="664" y="180.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Build pipeline</text>
+<rect x="670" y="195" width="230" height="80" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="785.0" y="220.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">tools/lint_platform.py</text>
+<text x="785.0" y="237.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the 6 automated rules on</text>
+<text x="785.0" y="254.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the whole export</text>
+<circle cx="673" cy="198" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="673" y="202.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<path d="M785,116 L785,193" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="789" y="122" width="120.19999999999999" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="793" y="134.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">6 automated rules</text>
+<path d="M590,305 L624,305 L624,225 L668,225" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M590,450 L638,450 L638,255 L668,255" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polygon points="785,355.0 880.0,400 785,445.0 690.0,400" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="785" y="395.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">Any</text>
+<text x="785" y="411.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">finding?</text>
+<path d="M785,275 L785,353" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="670" y="545" width="230" height="44" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="785.0" y="561.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Exit code 1</text>
+<text x="785.0" y="578.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">the change is blocked</text>
+<defs><marker id="arrow_red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker></defs>
+<path d="M785,445 L785,543" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="789" y="482" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="793" y="494.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">yes</text>
+<rect x="970" y="360" width="240" height="80" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.6"/>
+<text x="1112.0" y="385.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#4a148c">Reviewer</text>
+<text x="1112.0" y="402.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4a148c">review_checklist.md;</text>
+<text x="1112.0" y="419.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#4a148c">writers in other workspaces</text>
+<circle cx="994" cy="391.0" r="7" fill="#ffffff" stroke="#6a1b9a" stroke-width="1.8"/>
+<path d="M982,414.0 Q982,400.0 994,400.0 Q1006,400.0 1006,414.0 Z" fill="#ffffff" stroke="#6a1b9a" stroke-width="1.8"/>
+<circle cx="973" cy="363" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="973" y="367.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<path d="M1090,116 L1090,358" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1094" y="222" width="107.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1098" y="234.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">22 review rules</text>
+<path d="M880,400 L968,400" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="913.4" y="376" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="924" y="388.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<rect x="970" y="500" width="240" height="70" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1090.0" y="529.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Release pipeline</text>
+<text x="1090.0" y="546.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">to test, then production</text>
+<circle cx="973" cy="503" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="973" y="507.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">5</text>
+<path d="M1090,440 L1090,498" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1094" y="456" width="60.8" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1098" y="468.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">approved</text>
+<text x="30" y="614" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Numbers in dark circles = the execution order for one change. Dashed frames = what the export holds and what the build pipeline runs.</text>
+<text x="30" y="632" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">The build and release pipeline files are not part of this sample: the linter is a plain script with an exit code.</text>
+<text x="30" y="664" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="651" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="664" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this sample</text>
+<rect x="255.0" y="651" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="277.0" y="664" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="433.9" y="651" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="455.9" y="664" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="543.5" y="651" width="16" height="16" rx="3" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.6"/>
+<text x="565.5" y="664" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Person</text>
+<polygon points="623.3,650 632.3,659 623.3,668 614.3,659" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="637.3" y="664" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Decision (yes / no)</text></svg>

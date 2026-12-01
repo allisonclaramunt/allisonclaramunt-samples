@@ -1,0 +1,156 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1191" viewBox="0 0 1240 1191"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1191" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">How it is tested: each test module, what it proves and the fake data it uses</text>
+<rect x="30" y="60" width="560" height="68.5" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="310.0" y="80.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">conftest.py (repository root)</text>
+<text x="310.0" y="98.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">one local SparkSession (UTC); load_notebook runs a notebook&#x27;s</text>
+<text x="310.0" y="115.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">local cells and skips the cells marked # fabric-only</text>
+<rect x="650" y="60" width="560" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="930.0" y="80.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">dims_sample_data.py</text>
+<text x="930.0" y="98.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">reads data/*.csv as Silver (text kept, NULL as NULL, valid_from as a date),</text>
+<text x="930.0" y="115.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">loads the library into each notebook as %run does, builds both dimensions once</text>
+<text x="30" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Every test module below uses the two shared files above.</text>
+<text x="30" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Test module</text>
+<text x="330" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">What it proves</text>
+<text x="920" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Fake data it uses</text>
+<rect x="330" y="225" width="530" height="121.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="595.0" y="245.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Keys come from config and never change</text>
+<text x="595.0" y="263.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">KNA1 gives KUNNR; T005 and T005T give LAND1 (MANDT and SPRAS dropped)</text>
+<text x="595.0" y="280.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">several key fields left: the code must be declared (T001L: LGORT)</text>
+<text x="595.0" y="298.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">member key: one per shared code, the same on every run, always above 0</text>
+<text x="595.0" y="315.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a prefix keeps plant 1000 apart: A-1000 and B-1000</text>
+<text x="595.0" y="333.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">leading zeros kept; the CSV equals the SQL seed; the guard stops the template</text>
+<rect x="30" y="225" width="240" height="121.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="150.0" y="271.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">test_dims_keys.py</text>
+<text x="150.0" y="289.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">keys from config, member</text>
+<text x="150.0" y="306.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">and version keys, guard</text>
+<rect x="920" y="225" width="290" height="121.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1065.0" y="263.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">meta_column_map.csv</text>
+<text x="1065.0" y="280.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">and the seed rows in sql/01;</text>
+<text x="1065.0" y="298.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">inline rows: T001L keys,</text>
+<text x="1065.0" y="315.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">plant 1000 in both systems</text>
+<path d="M270,285.5 L328,285.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="275.2" y="267.5" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="299" y="279.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">proves</text>
+<path d="M860,285.5 L918,285.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="868.5" y="267.5" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="889" y="279.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">using</text>
+<rect x="330" y="366.0" width="530" height="121.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="595.0" y="386.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Versions are back to back, with one current version</text>
+<text x="595.0" y="404.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">no gaps or overlaps; a repeated row or an exact duplicate is not a change</text>
+<text x="595.0" y="421.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">blank and NULL are different values; empty input gives no versions</text>
+<text x="595.0" y="439.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a conflicting duplicate fails the checks and stops the load</text>
+<text x="595.0" y="456.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a version back to old values still gets its own version key</text>
+<text x="595.0" y="474.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">the 3 registered SQL checks agree with the notebook and catch a broken copy</text>
+<rect x="30" y="366.0" width="240" height="121.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="150.0" y="412.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">test_dims_scd2.py</text>
+<text x="150.0" y="430.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">SCD Type 2 versions</text>
+<text x="150.0" y="447.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">and the stop checks</text>
+<rect x="920" y="366.0" width="290" height="121.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1065.0" y="404.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">data/*.csv</text>
+<text x="1065.0" y="421.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">both sample dimensions;</text>
+<text x="1065.0" y="439.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">the queries in sql/02;</text>
+<text x="1065.0" y="456.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">inline KUNNR / ORT01 rows</text>
+<path d="M270,426.5 L328,426.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="275.2" y="408.5" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="299" y="420.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">proves</text>
+<path d="M860,426.5 L918,426.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="868.5" y="408.5" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="889" y="420.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">using</text>
+<rect x="330" y="507.0" width="530" height="121.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="595.0" y="527.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">-2 needs evidence from the source; any doubt means -1</text>
+<text x="595.0" y="545.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">optional link: found = its key, blank or NULL = -2, unknown code = -1</text>
+<text x="595.0" y="562.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a mandatory link never gets -2; a confirmed &quot;none&quot; code counts as empty</text>
+<text x="595.0" y="580.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">the code -2 in the source is not a member: it gets -1</text>
+<text x="595.0" y="597.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">both dimensions carry the -1 and -2 rows, valid 1900-01-01 to 9999-12-31</text>
+<text x="595.0" y="615.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">an unknown country only warns: the load goes on</text>
+<rect x="30" y="507.0" width="240" height="121.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="150.0" y="553.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">test_dims_reserved_members.py</text>
+<text x="150.0" y="571.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">-1 Not available versus</text>
+<text x="150.0" y="588.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">-2 Not assigned</text>
+<rect x="920" y="507.0" width="290" height="121.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1065.0" y="545.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">kna1_sys_a.csv</text>
+<text x="1065.0" y="562.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">0000100025 (blank country),</text>
+<text x="1065.0" y="580.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">0000100026 (country XX);</text>
+<text x="1065.0" y="597.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">inline countries AT, DE, -1, -2</text>
+<path d="M270,567.5 L328,567.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="275.2" y="549.5" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="299" y="561.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">proves</text>
+<path d="M860,567.5 L918,567.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="868.5" y="549.5" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="889" y="561.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">using</text>
+<rect x="330" y="648.0" width="530" height="121.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="595.0" y="668.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">SYS_A wins, SYS_B fills empty fields, version by version</text>
+<text x="595.0" y="686.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">RO keeps RON (SYS_B: ROL); the SYS_B name never replaces the SYS_A name</text>
+<text x="595.0" y="703.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">FR gets EUR from SYS_B; customer 0000100027 gets its name and city</text>
+<text x="595.0" y="721.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">SYS_B fills only from the day it has the value (VAT number from 2021-06-01)</text>
+<text x="595.0" y="738.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a code in one system keeps that row (CH, 0000100031); fills counted per field</text>
+<text x="595.0" y="756.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">MANDT and KUNNR are never filled; an empty SYS_B changes nothing</text>
+<rect x="30" y="648.0" width="240" height="121.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="150.0" y="694.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">test_dims_harmonise.py</text>
+<text x="150.0" y="712.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">two systems, harmonised</text>
+<text x="150.0" y="729.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">field by field</text>
+<rect x="920" y="648.0" width="290" height="121.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1065.0" y="686.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">t005_*.csv, kna1_*.csv</text>
+<text x="1065.0" y="703.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">FR, RO, CH, 0000100023,</text>
+<text x="1065.0" y="721.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">0000100027, 0000100031;</text>
+<text x="1065.0" y="738.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">inline: AT, an empty SYS_B</text>
+<path d="M270,708.5 L328,708.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="275.2" y="690.5" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="299" y="702.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">proves</text>
+<path d="M860,708.5 L918,708.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="868.5" y="690.5" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="889" y="702.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">using</text>
+<rect x="330" y="789.0" width="530" height="121.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="595.0" y="809.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Filled first, then E &gt; D &gt; local, then SYS_A before SYS_B</text>
+<text x="595.0" y="827.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">AT: Austria before Österreich; CH: Schweiz before Suisse</text>
+<text x="595.0" y="844.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">ES: España beats a blank English text; PT: German beats a NULL</text>
+<text x="595.0" y="862.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">DE: English from SYS_B beats German from SYS_A; RO: SYS_A wins</text>
+<text x="595.0" y="879.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">two local languages: the lower code wins (BE: FR before NL)</text>
+<text x="595.0" y="897.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">the sample names: Austria, Switzerland, Germany, España, France, Romania</text>
+<rect x="30" y="789.0" width="240" height="121.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="150.0" y="844.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">test_dims_language.py</text>
+<text x="150.0" y="862.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">which text a member gets</text>
+<rect x="920" y="789.0" width="290" height="121.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1065.0" y="827.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">t005t.csv</text>
+<text x="1065.0" y="844.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">the sample country names;</text>
+<text x="1065.0" y="862.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">inline text candidates for</text>
+<text x="1065.0" y="879.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">AT, CH, ES, PT, DE, RO, BE</text>
+<path d="M270,849.5 L328,849.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="275.2" y="831.5" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="299" y="843.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">proves</text>
+<path d="M860,849.5 L918,849.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="868.5" y="831.5" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="889" y="843.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">using</text>
+<rect x="330" y="930.0" width="530" height="121.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="595.0" y="950.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Versions are cut where the master or the text changes</text>
+<text x="595.0" y="968.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">cuts where either timeline starts; slices that end up the same merge again</text>
+<text x="595.0" y="985.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a text loaded once adds no cut; a text with no master row is dropped</text>
+<text x="595.0" y="1003.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a member without a text keeps its versions</text>
+<text x="595.0" y="1020.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">CZ: Czech Republic until 2022-06-30, then Czechia</text>
+<text x="595.0" y="1038.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">HR: a currency change keeps Croatia; CH: texts loaded in 2022 add no version</text>
+<rect x="30" y="930.0" width="240" height="121.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="150.0" y="976.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">test_dims_time_slices.py</text>
+<text x="150.0" y="994.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">master and text history</text>
+<text x="150.0" y="1011.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">on one timeline</text>
+<rect x="920" y="930.0" width="290" height="121.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1065.0" y="968.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">t005_*.csv, t005t.csv</text>
+<text x="1065.0" y="985.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">CZ, HR and CH in the</text>
+<text x="1065.0" y="1003.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">sample dimension; inline</text>
+<text x="1065.0" y="1020.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">master and text rows (XY, ZZ)</text>
+<path d="M270,990.5 L328,990.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="275.2" y="972.5" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="299" y="984.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">proves</text>
+<path d="M860,990.5 L918,990.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="868.5" y="972.5" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="889" y="984.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">using</text>
+<rect x="30" y="1081.0" width="1180" height="51.0" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="620.0" y="1101.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Run from the repository root</text>
+<text x="620.0" y="1119.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">.venv\Scripts\python -m pytest samples/conformed-dimensions-scd2/tests</text>
+<text x="30" y="1171" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1158" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1171" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this sample</text>
+<rect x="255.0" y="1158" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="277.0" y="1171" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="433.9" y="1158" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="455.9" y="1171" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<rect x="562.4" y="1158" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="584.4" y="1171" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

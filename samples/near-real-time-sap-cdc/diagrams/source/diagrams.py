@@ -3,6 +3,17 @@
     python samples/near-real-time-sap-cdc/diagrams/source/diagrams.py
     python tools/diagrams/render_png.py samples/near-real-time-sap-cdc/diagrams/*.svg
 
+Writes, next to this folder:
+    00_at_a_glance.svg   the whole pattern in one picture
+    01_architecture.svg  the layers, the config database, the pipeline and the run log
+    02_cycle.svg         one run of pl_cycle_intraday, step by step
+    03_freshness.svg     how the freshness statistics are computed
+    04_data_model.svg    every table and view, their columns and how they relate
+    05_folder_map.svg    every folder and file, and when it is used
+    06_tests.svg         each test module, what it proves and the fake data it uses
+    07_change_gate.svg   the Silver and the Gold change gate in detail
+    08_gold_hours.svg    how Gold computes the hours, reversals included, on the sample data
+
 Colours, rules and the checklist: tools/diagrams/README.md.
 """
 import sys
@@ -10,7 +21,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[4] / "tools" / "diagrams"))
 
-from svgkit import FONT, Svg  # noqa: E402
+from html import escape  # noqa: E402
+
+from svgkit import FONT, STYLE, Svg  # noqa: E402
 
 OUT = Path(__file__).resolve().parents[1]
 WIDTH = 1240
@@ -241,8 +254,661 @@ def draw_freshness():
     s.save(str(OUT / "03_freshness.svg"), auto_legend=True)
 
 
+# ------------------------------------------------------------------ helpers of the newer diagrams
+
+def text_width(text, size, bold):
+    """Rough width of a text in pixels, a little generous on purpose. Example: text_width("main", 12.5, True) -> 30."""
+    return len(text) * size * (0.6 if bold else 0.55)
+
+
+def warn_wide(text, width, size, bold, name):
+    """Print a warning when a text is wider than the room it has."""
+    if text_width(text, size, bold) > width:
+        print("WARNING %s: too wide: %s" % (name, text))
+
+
+def text_line(s, x, y, text, size=12, weight=400, color="#263238", anchor="start"):
+    """One line of text, left aligned by default."""
+    s.parts.append(
+        f'<text x="{x}" y="{y}" text-anchor="{anchor}" font-family="{FONT}" font-size="{size}" '
+        f'font-weight="{weight}" fill="{color}">{escape(text)}</text>')
+
+
+def card(s, x, y, w, h, lines, kind="new", size=12, step=None):
+    """A box whose first line (the item's name) is bold; a line that starts with '*' is bold too.
+    step = a number in a dark circle on the top-left corner (execution order)."""
+    s.box(x, y, w, h, [], kind=kind)
+    _, _, color = STYLE[kind]
+    line_h = size + 5
+    top = y + (h - len(lines) * line_h) / 2 + size - 1
+    for i, line in enumerate(lines):
+        bold = i == 0 or line.startswith("*")
+        text = line.lstrip("*")
+        text_line(s, x + w / 2, top + i * line_h, text, size, 700 if bold else 400, color, "middle")
+        warn_wide(text, w - 14, size, bold, lines[0])
+    if len(lines) * line_h > h - 8:
+        print("WARNING %s: too many lines for the height" % lines[0])
+    if step is not None:
+        badge(s, x, y, step)
+    return (x, y, w, h)
+
+
+def badge(s, x, y, number):
+    """The step number in a dark circle, on the top-left corner of a box."""
+    s.parts.append(f'<circle cx="{x + 3}" cy="{y + 3}" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>')
+    text_line(s, x + 3, y + 7.5, str(number), 12, 700, "#ffffff", "middle")
+
+
+def list_card(s, x, y, w, h, title, items, kind="ok", size=12):
+    """A box with a bold title and left-aligned lines; a line that starts with '- ' gets a bullet,
+    any other line continues the bullet above it."""
+    s.box(x, y, w, h, [], kind=kind)
+    _, _, color = STYLE[kind]
+    line_h = size + 5.5
+    top = y + (h - (1 + len(items)) * line_h) / 2 + size
+    text_line(s, x + 14, top, title, size + 0.5, 700, color)
+    warn_wide(title, w - 28, size + 0.5, True, title)
+    for i, item in enumerate(items):
+        base = top + (i + 1) * line_h
+        if item.startswith("- "):
+            text_line(s, x + 16, base, "•", size, 700, color)
+            item = item[2:]
+        text_line(s, x + 28, base, item.strip(), size, 400, color)
+        warn_wide(item.strip(), w - 40, size, False, title)
+    return (x, y, w, h)
+
+
+def entity(s, x, y, w, name, purpose, columns, kind="new", name_w=130, size=12):
+    """A table drawn as a box: its exact name (bold), what it is for, a rule, then one line per column.
+    columns = list of (column name, what it holds)."""
+    line_h = size + 6
+    rule_y = y + 8 + size + len(purpose) * line_h + 9
+    h = rule_y - y + 4 + size + (len(columns) - 1) * line_h + 10
+    s.box(x, y, w, h, [], kind=kind)
+    _, stroke, color = STYLE[kind]
+    top = y + 8 + size
+    text_line(s, x + w / 2, top, name, size + 0.5, 700, color, "middle")
+    warn_wide(name, w - 14, size + 0.5, True, name)
+    for i, line in enumerate(purpose):
+        text_line(s, x + w / 2, top + (i + 1) * line_h, line, size, 400, color, "middle")
+        warn_wide(line, w - 14, size, False, name)
+    s.parts.append(f'<line x1="{x + 8}" y1="{rule_y}" x2="{x + w - 8}" y2="{rule_y}" stroke="{stroke}" '
+                   f'stroke-width="1"/>')
+    for j, (column, note) in enumerate(columns):
+        base = rule_y + 4 + size + j * line_h
+        text_line(s, x + 12, base, column, size, 600, color)
+        text_line(s, x + 12 + name_w, base, note, size, 400, color)
+        warn_wide(column, name_w - 6, size, True, name)
+        warn_wide(note, w - 24 - name_w, size, False, name)
+    return (x, y, w, h)
+
+
+FOLDER_COLUMNS = (16, 340, 880)  # x offsets inside a folder box: name, what it is, when it is used
+
+
+def folder_box(s, x, y, w, folder, purpose, rows, kind="new"):
+    """One folder: its name and purpose, then one line per file: name, what it is, when it is used.
+    Returns the height of the box."""
+    line_h = 21
+    head = 32
+    h = head + len(rows) * line_h + 8
+    s.box(x, y, w, h, [], kind=kind)
+    _, stroke, color = STYLE[kind]
+    text_line(s, x + 16, y + 22, folder, 13.5, 700, color)
+    text_line(s, x + 16 + text_width(folder, 13.5, True) + 10, y + 22, purpose, 12.5, 400, color)
+    s.parts.append(f'<line x1="{x + 8}" y1="{y + head}" x2="{x + w - 8}" y2="{y + head}" stroke="{stroke}" '
+                   f'stroke-width="1"/>')
+    widths = (FOLDER_COLUMNS[1] - FOLDER_COLUMNS[0] - 10, FOLDER_COLUMNS[2] - FOLDER_COLUMNS[1] - 10,
+              w - FOLDER_COLUMNS[2] - 10)
+    for i, row in enumerate(rows):
+        base = y + head + 16 + i * line_h
+        for c, cell in enumerate(row):
+            text_line(s, x + FOLDER_COLUMNS[c], base, cell, 12, 600 if c == 0 else 400, color)
+            warn_wide(cell, widths[c], 12, c == 0, folder)
+    return h
+
+
+def save_with_notes(s, name, notes, height):
+    """Set the height, write the note lines above the legend, save."""
+    s.h = int(height)
+    y = s.h + 4
+    for line in notes:
+        note(s, 30, y, [line], size=12)
+        y += 18
+    s.h = int(y - 6)
+    s.save(str(OUT / name), auto_legend=True)
+
+
+# ------------------------------------------------------------------ 00 at a glance
+
+def draw_at_a_glance():
+    s = Svg(WIDTH, 560, "At a glance: SAP changes reach the report through a gate at every layer")
+    cy = 155
+    card(s, 30, 110, 125, 90, ["SAP tables", "AFRU, AFKO,", "AFPO, AFVC,", "AFVV, CRHD"], kind="existing")
+    s.arrow([(155, cy), (178, cy)])
+    s.db(180, 103, 130, 104, ["Bronze", "mirrored database", "fed by change", "data capture"], kind="existing", size=12)
+    s.container(325, 52, 710, 515, "pl_cycle_intraday: every 12 minutes, one run at a time")
+
+    s.decision(420, cy, 150, 110, ["1. Bronze", "version moved?"])
+    s.arrow([(310, cy), (343, cy)])
+    card(s, 520, 110, 140, 90, ["lh_silver", "2. refresh the", "rename-only view"])
+    s.arrow([(495, cy), (518, cy)], label="yes", label_at=(507, cy - 2))
+    s.decision(760, cy, 150, 110, ["3. Silver changed", "since last Gold?"])
+    s.arrow([(660, cy), (683, cy)])
+    card(s, 860, 110, 160, 90, ["lh_gold", "4. rebuild", "fact_workcentre_day"])
+    s.arrow([(835, cy), (858, cy)], label="yes", label_at=(847, cy - 2))
+    card(s, 1055, 110, 155, 90, ["sm_production_hours", "Direct Lake model", "and the report"], kind="ok")
+    s.arrow([(1020, cy), (1053, cy)])
+
+    # The "no" ways: log a skip
+    card(s, 345, 250, 150, 62, ["Logs skipped", "no Bronze change;", "failed if unreadable"])
+    s.arrow([(420, 210), (420, 248)], label="no", label_at=(428, 233), label_anchor="start")
+    card(s, 685, 250, 150, 62, ["Logs skipped", "no Silver change"])
+    s.arrow([(760, 210), (760, 248)], label="no", label_at=(768, 233), label_anchor="start")
+
+    # Every object writes one log row
+    s.db(345, 345, 675, 66, ["meta.run_log", "one row per object and cycle: refreshed, skipped or failed, with the real reason"],
+         kind="changed", size=12)
+    s.arrow([(420, 312), (420, 343)])
+    s.arrow([(760, 312), (760, 343)])
+    s.arrow([(590, 200), (590, 343)], label=["refreshed", "or failed"], label_at=(598, 268), label_anchor="start")
+    s.arrow([(940, 200), (940, 343)], label=["refreshed", "or failed"], label_at=(948, 268), label_anchor="start")
+
+    # One health gate closes the run
+    s.decision(682, 495, 270, 96, ["5. every object reported,", "none failed?"])
+    s.arrow([(682, 411), (682, 445)])
+    card(s, 845, 465, 170, 60, ["Run succeeded", "green"], kind="ok")
+    s.arrow([(817, 495), (843, 495)], label="yes", label_at=(830, 489))
+    card(s, 345, 460, 165, 70, ["Run failed", "names each table", "and its reason"], kind="error")
+    s.arrow([(547, 495), (512, 495)], label="no", label_at=(530, 489), color=RED)
+
+    save_with_notes(s, "00_at_a_glance.svg", [
+        "Numbers 1 to 5 are the execution order; 1 and 2 run once per table, 4 tables at a time. "
+        "Dashed frame = what pl_cycle_intraday runs.",
+        "A quiet cycle costs a lookup, not a Spark job. A failed table is logged and the run goes on; "
+        "only step 5 turns the run red."], 585)
+
+
+# ------------------------------------------------------------------ 04 data model
+
+def draw_data_model():
+    s = Svg(WIDTH, 1330, "Data model: the driver table, the run log, the layers and the model")
+
+    # Panel A: sqldb_meta
+    panel(s, 30, 52, 1180, 500, "sqldb_meta: config, run log and the views the pipeline reads (sql/01 to 03)")
+    load_table = entity(s, 45, 85, 420, "meta.load_table", [
+        "one row per SAP table and Silver view; unique:", "load_group + source_system + sap_table"], [
+        ("load_table_id", "identity key"),
+        ("load_group", "production_hours_intraday"),
+        ("source_system", "SYS_A"),
+        ("sap_table", "AFRU ... CRHD (6 rows)"),
+        ("key_columns", "MANDT,RUECK,RMZHL for AFRU"),
+        ("silver_view", "sap.afru: the view it feeds"),
+        ("load_type", "INIT or INCREMENTAL"),
+        ("status", "Running, Loaded, Error or NULL"),
+        ("status_reason", "text of the last status"),
+        ("bronze_version", "Bronze version last stored"),
+        ("silver_version_consumed", "Bronze version Silver read last"),
+        ("silver_refreshed_at", "when Silver was last refreshed"),
+        ("updated_at", "last change of the row (UTC)"),
+    ], name_w=180)
+    column_map = entity(s, 545, 85, 280, "meta.column_map", [
+        "the rename list behind", "every Silver view"], [
+        ("sap_table", "key part 1: AFRU"),
+        ("column_order", "position in the view"),
+        ("source_column", "key part 2: RUECK"),
+        ("silver_column", "confirmation_number"),
+    ], name_w=110)
+    s.arrow([(545, 170), (467, 170)], label="sap_table", label_at=(506, 170))
+    run_log = entity(s, 865, 85, 330, "meta.run_log", [
+        "append-only: one row per object", "and cycle, never updated"], [
+        ("run_log_id", "identity key"),
+        ("cycle_id", "the pipeline run ID"),
+        ("load_group", "production_hours_intraday"),
+        ("object_name", "a Silver view or the Gold fact"),
+        ("status", "refreshed, skipped or failed"),
+        ("reason", "e.g. no Bronze change"),
+        ("source_marker", "Bronze version or Silver time"),
+        ("logged_at", "when it was written (UTC)"),
+    ], kind="changed", name_w=110)
+    s.arrow([(865, 285), (467, 285)], label="object_name = silver_view", label_at=(666, 285))
+
+    # The views
+    vy = 440
+    card(s, 45, vy, 420, 90, ["meta.v_cycle_tables", "step 1: sap_table, silver_view and",
+                              "silver_version_consumed (-1 when never);", "leaves out the INIT + Running tables"], size=12)
+    s.arrow([(255, load_table[1] + load_table[3]), (255, vy - 2)])
+    card(s, 545, vy, 280, 90, ["meta.v_gold_gate", "step 4: source_marker, last_marker",
+                               "and input_changed (0 or 1)", "per load group (see 07)"], size=12)
+    s.arrow([(467, 372), (685, 372), (685, vy - 2)], label="silver_refreshed_at", label_at=(570, 372))
+    s.arrow([(940, run_log[1] + run_log[3]), (940, 405), (760, 405), (760, vy - 2)],
+            label="Gold rows, refreshed", label_at=(850, 405))
+    card(s, 865, vy, 330, 90, ["meta.v_gold_refresh_gaps", "+ v_freshness_summary, v_freshness_breaches:",
+                               "gaps between Gold refreshes (24 hours),", "median, max, windows over 20 minutes"],
+         size=12)
+    s.arrow([(1110, run_log[1] + run_log[3]), (1110, vy - 2)])
+
+    # Panel B: the lakehouses and the model
+    py = 590
+    panel(s, 30, py, 1180, 720, "Lakehouses and the model: from Bronze to the report")
+    s.db(45, py + 40, 230, 160, ["Bronze: mirrored tables", "AFRU, AFKO, AFPO, AFVC,", "AFVV, CRHD: every SAP",
+                                 "column, upsert by key;", "Silver reads them through", "shortcuts: no copy"],
+         kind="existing", size=12)
+    afru = entity(s, 300, py + 40, 320, "lh_silver.sap.afru", [
+        "rename-only view of AFRU, from the", "meta.column_map rows (04_silver_mlv.sql)"], [
+        ("confirmation_number", "RUECK, key part 1"),
+        ("confirmation_counter", "RMZHL, key part 2"),
+        ("order_number", "AUFNR"),
+        ("operation_number", "VORNR"),
+        ("work_centre", "ARBPL"),
+        ("plant", "WERKS"),
+        ("actual_work", "ISM01"),
+        ("actual_work_unit", "ILE01: H or MIN"),
+        ("posting_date", "BUDAT: counts here"),
+        ("entry_date", "ERSDA: not used"),
+        ("reversal_flag", "STOKZ: not used"),
+        ("reversed_counter", "STZHL: set = reversal"),
+    ], name_w=160)
+    s.arrow([(275, py + 120), (298, py + 120)])
+    operations = entity(s, 645, py + 40, 315, "lh_silver.sap.operations", [
+        "stands in for the Silver join of", "AFKO, AFVC, AFVV and CRHD"], [
+        ("order_number", "AUFNR"),
+        ("operation_number", "VORNR"),
+        ("work_centre", "ARBPL"),
+        ("plant", "WERKS"),
+        ("standard_value", "AFVV.VGW03"),
+        ("standard_value_unit", "AFVV.VGE03"),
+        ("operation_quantity", "AFVV.MGVRG"),
+        ("base_quantity", "BMSCH: 0 read as 1"),
+        ("scheduled_start_date", "FSAVD: plan day"),
+    ], name_w=160)
+    targets = entity(s, 985, py + 40, 210, "workcentre_targets", [
+        "in lh_bronze.data_exchange,", "landed raw from the workbook"], [
+        ("Plant", "PL01"),
+        ("WorkCentre", "ASM01"),
+        ("Mon ... Sun", "hours; blank"),
+        ("", "= no target"),
+    ], name_w=85)
+
+    # Gold fact, the dimensions and the model
+    fy = py + 400
+    fact = entity(s, 645, fy, 550, "lh_gold.gold.fact_workcentre_day", [
+        "one row per production day x plant x work centre that has actual or planned hours"], [
+        ("production_day", "posting day, or scheduled start day for the plan"),
+        ("plant", "PL01"),
+        ("work_centre", "ASM01"),
+        ("work_centre_key", "plant|work_centre: PL01|ASM01"),
+        ("actual_hours", "confirmed hours; reversals count negative"),
+        ("planned_hours", "standard value x quantity / base quantity"),
+        ("target_hours", "for the day's weekday; 0 when there is none"),
+    ], name_w=140)
+    s.arrow([(460, afru[1] + afru[3]), (460, fy - 25), (700, fy - 25), (700, fy - 2)],
+            label="actual hours", label_at=(560, fy - 25))
+    s.arrow([(800, operations[1] + operations[3]), (800, fy - 2)], label="planned hours",
+            label_at=(810, fy - 18), label_anchor="start")
+    s.arrow([(1090, targets[1] + targets[3]), (1090, fy - 2)], label="target hours",
+            label_at=(1100, fy - 18), label_anchor="start")
+    dim_date = entity(s, 45, fy, 330, "gold.dim_date", ["one row per calendar day (not built here)"], [
+        ("date", "key"),
+        ("year", "2026"),
+        ("month_name", "sorted by month_number"),
+        ("month_number", "hidden"),
+        ("weekday", "Mon ... Sun"),
+    ], kind="existing", name_w=115)
+    dim_wc = entity(s, 45, fy + 165, 330, "gold.dim_work_centre", ["one row per plant and work centre (not built here)"], [
+        ("work_centre_key", "key, hidden: PL01|ASM01"),
+        ("plant", "PL01"),
+        ("work_centre", "ASM01"),
+        ("work_centre_name", "the readable name"),
+    ], kind="existing", name_w=125)
+    s.arrow([(645, fy + 60), (377, fy + 60)], label="production_day = date", label_at=(511, fy + 60))
+    s.arrow([(645, fy + 175), (510, fy + 175), (510, fy + 215), (377, fy + 215)],
+            label="work_centre_key", label_at=(578, fy + 175))
+    card(s, 645, fact[1] + fact[3] + 22, 550, 72, [
+        "sm_production_hours", "Direct Lake model on the fact and the two dimensions; Actual Hours, Planned Hours",
+        "and Actual vs Plan % = DIVIDE (blank when nothing was planned)"], size=12)
+    s.arrow([(920, fact[1] + fact[3]), (920, fact[1] + fact[3] + 20)])
+
+    save_with_notes(s, "04_data_model.svg", [
+        "Grey panels = where the tables live. Bold column = column name; next to it, what it holds and the SAP field "
+        "(AFRU, AFVV) it comes from.",
+        "Arrows between tables = how they relate (the column they share); arrows into Gold = what each source adds."],
+        1326)
+
+
+# ------------------------------------------------------------------ 05 folder map
+
+def draw_folder_map():
+    s = Svg(WIDTH, 1100, "Folder map: every folder and file, and when it is used")
+    phases = [
+        (["Set-up, once", "sql/01 to 03 in sqldb_meta"], "new"),
+        (["Every 12 minutes", "pl_cycle_intraday: steps 1 to 8"], "new"),
+        (["Any time", "freshness views, model, report"], "new"),
+        (["On a laptop", "pytest with the data/ files"], "new"),
+    ]
+    for i, (lines, kind) in enumerate(phases):
+        x = 30 + i * 300
+        card(s, x, 55, 280, 56, lines, kind=kind)
+        if i in (1, 2):
+            s.arrow([(x - 20, 83), (x - 2, 83)])
+
+    y = 150
+    for offset, title in zip(FOLDER_COLUMNS, ("Folder / file", "What it is", "When it is used")):
+        text_line(s, 30 + offset, y, title, 12.5, 700, "#455a64")
+    groups = [
+        ("fabric/", "the Fabric items, in git format", [
+            ("pl_cycle_intraday.DataPipeline/", "the cycle: lookups, Silver gate per table, Gold gate, health, Fail",
+             "steps 1 to 8, every 12 minutes"),
+            ("nb_read_bronze_versions.Notebook/", "latest Delta version per mirrored table, pure Python", "step 2"),
+            ("nb_refresh_silver_view.Notebook/", "creates the rename-only view if missing, then refreshes it",
+             "step 3a"),
+            ("nb_refresh_gold_workcentre.Notebook/", "the change gate, the Gold logic, the log row it returns",
+             "step 5a"),
+            ("nb_check_cycle_health.Notebook/", "cycle health; the freshness statistics in Python", "step 7"),
+            ("sm_production_hours.SemanticModel/", "Direct Lake model in TMDL: 1 fact, 2 dimensions, 3 measures",
+             "reads Gold after step 5a"),
+        ]),
+        ("sql/", "T-SQL of sqldb_meta, and the Silver view in Spark SQL", [
+            ("01_meta_load_table.sql", "driver table + 6 seed rows, column map table, v_cycle_tables",
+             "set-up; read at steps 1 and 3a"),
+            ("02_meta_run_log.sql", "run log, usp_log_run, usp_mark_silver_refreshed, v_gold_gate",
+             "set-up; used at steps 3 to 6"),
+            ("03_freshness_views.sql", "gaps between Gold refreshes, median / max, windows over 20 minutes",
+             "set-up; read any time"),
+            ("04_silver_mlv.sql", "the rename-only view of AFRU (lh_silver)", "the text step 3a creates"),
+        ]),
+        ("data/", "small SAP-shaped CSV files, read only by the tests", [
+            ("afru.csv", "10 confirmations: reversals, a late posting, a duplicate", "tests: Gold"),
+            ("operations.csv", "6 operations, for the Silver join of AFKO, AFVC, AFVV, CRHD", "tests: Gold"),
+            ("targets.csv", "target hours per weekday; Sat and Sun blank", "tests: Gold"),
+            ("column_map.csv", "the meta.column_map rows of AFRU and OPERATIONS", "tests: Silver, Gold"),
+            ("run_log_sample.csv", "12 cycles of log rows: skips, a failure, a missing row", "tests: health, freshness"),
+        ]),
+        ("tests/", "pytest on local Spark (see 06_tests)", [
+            ("conftest.py", "loads the notebooks; reads the CSVs as text; renames them like Silver",
+             "on a laptop (pytest)"),
+            ("test_nrt_*.py (5 modules)", "change gate, cycle health, Gold, freshness, Silver definition",
+             "on a laptop (pytest)"),
+        ]),
+    ]
+    y += 12
+    for folder, purpose, rows in groups:
+        y += folder_box(s, 30, y, 1180, folder, purpose, rows) + 12
+    y += folder_box(s, 30, y, 1180, "documentation", "read by people, never by a run", [
+        ("README.md", "this sample explained, diagram by diagram", "-"),
+        ("diagram.md", "the cycle as a Mermaid chart", "-"),
+        ("diagrams/", "these pictures; source/diagrams.py draws them", "-"),
+    ], kind="plain") + 12
+    save_with_notes(s, "05_folder_map.svg", [
+        "Step numbers = the execution order of 02_cycle (1 to 8; 3a and 3b after 3, 5a and 5b after 5). "
+        "White = documentation, never used by a run."], y + 6)
+
+
+# ------------------------------------------------------------------ 06 tests
+
+def draw_tests():
+    s = Svg(WIDTH, 1200, "Tests: each module, what it proves and the fake data it uses")
+    for x, title in ((30, "Fake data it uses"), (400, "Test module"), (690, "What it proves")):
+        text_line(s, x, 72, title, 13, 700, "#455a64")
+    rows = [
+        ("Fakes and markers",
+         ["- Recorder: a fake refresh that counts", "  its calls and can fail on purpose",
+          "- markers: Delta versions and times", "- fake _delta_log file listings"],
+         ["test_nrt_change_gate.py", "nb_refresh_gold_workcentre,", "nb_read_bronze_versions"],
+         "The change gate skips, runs and says why",
+         ["- skips when the marker did not move; runs when it moved",
+          "- runs on the first run; never on an unknown source state",
+          "- Gold: a skip never calls the refresh; a refresh returns the exact row",
+          "- an error becomes a failed row with the real reason",
+          "- an unknown marker is a failed row (\"cannot tell\"), not a skip",
+          "- a blank parameter is no marker; an unknown status is refused",
+          "- the latest Delta version survives aged-out history (gives 12)",
+          "- an unreadable Delta log gives -1, not \"no change\""]),
+        ("run_log_sample.csv",
+         ["- 12 cycles of log rows", "- run-07: sap.afvv failed", "- run-09: sap.crhd has no row",
+          "- small inline rows"],
+         ["test_nrt_cycle_health.py", "nb_check_cycle_health"],
+         "One health gate turns the run red or green",
+         ["- expected objects = 6 Silver views + the Gold fact = 7",
+          "- run-04, skips only: green, \"all 7 objects reported\"",
+          "- run-07: red; the message names sap.afvv and its reason",
+          "- run-09: red; sap.crhd never reported",
+          "- several failures are all named, in the expected order",
+          "- a later retry that succeeded wins; other cycles' rows are ignored"]),
+        ("afru.csv, operations.csv, targets.csv",
+         ["- renamed like Silver with column_map.csv", "- inline rows: a same-day reversal pair,",
+          "  an unknown time unit", "- an empty confirmations frame"],
+         ["test_nrt_gold_workcentre.py", "nb_refresh_gold_workcentre", "(local Spark)"],
+         "The Gold fact is right",
+         ["- the 5 rows of the fact, every value (see 08_gold_hours)",
+          "- a same-day reversal nets to zero",
+          "- a later-day reversal is negative on that day: 4.0 - 2.5 = 1.5",
+          "- a late posting counts on its posting date; a duplicate once: 5.5",
+          "- no confirmations still gives the planned rows: 5 rows, 25.0 h",
+          "- the targets unpivot drops blank weekdays: 15 rows, Fri = 6.0",
+          "- an unknown time unit is not summed"]),
+        ("run_log_sample.csv",
+         ["- the Gold rows of 12 cycles,", "  3 of them skipped"],
+         ["test_nrt_freshness.py", "nb_check_cycle_health"],
+         "The freshness statistics are right",
+         ["- only real refreshes count: 9 of 12",
+          "- 8 windows: median 12.5, max 35.5 minutes",
+          "- over 20 minutes: 06:26:30 to 06:50:30 (24.0) and 07:38:30 to 08:14:00 (35.5)",
+          "- a limit of 12 minutes finds 5 windows; no refresh gives no statistics",
+          "- endpoint timestamps (with T and Z) are read too"]),
+        ("column_map.csv",
+         ["- the 12 AFRU rows", "- inline rows out of order", "- an empty column map"],
+         ["test_nrt_silver_definition.py", "nb_refresh_silver_view"],
+         "Silver views only rename",
+         ["- the generated view text equals sql/04_silver_mlv.sql",
+          "- every source column lands, renamed: RUECK first, STZHL last",
+          "- the column order follows column_order, not the input order",
+          "- an empty column map is refused"]),
+    ]
+    y = 90
+    for fake_title, fake, module, proves_title, proves in rows:
+        h = (max(len(proves), len(fake), len(module) - 1) + 1) * 17.5 + 22
+        list_card(s, 30, y, 330, h, fake_title, fake, kind="existing")
+        card(s, 400, y, 250, h, module)
+        list_card(s, 690, y, 520, h, proves_title, proves, kind="ok")
+        s.arrow([(360, y + h / 2), (398, y + h / 2)])
+        s.arrow([(650, y + h / 2), (688, y + h / 2)])
+        y += h + 18
+    card(s, 30, y + 4, 1180, 74, [
+        "tests/conftest.py, with the conftest.py of the repository root",
+        "loads each notebook with load_notebook (the # fabric-only cells are skipped); reads the CSV files as text,",
+        "so a blank stays \"\" as in SAP, and renames them like Silver; one local SparkSession (local[1], UTC)"])
+    card(s, 30, y + 96, 1180, 56, [
+        "Run from the repository root (Python 3.8 venv with pyspark, pandas, openpyxl, pytest)",
+        r".venv\Scripts\python -m pytest samples/near-real-time-sap-cdc/tests"], kind="plain", size=12.5)
+    save_with_notes(s, "06_tests.svg", [
+        "Arrows: the fake data feeds the module; the module proves the results on the right. "
+        "The T-SQL and the pipeline are not run by the tests."], y + 172)
+
+
+# ------------------------------------------------------------------ 07 change gate
+
+def draw_change_gate():
+    s = Svg(WIDTH, 1060, "The change gates: when a layer works, and when it only logs")
+    s.container(30, 52, 1180, 950, "pl_cycle_intraday (numbers as in 02_cycle)")
+
+    # Steps 1 and 2: the tables and their Bronze versions
+    card(s, 50, 90, 400, 72, ["1. lkp_cycle_tables", "meta.v_cycle_tables: the tables of the load group;",
+                              "silver_version_consumed is -1 when never read"], step=None)
+    s.arrow([(250, 162), (250, 188)])
+    card(s, 50, 190, 400, 110, ["2. nb_read_bronze_versions", "lists each table's _delta_log folder: the highest",
+                                "commit (.json) or checkpoint version wins;",
+                                "10.checkpoint, 11.json, 12.json give 12 (0 to 9 aged",
+                                "out); an unreadable log gives -1"])
+    card(s, 50, 330, 400, 90, ["Why -1 when the log is unreadable", "an unreadable log is not \"no change\":",
+                               "-1 is never greater than the version", "consumed, and it is logged as failed"],
+         kind="plain")
+
+    # The loop per table
+    panel(s, 480, 80, 715, 455, "fe_silver_views: for each table, 4 at a time (steps 3 to 3b)")
+    s.decision(640, 190, 300, 120, ["3. if_bronze_changed", "bronze_version greater than",
+                                    "silver_version_consumed?"])
+    s.arrow([(450, 245), (465, 245), (465, 190), (488, 190)])
+    card(s, 815, 154, 365, 72, ["3a. nb_refresh_silver_view", "creates the view from meta.column_map when it is",
+                                "missing, then refreshes it"])
+    s.arrow([(790, 190), (813, 190)], label="yes", label_at=(801, 184))
+    card(s, 815, 280, 210, 90, ["3b. sp_mark_silver_refreshed", "consumed = bronze_version,",
+                                "silver_refreshed_at = now;", "logs refreshed"], size=11.5)
+    card(s, 1035, 280, 145, 90, ["sp_log_silver_failed", "logs failed with", "the error message"], kind="error",
+         size=11.5)
+    s.arrow([(920, 226), (920, 278)], label="succeeded", label_at=(928, 256), label_anchor="start")
+    s.arrow([(1107, 226), (1107, 278)], label="failed", label_at=(1115, 256), label_anchor="start", color=RED)
+    s.arrow([(640, 250), (640, 293)], label="no", label_at=(648, 278), label_anchor="start")
+    s.decision(640, 340, 220, 90, ["bronze_version", "is -1?"])
+    card(s, 500, 430, 200, 80, ["sp_log_silver_skipped", "logs failed: Bronze", "Delta log unreadable"],
+         kind="error")
+    card(s, 720, 430, 200, 80, ["sp_log_silver_skipped", "logs skipped:", "no Bronze change"])
+    s.arrow([(585, 362), (585, 428)], label="yes", label_at=(577, 400), label_anchor="end", color=RED)
+    s.arrow([(695, 362), (705, 362), (705, 400), (790, 400), (790, 428)], label="no",
+            label_at=(745, 394))
+
+    # The Gold gate
+    gy = 575
+    panel(s, 50, gy, 1145, 410, "Gold gate: once per run, when every table is done (steps 4 to 5b)")
+    card(s, 65, gy + 40, 380, 110, ["4. lkp_gold_gate", "meta.v_gold_gate for the load group:",
+                                    "source_marker = latest silver_refreshed_at",
+                                    "last_marker = source_marker of the last",
+                                    "Gold refresh that succeeded (run log)"])
+    rows = [
+        ["source_marker", "last_marker", "input_changed", "so Gold"],
+        ["none: no Silver refresh", "any", "0", "is skipped"],
+        ["2026-11-03 06:01:25", "none: first Gold refresh", "1", "runs"],
+        ["06:49:20", "06:25:00", "1", "runs: Silver moved"],
+        ["06:25:00", "06:25:00", "0", "is skipped"],
+    ]
+    text_line(s, 480, gy + 50, "meta.v_gold_gate: how input_changed is set (markers only grow)", 12.5, 700,
+              "#37474f")
+    s.table(480, gy + 60, [190, 190, 110, 200], rows, size=12, pad=6)
+    s.decision(255, gy + 245, 290, 100, ["5. if_silver_changed", "input_changed = 1?"])
+    s.arrow([(255, gy + 150), (255, gy + 193)])
+    card(s, 90, gy + 320, 330, 60, ["sp_log_gold_skipped", "logs skipped: no Silver change"])
+    s.arrow([(255, gy + 295), (255, gy + 318)], label="no", label_at=(263, gy + 312), label_anchor="start")
+    card(s, 480, gy + 210, 700, 72, ["5a. nb_refresh_gold_workcentre",
+                                     "refresh_with_logging asks has_input_changed again: no source marker gives failed",
+                                     "(\"cannot tell\"); an error gives failed with the real reason; else rebuilds: refreshed"])
+    s.arrow([(400, gy + 245), (478, gy + 245)], label="yes", label_at=(439, gy + 239))
+    card(s, 480, gy + 318, 340, 72, ["5b. sp_log_gold", "writes the row the notebook returned:",
+                                     "refreshed or failed, with the reason"])
+    card(s, 840, gy + 318, 340, 72, ["sp_log_gold_failed", "the notebook activity itself failed:",
+                                     "logs failed with the error message"], kind="error")
+    s.arrow([(650, gy + 282), (650, gy + 316)], label="succeeded", label_at=(658, gy + 304), label_anchor="start")
+    s.arrow([(1010, gy + 282), (1010, gy + 316)], label="failed", label_at=(1018, gy + 304), label_anchor="start",
+            color=RED)
+    s.arrow([(700, 535), (700, gy - 2)], label="when every table is done, failed or not",
+            label_at=(710, 562), label_anchor="start")
+
+    save_with_notes(s, "07_change_gate.svg", [
+        "Numbers = the execution order, as in 02_cycle. Dashed frame = what pl_cycle_intraday runs; grey panels = "
+        "the loop per table and the Gold gate.",
+        "A marker is anything that only grows: a Delta version for Silver, the time Silver last changed for Gold."],
+        1012)
+
+
+# ------------------------------------------------------------------ 08 gold hours
+
+def draw_gold_hours():
+    s = Svg(WIDTH, 1360, "Gold: how actual, planned and target hours are computed, on the sample data")
+    s.container(30, 52, 1180, 690, "build_workcentre_day in nb_refresh_gold_workcentre (step 5a of the cycle)")
+
+    columns = [
+        (45, ["lh_silver.sap.afru", "confirmations (AFRU), renamed only"], [
+            (1, ["drop_duplicate_confirmations", "one row per AFRU.RUECK + AFRU.RMZHL:",
+                 "a replayed package never counts twice"]),
+            (2, ["to_hours", "AFRU.ISM01 in the unit AFRU.ILE01: H as is,", "MIN / 60; another unit gives NULL"]),
+            (3, ["signed_actual_hours", "AFRU.STZHL set (not blank, not 00000000)",
+                 "= a reversal: its hours count negative"]),
+            (4, ["aggregate_actual_hours", "sum per posting day (AFRU.BUDAT) x plant", "x work centre: actual_hours"]),
+        ]),
+        (435, ["lh_silver.sap.operations", "operations (AFVV planning fields)"], [
+            (5, ["planned_operation_hours", "AFVV.VGW03 x AFVV.MGVRG / AFVV.BMSCH",
+                 "(0 or blank reads as 1), in hours by the", "unit AFVV.VGE03: H as is, MIN / 60"]),
+            (6, ["aggregate_planned_hours", "sum per scheduled start day (AFVV.FSAVD)",
+                 "x plant x work centre: planned_hours"]),
+        ]),
+        (825, ["workcentre_targets", "the raw workbook, one column per weekday"], [
+            (8, ["unpivot_targets", "one row per plant, work centre and", "weekday; a blank cell is dropped"]),
+        ]),
+    ]
+    for x, head, steps in columns:
+        card(s, x, 90, 370, 56, head, kind="new")
+        top = 180
+        s.arrow([(x + 185, 146), (x + 185, top - 2)])
+        for i, (number, lines) in enumerate(steps):
+            h = 88 if len(lines) == 4 else 70
+            card(s, x, top, 370, h, lines, step=number)
+            top += h
+            if i < len(steps) - 1:
+                s.arrow([(x + 185, top), (x + 185, top + 18)])
+            top += 20
+    card(s, 45, 560, 760, 70, ["build_workcentre_day: the join",
+                               "actual hours FULL OUTER JOIN planned hours on day x plant x work centre:",
+                               "every row that has actual or planned hours"], step=7)
+    s.arrow([(230, 520), (230, 558)])
+    s.arrow([(620, 358), (620, 558)])
+    card(s, 825, 560, 370, 70, ["add_target_hours", "joined on plant, work centre and the weekday",
+                                "of the day (2026-11-02 is a Monday)"], step=9)
+    s.arrow([(1010, 250), (1010, 558)])
+    s.arrow([(805, 595), (823, 595)])
+    card(s, 45, 650, 1150, 70, ["finish_gold_columns",
+                                "missing hours = 0; rounded to 2 decimals; work_centre_key = plant|work_centre;",
+                                "then refresh_gold_table writes it over lh_gold.gold.fact_workcentre_day"], step=10)
+    s.arrow([(1010, 630), (1010, 648)])
+
+    # The result on the sample data
+    text_line(s, 30, 785, "The result on data/: lh_gold.gold.fact_workcentre_day (as the test expects it)", 13, 700,
+              "#37474f")
+    result = [
+        ["production_day", "plant", "work_centre", "work_centre_key", "actual_hours", "planned_hours", "target_hours",
+         "why"],
+        ["2026-11-02", "PL01", "ASM01", "PL01|ASM01", "5.5", "6.0", "8.0", "see the rows below"],
+        ["2026-11-02", "PL01", "PNT01", "PL01|PNT01", "3.25", "3.0", "4.0", "120 MIN + 1.25 H"],
+        ["2026-11-03", "PL01", "ASM01", "PL01|ASM01", "1.5", "6.0", "8.0", "4.0 - 2.5 (late reversal)"],
+        ["2026-11-03", "PL01", "PCK01", "PL01|PCK01", "0.0", "2.0", "0.0", "planned only, no target row"],
+        ["2026-11-03", "PL02", "ASM01", "PL02|ASM01", "7.5", "8.0", "7.5", "base quantity 0 read as 1"],
+    ]
+    table_h = s.table(30, 797, [120, 70, 100, 130, 105, 110, 105, 240], result, size=12, pad=6,
+                      row_kinds=["ok"] * 5)
+
+    # The confirmations behind the first and third row
+    ey = 797 + table_h + 40
+    text_line(s, 30, ey, "The AFRU rows of PL01 / ASM01 in data/afru.csv (leading zeros cut)", 13, 700, "#37474f")
+    rows = [
+        ["RUECK / RMZHL", "posted (BUDAT)", "entered (ERSDA)", "ISM01 ILE01", "STZHL", "counts", "why"],
+        ["4711 / 1", "2026-11-02", "2026-11-02", "2.5 H", "00000000", "+2.5", "a normal confirmation"],
+        ["4711 / 2", "2026-11-02", "2026-11-02", "90 MIN", "00000000", "+1.5", "minutes / 60"],
+        ["4711 / 3", "2026-11-02", "2026-11-02", "90 MIN", "00000002", "-1.5",
+         "reverses 4711 / 2 on the same day: the pair nets to 0"],
+        ["4712 / 1", "2026-11-02", "2026-11-04", "3.0 H", "00000000", "+3.0",
+         "late posting: counts on BUDAT; it arrives twice, counts once"],
+        ["4713 / 1", "2026-11-03", "2026-11-03", "4.0 H", "00000000", "+4.0", "a normal confirmation"],
+        ["4711 / 4", "2026-11-03", "2026-11-03", "2.5 H", "00000001", "-2.5",
+         "reverses 4711 / 1 on a later day: negative on 2026-11-03"],
+    ]
+    table_h = s.table(30, ey + 12, [110, 110, 115, 95, 90, 70, 590], rows, size=12, pad=6)
+    total_y = ey + 12 + table_h + 22
+    text_line(s, 30, total_y, "2026-11-02: 2.5 + 1.5 - 1.5 + 3.0 = 5.5 hours.   2026-11-03: 4.0 - 2.5 = 1.5 hours.   "
+                              "AFRU.STOKZ is landed in Silver but not read: the sign comes from AFRU.STZHL alone.",
+              12.5, 700, "#37474f")
+    save_with_notes(s, "08_gold_hours.svg", [
+        "Numbers 1 to 10 = the order inside build_workcentre_day; each box is named after its function. Dashed frame = what the notebook runs when the Gold "
+        "gate opens.",
+        "Planned 2026-11-02, PL01 / ASM01: 30 MIN x 10 / 1 = 5.0 h, plus 0.5 H x 4 / 2 = 1.0 h, gives 6.0 h."],
+        total_y + 24)
+
+
 if __name__ == "__main__":
     draw_architecture()
     draw_cycle()
     draw_freshness()
+    draw_at_a_glance()
+    draw_data_model()
+    draw_folder_map()
+    draw_tests()
+    draw_change_gate()
+    draw_gold_hours()
     print(f"written: {OUT}")

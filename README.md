@@ -2,11 +2,19 @@
 
 Eight self-contained samples of patterns I use when building data platforms on Microsoft Fabric: conformed dimensions, metadata-driven orchestration and ingestion, near-real-time SAP change data capture, data-quality monitoring, CI/CD, platform standards and a simulated Synapse-to-Fabric migration. Each sample holds Fabric items in git format, T-SQL for a metadata database, small fake SAP-shaped data, diagrams and pytest tests that run the logic locally. All names and data are fictitious.
 
+## Start here
+
+1. **The overview below** shows where each sample sits on a Microsoft Fabric platform.
+2. **Pick a sample** from the table and open its README: every section starts with a diagram (at a glance, architecture, how a run works, data model, key logic, folder map, tests), so you can follow it without reading the code.
+3. **Run the tests** if you want to see it work: no Fabric workspace needed.
+
+![What every sample folder holds](diagrams/01_sample_anatomy.svg)
+
 ## How the samples fit together
 
 ![Where each sample sits on a Microsoft Fabric data platform](diagrams/00_overview.svg)
 
-Every sample's own README opens with its diagrams: the architecture, the run step by step, and the key logic.
+Every sample's own README opens with its diagrams: at a glance, architecture, the run step by step, the data model, the key logic, the folder map and the tests.
 
 ## Samples
 
@@ -24,6 +32,8 @@ Every sample's own README opens with its diagrams: the architecture, the run ste
 Each sample folder has its own README with what it shows, its files, how to run its tests and what it leaves out. [CONVENTIONS.md](CONVENTIONS.md) describes the layout and the rules the samples follow.
 
 ## Running the tests
+
+![How the tests run a Fabric notebook locally](diagrams/02_local_testing.svg)
 
 The tests run locally on Windows with Python 3.8 to 3.11 and Java 8 or later. Local PySpark 3.5 crashes on Python 3.12 under Windows, so use an older Python.
 

@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="956" viewBox="0 0 1240 956"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="956" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">find_hardcoded_ids.py: may this ID stay in an item file?</text>
+<rect x="30" y="52" width="700" height="800" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="72.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">find_hardcoded_ids.py fabric deploy/parameter.yml (PR 3 and BUILD 1)</text>
+<rect x="95" y="90" width="570" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="380.0" y="112.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Collect the allowed IDs, in lower case</text>
+<text x="380.0" y="129.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">every find_value of parameter.yml, and</text>
+<text x="380.0" y="146.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">every logicalId of the items&#x27; .platform files</text>
+<circle cx="98" cy="93" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="98" y="97.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<path d="M380,164 L380,192" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="95" y="194" width="570" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="380.0" y="216.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Read every file of every item folder</text>
+<text x="380.0" y="233.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">line by line; every GUID, in any case</text>
+<circle cx="98" cy="197" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="98" y="201.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<path d="M380,250 L380,295" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="50" y="268" width="660" height="400" rx="10" fill="#f1f4f6" stroke="#b0bec5" stroke-width="1.2"/>
+<text x="64" y="288" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">For every GUID found (steps 3 and 4)</text>
+<polygon points="380,297.0 515.0,345 380,393.0 245.0,345" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="380" y="340.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">3. a find_value of</text>
+<text x="380" y="356.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">parameter.yml?</text>
+<rect x="545" y="312" width="150" height="66" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="620.0" y="330.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">Allowed</text>
+<text x="620.0" y="347.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">replaced per stage</text>
+<text x="620.0" y="364.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">at release</text>
+<path d="M515,345 L543,345" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="515.1" y="321" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="529" y="333.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<path d="M380,393 L380,425" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="386" y="396" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="390" y="408.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<polygon points="380,427.0 515.0,475 380,523.0 245.0,475" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="380" y="470.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">4. the logicalId of an</text>
+<text x="380" y="486.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">item in this folder?</text>
+<rect x="545" y="442" width="150" height="66" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="620.0" y="460.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">Allowed</text>
+<text x="620.0" y="477.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">fabric-cicd swaps it</text>
+<text x="620.0" y="494.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">for the deployed ID</text>
+<path d="M515,475 L543,475" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="515.1" y="451" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="529" y="463.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<path d="M380,523 L380,563" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="386" y="530" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="390" y="542.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<rect x="95" y="565" width="570" height="84" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="380.0" y="584.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Finding</text>
+<text x="380.0" y="601.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">HARD-CODED ID &lt;file&gt;:&lt;line&gt; &lt;GUID&gt;</text>
+<text x="380.0" y="618.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">(add it to parameter.yml or use a logicalId)</text>
+<text x="380.0" y="635.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">it would reach QA and PROD still pointing at DEV</text>
+<path d="M380,668 L380,696" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="386" y="674" width="133.39999999999998" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="390" y="686.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">after the last GUID</text>
+<polygon points="380,697.0 500.0,740 380,783.0 260.0,740" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="380" y="743.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">5. any finding?</text>
+<rect x="545" y="762" width="170" height="74" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="630.0" y="784.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Exit code 1</text>
+<text x="630.0" y="801.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">the pull request is</text>
+<text x="630.0" y="818.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">blocked; BUILD fails</text>
+<rect x="45" y="762" width="170" height="74" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="130.0" y="784.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">Exit code 0</text>
+<text x="130.0" y="801.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">Hard-coded IDs</text>
+<text x="130.0" y="818.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">found: 0</text>
+<defs><marker id="arrow_red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker></defs>
+<path d="M500,740 L630,740 L630,760" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="551.1" y="716" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="565" y="728.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">yes</text>
+<path d="M260,740 L130,740 L130,760" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="184.4" y="716" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="195" y="728.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<text x="760" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">Examples from this sample</text>
+<rect x="760" y="84" width="160" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="767" y="101" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">ID in an item file</text>
+<rect x="920" y="84" width="140" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="927" y="101" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Why</text>
+<rect x="1060" y="84" width="150" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="1067" y="101" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Result</text>
+<rect x="760" y="115" width="160" height="65" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="767" y="132" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">0000...a002</text>
+<text x="767" y="149" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">nb_hello_gold:</text>
+<text x="767" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">default lakehouse</text>
+<rect x="920" y="115" width="140" height="65" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="927" y="132" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a find_value</text>
+<text x="927" y="149" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">(lh_gold)</text>
+<rect x="1060" y="115" width="150" height="65" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="1067" y="132" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">allowed (3)</text>
+<rect x="760" y="180" width="160" height="65" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="767" y="197" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">0000...a001</text>
+<text x="767" y="214" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">pl_daily_load:</text>
+<text x="767" y="231" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">data workspace</text>
+<rect x="920" y="180" width="140" height="65" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="927" y="197" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a find_value</text>
+<rect x="1060" y="180" width="150" height="65" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="1067" y="197" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">allowed (3)</text>
+<rect x="760" y="245" width="160" height="65" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="767" y="262" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">0000...7001</text>
+<text x="767" y="279" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">pl_daily_load:</text>
+<text x="767" y="296" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">notebookId</text>
+<rect x="920" y="245" width="140" height="65" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="927" y="262" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the logicalId of</text>
+<text x="927" y="279" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">nb_hello_gold</text>
+<rect x="1060" y="245" width="150" height="65" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="1067" y="262" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">allowed (4)</text>
+<rect x="760" y="310" width="160" height="65" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="767" y="327" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">0000...00ff</text>
+<text x="767" y="344" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">planted by a test</text>
+<text x="767" y="361" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">on line 2</text>
+<rect x="920" y="310" width="140" height="65" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="927" y="327" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">neither</text>
+<rect x="1060" y="310" width="150" height="65" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="1067" y="327" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">flagged with</text>
+<text x="1067" y="344" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">file and line</text>
+<rect x="760" y="405" width="450" height="112" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="985.0" y="429.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Only GUIDs are scanned</text>
+<text x="985.0" y="446.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a host name such as gold-dev.sql.example.com is</text>
+<text x="985.0" y="463.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not a GUID: it is listed in parameter.yml by hand,</text>
+<text x="985.0" y="480.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">and check_parameter_coverage.py proves that it</text>
+<text x="985.0" y="497.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">has a value for every stage</text>
+<text x="30" y="904" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Numbers = the execution order. Dashed frame = what the check runs; the grey panel = the steps repeated for every GUID. IDs shortened: 0000...a002 = 00000000-0000-0000-0000-00000000a002.</text>
+<text x="30" y="936" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="923" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="936" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this sample</text>
+<rect x="255.0" y="923" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="277.0" y="936" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="364.6" y="923" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="386.6" y="936" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<polygon points="501.1,922 510.1,931 501.1,940 492.1,931" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="515.1" y="936" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Decision (yes / no)</text>
+<rect x="646.8" y="923" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="668.8" y="936" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

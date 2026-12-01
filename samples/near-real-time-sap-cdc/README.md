@@ -1,98 +1,83 @@
 # Sample: near-real-time SAP data with a change gate at every layer
 
+SAP production tables reach a Direct Lake report every 12 minutes, and each layer spends compute only when its input changed.
+
 A self-contained sample of a pattern I use in Microsoft Fabric data platforms. All names and data are fictitious.
 
-SAP production tables arrive in Bronze through change data capture and a mirrored database. A pipeline runs every 12 minutes. Each layer first asks "did my input change?": Silver is refreshed only for the tables whose Bronze version moved, and Gold is rebuilt only when Silver changed. Every object logs what it did, and one health gate at the end turns the run green or red.
+## 1 At a glance
 
-## Diagrams
+![At a glance: SAP changes reach the report through a gate at every layer](diagrams/00_at_a_glance.svg)
+
+- **A scheduled cycle.** SAP production tables arrive in Bronze through change data capture and a mirrored database. `pl_cycle_intraday` runs every 12 minutes and reads its tables from a driver table, so a new table is a config row, not a code change.
+- **A change gate per layer.** Silver is refreshed only for the tables whose Bronze Delta version moved. Gold is rebuilt only when a Silver view changed since the last Gold refresh. A quiet cycle costs a lookup, not a Spark job.
+- **Honest logging, one health gate.** Every object writes one row per cycle to `meta.run_log`: `refreshed`, `skipped` or `failed`, with the real reason. The last gate compares the objects that should have reported with those that did; a failed table, or one that never reported, turns the run red and names the table and the reason.
+- [diagram.md](diagram.md) has the same flow as a Mermaid diagram; [diagrams/source/diagrams.py](diagrams/source/diagrams.py) draws the pictures.
+
+## 2 Architecture
 
 ![Near-real-time SAP data: from change data capture to the report](diagrams/01_architecture.svg)
 
-The layers from the SAP tables to the report, with the config database, the pipeline and the run log beside them.
+- **Bronze** is a mirrored database: one Delta table per SAP table (AFRU, AFKO, AFPO, AFVC, AFVV, CRHD), upsert by key, every source column. `lh_silver` reads it through shortcuts, with no copy.
+- **Silver and Gold:** one materialized lake view per table in `lh_silver` that only renames columns; one Gold fact in `lh_gold` at day x plant x work centre, with actual hours from confirmations, planned hours from operations and target hours from a raw workbook landed in `lh_bronze`.
+- **The model and the config:** `sm_production_hours` is a small Direct Lake model with one fact, two dimensions and three measures. `sqldb_meta` holds the driver table, the column map and the run log.
+
+## 3 How a run works
 
 ![One run of pl_cycle_intraday](diagrams/02_cycle.svg)
 
-The pipeline's steps in execution order: the Silver gate per table, the Gold gate, and the health gate that fails the run and names each table and its reason.
+- **Steps 1 to 8:** look up the tables, read their Bronze versions, run the Silver gate per table (ForEach + IfCondition, 4 tables at a time), run the Gold gate, read this run's log rows, check the cycle's health, and end with a `Fail` activity when it is unhealthy. One run at a time.
+- **The Bronze check needs no Spark.** `nb_read_bronze_versions` takes the latest commit version from the Delta log. Early history that aged out still gives the latest version; an unreadable log gives -1 and a `failed` row.
+- **Failures are collected at the end, not fail-fast.** Each Silver branch logs its own failure, and the Gold gate and the health check run on `Completed`.
 
 ![Freshness: the windows between Gold refreshes](diagrams/03_freshness.svg)
 
-What the run log records and how the median gap, the max gap and the windows over 20 minutes are computed, on the sample log.
+- **"Within 20 minutes?"** The median and max gap between Gold refreshes and the windows over 20 minutes come from T-SQL views over the last 24 hours and, for checking, from `freshness_summary` in Python. They measure the delivery window, not the age of the data; a skipped cycle is not a refresh, so read them over a working day.
 
-The source of the diagrams is [diagrams/source/diagrams.py](diagrams/source/diagrams.py). [diagram.md](diagram.md) has the same flow as a Mermaid diagram.
+## 4 Data model and configuration
 
-## What the sample shows
+![Data model: the driver table, the run log, the layers and the model](diagrams/04_data_model.svg)
 
-- **A scheduled cycle** (`pl_cycle_intraday`, every 12 minutes) that reads its tables from a driver table, so a new table is a config row, not a code change.
-- **A change gate per layer.** Silver is refreshed only for tables whose Bronze Delta version moved. Gold is rebuilt only when a Silver view changed since the last Gold refresh. A quiet cycle costs a lookup, not a Spark job.
-- **A Gold fact** at day x plant x work centre: actual hours from confirmations (AFRU-shaped, reversals negative), planned hours from operations, target hours unpivoted from a raw workbook.
-- **Honest logging.** Every object writes one row per cycle to `meta.run_log`: `refreshed`, `skipped` or `failed`, with the real reason.
-- **One health gate closes the run.** It compares the objects that should have reported with those that did. A failed table, or one that never reported, turns the run red and names the table and the reason.
-- **Freshness statistics.** Median and max gap between Gold refreshes and the windows over 20 minutes, in T-SQL views and, for checking, in Python.
-- **A small Direct Lake model** with one fact, two dimensions and three measures.
+- **`meta.load_table`** has one row per SAP table and Silver view: its status, its Bronze version and the version Silver consumed last. `load_type` INIT (full initial load) or INCREMENTAL (change log only) routes the extraction; `status` reports the last load (Running, Loaded, Error or NULL); only INIT + Running takes a table out of the cycle. The seed rows hold six SAP tables; CRHD waits for an initial load that has not started (INIT + NULL), so it still takes part.
+- **`meta.column_map`** is the central rename list behind every Silver view; a view is generated from it only when it is missing.
+- **`meta.run_log`** is append-only, in UTC, one row per object and cycle, written through `meta.usp_log_run`; `meta.usp_mark_silver_refreshed` also stores the version consumed. `meta.v_cycle_tables`, `meta.v_gold_gate` and the freshness views read them.
+- **The model** joins `fact_workcentre_day` to `dim_date` on `production_day` and to `dim_work_centre` on `work_centre_key`; Actual vs Plan % is blank when nothing was planned.
 
-## What is in the folder
+## 5 Key logic
 
-| Path | What it is |
-|---|---|
-| [fabric/pl_cycle_intraday.DataPipeline](fabric/pl_cycle_intraday.DataPipeline/pipeline-content.json) | The cycle: lookup, Bronze version check, Silver gate per table (ForEach + IfCondition), Gold gate, cycle health and a `Fail` activity |
-| [fabric/nb_read_bronze_versions.Notebook](fabric/nb_read_bronze_versions.Notebook/notebook-content.py) | Latest Delta version per mirrored table from its transaction log, pure Python |
-| [fabric/nb_refresh_silver_view.Notebook](fabric/nb_refresh_silver_view.Notebook/notebook-content.py) | Creates a rename-only view from the column map when it is missing, then refreshes it |
-| [fabric/nb_refresh_gold_workcentre.Notebook](fabric/nb_refresh_gold_workcentre.Notebook/notebook-content.py) | The change gate helper, the Gold logic and the log row |
-| [fabric/nb_check_cycle_health.Notebook](fabric/nb_check_cycle_health.Notebook/notebook-content.py) | Cycle health and freshness statistics, pure Python |
-| [fabric/sm_production_hours.SemanticModel](fabric/sm_production_hours.SemanticModel/definition) | Direct Lake model in TMDL: `fact_workcentre_day`, `dim_work_centre`, `dim_date` |
-| [sql/01_meta_load_table.sql](sql/01_meta_load_table.sql) | Driver table with six SAP tables (load type INIT / INCREMENTAL, status), the column map table, the cycle lookup view |
-| [sql/02_meta_run_log.sql](sql/02_meta_run_log.sql) | The run log, its two procedures, and the Gold gate view |
-| [sql/03_freshness_views.sql](sql/03_freshness_views.sql) | Gaps between Gold refreshes, median / max, windows over 20 minutes |
-| [sql/04_silver_mlv.sql](sql/04_silver_mlv.sql) | A Silver materialized lake view that only renames columns |
-| [data/](data) | `afru.csv` (confirmations with reversals, a late posting and a duplicate), `operations.csv`, `targets.csv`, `column_map.csv`, `run_log_sample.csv` (12 cycles) |
-| [diagrams/](diagrams) | The three diagrams above and the script that draws them |
-| [tests/](tests) | pytest on local Spark |
+![The change gates: when a layer works, and when it only logs](diagrams/07_change_gate.svg)
 
-## How the cycle works
+- **A gate compares markers that only grow:** a Delta version for Silver, the time Silver last changed for Gold. Greater means changed; never processed means run; an unknown source state never spends compute, and the Gold notebook logs it as `failed` ("cannot tell") instead of skipping in silence. `refresh_with_logging` never raises: it always returns exactly one log row (`freshness_row`), which the pipeline writes.
 
-| Part | Where |
-|---|---|
-| **Driver table:** one row per SAP table and Silver view, with its status, its Bronze version and the version Silver consumed last | `meta.load_table` in `01_meta_load_table.sql` |
-| **Bronze check:** the latest commit version from the Delta log, no Spark. Early history that aged out still gives the latest version; an unreadable log gives -1 and a `failed` row | `nb_read_bronze_versions` |
-| **Silver:** rename-only views from a central column map, generated only when missing | `04_silver_mlv.sql`, `nb_refresh_silver_view`, `meta.column_map` |
-| **Gold gate:** Gold is rebuilt only when Silver changed | `meta.v_gold_gate` + `if_silver_changed` in the pipeline, and `has_input_changed` in the notebook |
-| **Gold logic:** actual hours from confirmations, negative for reversals; planned hours; targets unpivoted | `build_workcentre_day` in `nb_refresh_gold_workcentre` |
-| **Run log:** append-only, one row per object and cycle: refreshed, skipped or failed | `meta.run_log`, `freshness_row`, `refresh_with_logging` |
-| **Cycle health:** expected objects against reported ones; one gate closes the run | `nb_check_cycle_health` + `if_cycle_unhealthy` + `fail_cycle_unhealthy` |
-| **Failures collected at the end, not fail-fast:** each Silver branch logs its own failure, and the Gold gate and the health check run on `Completed` | `pl_cycle_intraday` |
-| **"Within 20 minutes?" statistics** | `03_freshness_views.sql` and `freshness_summary` |
+![Gold: how actual, planned and target hours are computed](diagrams/08_gold_hours.svg)
 
-**Simplifications.** Gold is PySpark writing a Delta table, so the logic can be tested locally; a materialized lake view with the same logic works too. `operations.csv` stands in for the Silver join of AFKO, AFVC, AFVV and CRHD. Actual hours use AFRU.ISM01 in the unit AFRU.ILE01.
+- **Reversals and late postings.** A row whose AFRU.STZHL points to an earlier confirmation counts negative on its own posting date: on the same day the pair nets to zero; on a later day that day shows the negative hours. A confirmation entered days later (AFRU.ERSDA) counts on its posting date (AFRU.BUDAT).
+- **Duplicates, units, plan and targets.** One row per AFRU.RUECK + AFRU.RMZHL, so a replayed package never counts twice. Actual hours use AFRU.ISM01 in the unit AFRU.ILE01; `H` and `MIN` become hours, an unknown unit is not summed. Planned hours are AFVV.VGW03 x AFVV.MGVRG / AFVV.BMSCH, a base quantity of 0 read as 1, on the scheduled start day (AFVV.FSAVD). Targets have one workbook column per weekday; a blank cell is "no target", shown as 0 hours.
+- **Simplifications.** Gold is PySpark writing a Delta table, so the logic can be tested locally; a materialized lake view with the same logic works too. `operations.csv` stands in for the Silver join of AFKO, AFVC, AFVV and CRHD.
 
-## Business rules in the Gold fact
+## 6 Folder map
 
-- **Reversals.** A row whose AFRU.STZHL points to an earlier confirmation counts negative on its own posting date. Same day: the pair nets to zero. A later day: that day shows the negative hours.
-- **Late postings.** A confirmation entered days later (AFRU.ERSDA) counts on its posting date (AFRU.BUDAT).
-- **Duplicates.** One row per AFRU.RUECK + AFRU.RMZHL, so a replayed package never counts twice.
-- **Units.** `H` and `MIN` are converted to hours; an unknown unit is not summed.
-- **Planned hours.** AFVV.VGW03 x AFVV.MGVRG / AFVV.BMSCH, with a base quantity of 0 read as 1, on the scheduled start day (AFVV.FSAVD).
-- **Targets.** One workbook column per weekday; a blank cell is "no target", shown as 0 hours.
+![Folder map: every folder and file, and when it is used](diagrams/05_folder_map.svg)
 
-## Tests
+- **[fabric/](fabric/)** holds [pl_cycle_intraday](fabric/pl_cycle_intraday.DataPipeline/pipeline-content.json), the four notebooks ([nb_read_bronze_versions](fabric/nb_read_bronze_versions.Notebook/notebook-content.py), [nb_refresh_silver_view](fabric/nb_refresh_silver_view.Notebook/notebook-content.py), [nb_refresh_gold_workcentre](fabric/nb_refresh_gold_workcentre.Notebook/notebook-content.py), [nb_check_cycle_health](fabric/nb_check_cycle_health.Notebook/notebook-content.py)) and the model in TMDL ([sm_production_hours](fabric/sm_production_hours.SemanticModel/definition)).
+- **[sql/](sql/)** holds the driver table and column map ([01](sql/01_meta_load_table.sql)), the run log, its procedures and the Gold gate view ([02](sql/02_meta_run_log.sql)), the freshness views ([03](sql/03_freshness_views.sql)) and an example Silver view ([04](sql/04_silver_mlv.sql)).
+- **[data/](data)** holds the test inputs: `afru.csv` (confirmations with reversals, a late posting and a duplicate), `operations.csv`, `targets.csv`, `column_map.csv` and `run_log_sample.csv` (12 cycles).
 
-| Module | Covers |
-|---|---|
-| `test_nrt_change_gate.py` | The gate skips when nothing changed and runs when it did; a failure becomes a `failed` row with its reason; the Delta version reader |
-| `test_nrt_cycle_health.py` | Red when a table failed or never reported, and the message names it; green on skips only |
-| `test_nrt_gold_workcentre.py` | The Gold fact, reversals (same day and later day), late posting, duplicate, empty confirmations, targets unpivot |
-| `test_nrt_freshness.py` | Median, max and windows over 20 minutes on `run_log_sample.csv` |
-| `test_nrt_silver_definition.py` | The Silver view text equals `04_silver_mlv.sql`, built from the column map |
+## 7 How it is tested
 
-Run from the repository root (Python 3.8 venv with pyspark, pandas, openpyxl, pytest):
+![Tests: each module, what it proves and the fake data it uses](diagrams/06_tests.svg)
 
-```
-.venv\Scripts\python -m pytest samples/near-real-time-sap-cdc/tests
-```
+- **Run from the repository root** (Python 3.8 venv with pyspark, pandas, openpyxl, pytest):
 
-## Not covered
+  ```
+  .venv\Scripts\python -m pytest samples/near-real-time-sap-cdc/tests
+  ```
+
+- **pytest on local Spark.** The notebooks are loaded with their `# fabric-only` cells skipped, and the CSV files are renamed the way Silver renames them.
+- **Five modules:** the change gate and the Delta version reader, the cycle health, the Gold fact, the freshness statistics, and the Silver view text against `04_silver_mlv.sql`.
+
+## 8 What it does not cover
 
 - **The extraction:** the change data capture itself, the landing zone and Open Mirroring into Bronze.
 - **A production-day cut-off** that moves night-shift confirmations to the previous day.
-- **The targets file loader** (see [metadata-driven-file-ingestion](../metadata-driven-file-ingestion/)) and a "Data as of" stamp on the report.
-- **The two dimension tables** behind the model, and the report itself.
+- **Around the model:** the targets file loader (see [metadata-driven-file-ingestion](../metadata-driven-file-ingestion/)), a "Data as of" stamp on the report, the two dimension tables behind the model, and the report itself.
 - **Running the T-SQL and the pipeline.** They are not executed by the tests; they show the shape.

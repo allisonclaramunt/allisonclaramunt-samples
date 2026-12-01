@@ -1,0 +1,346 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1792" viewBox="0 0 1240 1792"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1792" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">04 - Data model: what each Synapse object becomes, and the Graph tables keyed by tenant_id</text>
+<text x="30" y="68" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#263238">A. Object by object (migration/inventory.csv; the target names come from migration/mapping.json)</text>
+<text x="30" y="102.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Wave 1: platform and table structures</text>
+<rect x="30" y="110" width="215" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Synapse object</text>
+<rect x="245" y="110" width="165" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Type</text>
+<rect x="410" y="110" width="380" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Fabric item</text>
+<rect x="790" y="110" width="330" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">How it is converted</text>
+<rect x="1120" y="110" width="90" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Complexity</text>
+<rect x="30" y="143" width="215" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">&lt;workspaceName&gt;</text>
+<rect x="245" y="143" width="165" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">workspace</text>
+<rect x="410" y="143" width="380" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Fabric workspaces DEV / QA / PROD</text>
+<rect x="790" y="143" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">by hand: one workspace per stage,</text>
+<text x="798" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">connected to git; no publish branch</text>
+<rect x="1120" y="143" width="90" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Low</text>
+<rect x="30" y="193" width="215" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sqldw_sales</text>
+<rect x="245" y="193" width="165" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">dedicated SQL pool</text>
+<rect x="410" y="193" width="380" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Warehouse wh_sales</text>
+<rect x="790" y="193" width="330" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">by hand: data reloaded, T-SQL</text>
+<text x="798" y="228" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">rewritten (the SQL rows below)</text>
+<rect x="1120" y="193" width="90" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Medium</text>
+<rect x="30" y="243" width="215" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="261" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sp_medium</text>
+<rect x="245" y="243" width="165" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="261" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Spark pool</text>
+<rect x="410" y="243" width="380" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="261" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">environment env_spark_medium</text>
+<rect x="790" y="243" width="330" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="261" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">by hand: node size and autoscale</text>
+<rect x="1120" y="243" width="90" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="261" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Low</text>
+<rect x="30" y="276" width="215" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">ls_azure_sql_erp</text>
+<rect x="245" y="276" width="165" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">linked service</text>
+<text x="253" y="311" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(AzureSqlDatabase)</text>
+<rect x="410" y="276" width="380" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">connection &lt;conn-azure-sql-erp&gt;</text>
+<rect x="790" y="276" width="330" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">automatic placeholder in the items;</text>
+<text x="798" y="311" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the connection is created per stage</text>
+<rect x="1120" y="276" width="90" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Low</text>
+<rect x="30" y="326" width="215" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="344" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">ls_adls_lake</text>
+<rect x="245" y="326" width="165" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="344" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">linked service</text>
+<text x="253" y="361" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(AzureBlobFS)</text>
+<rect x="410" y="326" width="380" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="344" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">connection &lt;conn-adls-lake&gt; + OneLake</text>
+<text x="418" y="361" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">shortcut lh_bronze/Files/raw</text>
+<rect x="790" y="326" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="344" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the same; notebooks read the</text>
+<text x="798" y="361" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">container through the shortcut</text>
+<rect x="1120" y="326" width="90" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="344" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Low</text>
+<rect x="30" y="376" width="215" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="394" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">eds_raw,</text>
+<text x="38" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">eff_parquet</text>
+<rect x="245" y="376" width="165" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="394" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">external data source,</text>
+<text x="253" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">external file format</text>
+<rect x="410" y="376" width="380" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="394" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not needed: the lh_bronze shortcut points to</text>
+<text x="418" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the same container; lakehouse tables are Delta</text>
+<rect x="790" y="376" width="330" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="394" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">manual: dropped (tsql_compat)</text>
+<rect x="1120" y="376" width="90" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="394" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">High</text>
+<rect x="30" y="426" width="215" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="444" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">ext.kna1</text>
+<rect x="245" y="426" width="165" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="444" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">external table</text>
+<rect x="410" y="426" width="380" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="444" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">lh_silver.dbo.kna1 (Delta, from nb_clean_erp_table),</text>
+<text x="418" y="461" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">read by a cross-database query</text>
+<rect x="790" y="426" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="444" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">manual: replaced (tsql_compat)</text>
+<rect x="1120" y="426" width="90" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="444" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">High</text>
+<rect x="30" y="476" width="215" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="494" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">stg.sales_items</text>
+<rect x="245" y="476" width="165" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="494" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">table</text>
+<rect x="410" y="476" width="380" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="494" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">lh_silver.dbo.sales_items (Delta, from</text>
+<text x="418" y="511" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">nb_build_sales_items), cross-database query</text>
+<rect x="790" y="476" width="330" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="494" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">manual: replaced (tsql_compat)</text>
+<rect x="1120" y="476" width="90" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="494" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Medium</text>
+<rect x="30" y="526" width="215" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="544" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">dbo.dim_customer,</text>
+<text x="38" y="561" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">dbo.fact_sales,</text>
+<text x="38" y="578" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">dbo.load_log</text>
+<rect x="245" y="526" width="165" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="544" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">tables</text>
+<rect x="410" y="526" width="380" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="544" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">wh_sales.dbo.&lt;the same name&gt;</text>
+<rect x="790" y="526" width="330" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="544" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">manual rewrite: options removed,</text>
+<text x="798" y="561" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">types swapped (tsql_compat)</text>
+<rect x="1120" y="526" width="90" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="544" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Medium</text>
+<text x="30" y="621.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Wave 2: ingestion and Spark</text>
+<rect x="30" y="629" width="215" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="647" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Synapse object</text>
+<rect x="245" y="629" width="165" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="647" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Type</text>
+<rect x="410" y="629" width="380" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="647" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Fabric item</text>
+<rect x="790" y="629" width="330" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="647" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">How it is converted</text>
+<rect x="1120" y="629" width="90" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="647" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Complexity</text>
+<rect x="30" y="662" width="215" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">ds_erp_sql_table,</text>
+<text x="38" y="697" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">ds_raw_parquet</text>
+<rect x="245" y="662" width="165" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">datasets</text>
+<rect x="410" y="662" width="380" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">inlined in pl_copy_erp_to_raw</text>
+<rect x="790" y="662" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">automatic: Fabric pipelines have</text>
+<text x="798" y="697" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">no datasets</text>
+<rect x="1120" y="662" width="90" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Low</text>
+<rect x="30" y="712" width="215" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="730" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">pl_copy_erp_to_raw</text>
+<rect x="245" y="712" width="165" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="730" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pipeline</text>
+<rect x="410" y="712" width="380" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="730" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pl_copy_erp_to_raw.DataPipeline</text>
+<rect x="790" y="712" width="330" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="730" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">automatic: Copy</text>
+<rect x="1120" y="712" width="90" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="730" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Low</text>
+<rect x="30" y="745" width="215" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="763" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">pl_transform_tables</text>
+<rect x="245" y="745" width="165" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="763" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pipeline</text>
+<rect x="410" y="745" width="380" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="763" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pl_transform_tables.DataPipeline</text>
+<rect x="790" y="745" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="763" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">automatic, then review: the session</text>
+<text x="798" y="780" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">sizing moves to env_spark_medium</text>
+<rect x="1120" y="745" width="90" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="763" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Medium</text>
+<rect x="30" y="795" width="215" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">nb_clean_erp_table</text>
+<rect x="245" y="795" width="165" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">notebook</text>
+<rect x="410" y="795" width="380" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">nb_clean_erp_table.Notebook</text>
+<rect x="790" y="795" width="330" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">automatic: notebookutils, OneLake</text>
+<text x="798" y="830" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">paths, default lakehouse lh_silver</text>
+<rect x="1120" y="795" width="90" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Low</text>
+<rect x="30" y="845" width="215" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="863" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">nb_build_sales_items</text>
+<rect x="245" y="845" width="165" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="863" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">notebook</text>
+<rect x="410" y="845" width="380" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="863" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">nb_build_sales_items.Notebook</text>
+<rect x="790" y="845" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="863" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">automatic, then review: %%configure</text>
+<text x="798" y="880" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">and the synapsesql write</text>
+<rect x="1120" y="845" width="90" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="863" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">High</text>
+<text x="30" y="923.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Wave 3: serving SQL and the orchestrating pipeline (cut over last)</text>
+<rect x="30" y="931" width="215" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="949" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Synapse object</text>
+<rect x="245" y="931" width="165" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="949" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Type</text>
+<rect x="410" y="931" width="380" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="949" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Fabric item</text>
+<rect x="790" y="931" width="330" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="949" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">How it is converted</text>
+<rect x="1120" y="931" width="90" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="949" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Complexity</text>
+<rect x="30" y="964" width="215" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="982" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">pl_daily_sales</text>
+<rect x="245" y="964" width="165" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="982" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pipeline</text>
+<rect x="410" y="964" width="380" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="982" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pl_daily_sales.DataPipeline</text>
+<rect x="790" y="964" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="982" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">automatic, then review: the procedure</text>
+<text x="798" y="999" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">now runs on wh_sales</text>
+<rect x="1120" y="964" width="90" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="982" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Medium</text>
+<rect x="30" y="1014" width="215" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1032" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">dbo.mv_customer_sales</text>
+<rect x="245" y="1014" width="165" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="1032" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">materialized view</text>
+<rect x="410" y="1014" width="380" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="1032" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">wh_sales.dbo.v_customer_sales (plain view)</text>
+<rect x="790" y="1014" width="330" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="1032" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">manual rewrite (tsql_compat)</text>
+<rect x="1120" y="1014" width="90" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="1032" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">High</text>
+<rect x="30" y="1047" width="215" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1065" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">dbo.usp_load_fact_sales</text>
+<rect x="245" y="1047" width="165" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="253" y="1065" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">procedure</text>
+<rect x="410" y="1047" width="380" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="1065" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">wh_sales.dbo.usp_load_fact_sales</text>
+<rect x="790" y="1047" width="330" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="798" y="1065" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">manual rewrite (tsql_compat)</text>
+<rect x="1120" y="1047" width="90" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1128" y="1065" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">High</text>
+<text x="30" y="1116" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700" fill="#263238">B. Graph ingestion tables: every row carries its tenant_id</text>
+<rect x="30" y="1136" width="190" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1154" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">meta.graph_tenant</text>
+<rect x="220" y="1136" width="350" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="228" y="1154" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">sqldb_meta: one row per tenant</text>
+<rect x="30" y="1169" width="190" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1187" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">tenant_id</text>
+<rect x="220" y="1169" width="350" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="228" y="1187" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">key; the short code stamped on every row: contoso</text>
+<rect x="30" y="1202" width="190" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">tenant_name</text>
+<rect x="220" y="1202" width="350" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="228" y="1220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Contoso, Fabrikam, Northwind</text>
+<rect x="30" y="1235" width="190" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1253" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">directory_id</text>
+<rect x="220" y="1235" width="350" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="228" y="1253" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Entra directory (tenant) id: a placeholder</text>
+<rect x="30" y="1268" width="190" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1286" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">app_id</text>
+<rect x="220" y="1268" width="350" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="228" y="1286" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">client id of the app registration: a placeholder</text>
+<rect x="30" y="1301" width="190" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1319" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">secret_name</text>
+<rect x="220" y="1301" width="350" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="228" y="1319" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Key Vault secret with the app key (never the key)</text>
+<rect x="30" y="1334" width="190" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1352" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">is_active</text>
+<rect x="220" y="1334" width="350" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="228" y="1352" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">1 = loaded daily; northwind is 0 (not yet)</text>
+<rect x="670" y="1136" width="270" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1154" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">lh_bronze.graph_users</text>
+<rect x="940" y="1136" width="270" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1154" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">every tenant in one Delta table</text>
+<rect x="670" y="1169" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1187" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">tenant_id</text>
+<rect x="940" y="1169" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1187" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">first column; stamped on every row</text>
+<rect x="670" y="1202" width="270" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">_resource</text>
+<rect x="940" y="1202" width="270" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">users</text>
+<rect x="670" y="1235" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1253" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">_page_no</text>
+<rect x="940" y="1235" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1253" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the page the row came from</text>
+<rect x="670" y="1268" width="270" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1286" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">id, displayName, mailNickname,</text>
+<text x="678" y="1303" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">jobTitle, department, accountEnabled</text>
+<rect x="940" y="1268" width="270" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1286" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Graph fields, every value as text;</text>
+<text x="948" y="1303" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">lists as JSON text, @odata.* dropped</text>
+<rect x="670" y="1318" width="270" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1336" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">onPremisesExtensionAttributes_</text>
+<text x="678" y="1353" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">extensionAttribute1</text>
+<rect x="940" y="1318" width="270" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1336" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a nested object becomes parent_child</text>
+<rect x="670" y="1368" width="270" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1386" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">write</text>
+<rect x="940" y="1368" width="270" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1386" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">replaceWhere tenant_id = &#x27;&lt;tenant&gt;&#x27;</text>
+<path d="M570,1202 L668,1202" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="578.7" y="1158" width="80.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="619" y="1170.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">one run per</text>
+<rect x="572.1" y="1174" width="93.8" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="619" y="1186.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">active tenant</text>
+<rect x="30" y="1451" width="190" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1469" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">dbo.tenant_access</text>
+<rect x="220" y="1451" width="350" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="228" y="1469" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">lh_bronze; kept by the platform team</text>
+<rect x="30" y="1484" width="190" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1502" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">user_principal</text>
+<rect x="220" y="1484" width="350" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="228" y="1502" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the reader, as SUSER_SNAME() returns it</text>
+<rect x="30" y="1517" width="190" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1535" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">tenant_id</text>
+<rect x="220" y="1517" width="350" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="228" y="1535" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a tenant granted to that reader</text>
+<rect x="30" y="1550" width="190" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1568" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">granted_at</text>
+<rect x="220" y="1550" width="350" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="228" y="1568" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">when the grant was given</text>
+<rect x="670" y="1451" width="270" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1469" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">dbo.v_graph_users</text>
+<rect x="940" y="1451" width="270" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1469" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">lh_bronze view: the only door</text>
+<rect x="670" y="1484" width="270" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1502" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">tenant_id, id, displayName,</text>
+<text x="678" y="1519" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">mailNickname, jobTitle,</text>
+<text x="678" y="1536" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">department, accountEnabled</text>
+<rect x="940" y="1484" width="270" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1502" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">from graph_users, as they are</text>
+<rect x="670" y="1551" width="270" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1569" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">plant_code</text>
+<rect x="940" y="1551" width="270" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1569" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the extension attribute above,</text>
+<text x="948" y="1586" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">renamed</text>
+<rect x="670" y="1601" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1619" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">_page_no</text>
+<rect x="940" y="1601" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1619" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">from graph_users</text>
+<rect x="670" y="1634" width="270" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1652" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">filter</text>
+<rect x="940" y="1634" width="270" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1652" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a row only when tenant_access grants</text>
+<text x="948" y="1669" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the caller its tenant</text>
+<rect x="670" y="1684" width="270" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="1702" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">rights</text>
+<rect x="940" y="1684" width="270" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="1702" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">readers: SELECT on the view;</text>
+<text x="948" y="1719" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">DENY on both tables</text>
+<path d="M570,1517 L668,1517" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="585.3" y="1473" width="67.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="619" y="1485.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">grants of</text>
+<rect x="582.0" y="1489" width="74.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="619" y="1501.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">the caller</text>
+<path d="M1150,1401 L1150,1449" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1032.4" y="1412" width="113.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1142" y="1424.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">read by the view</text>
+<text x="30" y="1760.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">A: one row per object of the Synapse export, by wave. Automatic = the converters write it; manual = a person rewrites it, guided by tsql_compat.py or the review lists.</text>
+<text x="30" y="1779.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">B: the tables of the Graph ingestion (graph-ingestion/sql). The ids are all-zero placeholders; the app key itself is never stored.</text></svg>

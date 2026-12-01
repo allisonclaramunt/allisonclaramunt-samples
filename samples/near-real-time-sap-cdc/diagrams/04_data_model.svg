@@ -1,0 +1,246 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1400" viewBox="0 0 1240 1400"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1400" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Data model: the driver table, the run log, the layers and the model</text>
+<rect x="30" y="52" width="1180" height="500" rx="10" fill="#f1f4f6" stroke="#b0bec5" stroke-width="1.2"/>
+<text x="44" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#455a64">sqldb_meta: config, run log and the views the pipeline reads (sql/01 to 03)</text>
+<rect x="45" y="85" width="420" height="307" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="255.0" y="105" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">meta.load_table</text>
+<text x="255.0" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">one row per SAP table and Silver view; unique:</text>
+<text x="255.0" y="141" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">load_group + source_system + sap_table</text>
+<line x1="53" y1="150" x2="457" y2="150" stroke="#2e7d32" stroke-width="1"/>
+<text x="57" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">load_table_id</text>
+<text x="237" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">identity key</text>
+<text x="57" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">load_group</text>
+<text x="237" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">production_hours_intraday</text>
+<text x="57" y="202" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">source_system</text>
+<text x="237" y="202" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">SYS_A</text>
+<text x="57" y="220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">sap_table</text>
+<text x="237" y="220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">AFRU ... CRHD (6 rows)</text>
+<text x="57" y="238" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">key_columns</text>
+<text x="237" y="238" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">MANDT,RUECK,RMZHL for AFRU</text>
+<text x="57" y="256" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">silver_view</text>
+<text x="237" y="256" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">sap.afru: the view it feeds</text>
+<text x="57" y="274" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">load_type</text>
+<text x="237" y="274" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">INIT or INCREMENTAL</text>
+<text x="57" y="292" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">status</text>
+<text x="237" y="292" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">Running, Loaded, Error or NULL</text>
+<text x="57" y="310" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">status_reason</text>
+<text x="237" y="310" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">text of the last status</text>
+<text x="57" y="328" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">bronze_version</text>
+<text x="237" y="328" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">Bronze version last stored</text>
+<text x="57" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">silver_version_consumed</text>
+<text x="237" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">Bronze version Silver read last</text>
+<text x="57" y="364" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">silver_refreshed_at</text>
+<text x="237" y="364" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">when Silver was last refreshed</text>
+<text x="57" y="382" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">updated_at</text>
+<text x="237" y="382" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">last change of the row (UTC)</text>
+<rect x="545" y="85" width="280" height="145" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="685.0" y="105" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">meta.column_map</text>
+<text x="685.0" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the rename list behind</text>
+<text x="685.0" y="141" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">every Silver view</text>
+<line x1="553" y1="150" x2="817" y2="150" stroke="#2e7d32" stroke-width="1"/>
+<text x="557" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">sap_table</text>
+<text x="667" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">key part 1: AFRU</text>
+<text x="557" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">column_order</text>
+<text x="667" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">position in the view</text>
+<text x="557" y="202" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">source_column</text>
+<text x="667" y="202" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">key part 2: RUECK</text>
+<text x="557" y="220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">silver_column</text>
+<text x="667" y="220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">confirmation_number</text>
+<path d="M545,170 L467,170" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="472.3" y="152" width="67.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="506" y="164.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">sap_table</text>
+<rect x="865" y="85" width="330" height="217" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="1030.0" y="105" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8a3c00">meta.run_log</text>
+<text x="1030.0" y="123" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">append-only: one row per object</text>
+<text x="1030.0" y="141" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">and cycle, never updated</text>
+<line x1="873" y1="150" x2="1187" y2="150" stroke="#ef6c00" stroke-width="1"/>
+<text x="877" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#8a3c00">run_log_id</text>
+<text x="987" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">identity key</text>
+<text x="877" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#8a3c00">cycle_id</text>
+<text x="987" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">the pipeline run ID</text>
+<text x="877" y="202" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#8a3c00">load_group</text>
+<text x="987" y="202" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">production_hours_intraday</text>
+<text x="877" y="220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#8a3c00">object_name</text>
+<text x="987" y="220" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">a Silver view or the Gold fact</text>
+<text x="877" y="238" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#8a3c00">status</text>
+<text x="987" y="238" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">refreshed, skipped or failed</text>
+<text x="877" y="256" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#8a3c00">reason</text>
+<text x="987" y="256" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">e.g. no Bronze change</text>
+<text x="877" y="274" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#8a3c00">source_marker</text>
+<text x="987" y="274" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">Bronze version or Silver time</text>
+<text x="877" y="292" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#8a3c00">logged_at</text>
+<text x="987" y="292" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">when it was written (UTC)</text>
+<path d="M865,285 L467,285" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="579.5" y="267" width="173.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="666" y="279.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">object_name = silver_view</text>
+<rect x="45" y="440" width="420" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="255.0" y="462.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">meta.v_cycle_tables</text>
+<text x="255.0" y="479.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">step 1: sap_table, silver_view and</text>
+<text x="255.0" y="496.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">silver_version_consumed (-1 when never);</text>
+<text x="255.0" y="513.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">leaves out the INIT + Running tables</text>
+<path d="M255,392 L255,438" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="545" y="440" width="280" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="685.0" y="462.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">meta.v_gold_gate</text>
+<text x="685.0" y="479.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">step 4: source_marker, last_marker</text>
+<text x="685.0" y="496.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">and input_changed (0 or 1)</text>
+<text x="685.0" y="513.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">per load group (see 07)</text>
+<path d="M467,372 L685,372 L685,438" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="503.3" y="354" width="133.39999999999998" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="570" y="366.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">silver_refreshed_at</text>
+<path d="M940,302 L940,405 L760,405 L760,438" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="780.0" y="387" width="140.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="850" y="399.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">Gold rows, refreshed</text>
+<rect x="865" y="440" width="330" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1030.0" y="462.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">meta.v_gold_refresh_gaps</text>
+<text x="1030.0" y="479.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">+ v_freshness_summary, v_freshness_breaches:</text>
+<text x="1030.0" y="496.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">gaps between Gold refreshes (24 hours),</text>
+<text x="1030.0" y="513.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">median, max, windows over 20 minutes</text>
+<path d="M1110,302 L1110,438" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="590" width="1180" height="720" rx="10" fill="#f1f4f6" stroke="#b0bec5" stroke-width="1.2"/>
+<text x="44" y="610" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#455a64">Lakehouses and the model: from Bronze to the report</text>
+<path d="M45,640 A115.0,10 0 0,1 275,640 L275,780 A115.0,10 0 0,1 45,780 Z" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<path d="M45,640 A115.0,10 0 0,0 275,640" fill="none" stroke="#546e7a" stroke-width="1.6"/>
+<text x="160.0" y="675.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Bronze: mirrored tables</text>
+<text x="160.0" y="692.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">AFRU, AFKO, AFPO, AFVC,</text>
+<text x="160.0" y="709.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">AFVV, CRHD: every SAP</text>
+<text x="160.0" y="726.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">column, upsert by key;</text>
+<text x="160.0" y="743.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Silver reads them through</text>
+<text x="160.0" y="760.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">shortcuts: no copy</text>
+<rect x="300" y="630" width="320" height="289" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="460.0" y="650" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">lh_silver.sap.afru</text>
+<text x="460.0" y="668" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">rename-only view of AFRU, from the</text>
+<text x="460.0" y="686" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">meta.column_map rows (04_silver_mlv.sql)</text>
+<line x1="308" y1="695" x2="612" y2="695" stroke="#2e7d32" stroke-width="1"/>
+<text x="312" y="711" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">confirmation_number</text>
+<text x="472" y="711" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">RUECK, key part 1</text>
+<text x="312" y="729" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">confirmation_counter</text>
+<text x="472" y="729" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">RMZHL, key part 2</text>
+<text x="312" y="747" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">order_number</text>
+<text x="472" y="747" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">AUFNR</text>
+<text x="312" y="765" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">operation_number</text>
+<text x="472" y="765" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">VORNR</text>
+<text x="312" y="783" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">work_centre</text>
+<text x="472" y="783" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">ARBPL</text>
+<text x="312" y="801" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">plant</text>
+<text x="472" y="801" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">WERKS</text>
+<text x="312" y="819" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">actual_work</text>
+<text x="472" y="819" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">ISM01</text>
+<text x="312" y="837" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">actual_work_unit</text>
+<text x="472" y="837" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">ILE01: H or MIN</text>
+<text x="312" y="855" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">posting_date</text>
+<text x="472" y="855" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">BUDAT: counts here</text>
+<text x="312" y="873" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">entry_date</text>
+<text x="472" y="873" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">ERSDA: not used</text>
+<text x="312" y="891" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">reversal_flag</text>
+<text x="472" y="891" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">STOKZ: not used</text>
+<text x="312" y="909" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">reversed_counter</text>
+<text x="472" y="909" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">STZHL: set = reversal</text>
+<path d="M275,710 L298,710" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="645" y="630" width="315" height="235" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="802.5" y="650" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">lh_silver.sap.operations</text>
+<text x="802.5" y="668" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">stands in for the Silver join of</text>
+<text x="802.5" y="686" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">AFKO, AFVC, AFVV and CRHD</text>
+<line x1="653" y1="695" x2="952" y2="695" stroke="#2e7d32" stroke-width="1"/>
+<text x="657" y="711" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">order_number</text>
+<text x="817" y="711" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">AUFNR</text>
+<text x="657" y="729" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">operation_number</text>
+<text x="817" y="729" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">VORNR</text>
+<text x="657" y="747" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">work_centre</text>
+<text x="817" y="747" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">ARBPL</text>
+<text x="657" y="765" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">plant</text>
+<text x="817" y="765" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">WERKS</text>
+<text x="657" y="783" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">standard_value</text>
+<text x="817" y="783" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">AFVV.VGW03</text>
+<text x="657" y="801" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">standard_value_unit</text>
+<text x="817" y="801" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">AFVV.VGE03</text>
+<text x="657" y="819" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">operation_quantity</text>
+<text x="817" y="819" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">AFVV.MGVRG</text>
+<text x="657" y="837" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">base_quantity</text>
+<text x="817" y="837" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">BMSCH: 0 read as 1</text>
+<text x="657" y="855" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">scheduled_start_date</text>
+<text x="817" y="855" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">FSAVD: plan day</text>
+<rect x="985" y="630" width="210" height="145" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1090.0" y="650" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">workcentre_targets</text>
+<text x="1090.0" y="668" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">in lh_bronze.data_exchange,</text>
+<text x="1090.0" y="686" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">landed raw from the workbook</text>
+<line x1="993" y1="695" x2="1187" y2="695" stroke="#2e7d32" stroke-width="1"/>
+<text x="997" y="711" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">Plant</text>
+<text x="1082" y="711" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PL01</text>
+<text x="997" y="729" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">WorkCentre</text>
+<text x="1082" y="729" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">ASM01</text>
+<text x="997" y="747" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">Mon ... Sun</text>
+<text x="1082" y="747" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">hours; blank</text>
+<text x="997" y="765" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20"></text>
+<text x="1082" y="765" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">= no target</text>
+<rect x="645" y="990" width="550" height="181" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="920.0" y="1010" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">lh_gold.gold.fact_workcentre_day</text>
+<text x="920.0" y="1028" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">one row per production day x plant x work centre that has actual or planned hours</text>
+<line x1="653" y1="1037" x2="1187" y2="1037" stroke="#2e7d32" stroke-width="1"/>
+<text x="657" y="1053" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">production_day</text>
+<text x="797" y="1053" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">posting day, or scheduled start day for the plan</text>
+<text x="657" y="1071" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">plant</text>
+<text x="797" y="1071" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PL01</text>
+<text x="657" y="1089" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">work_centre</text>
+<text x="797" y="1089" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">ASM01</text>
+<text x="657" y="1107" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">work_centre_key</text>
+<text x="797" y="1107" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">plant|work_centre: PL01|ASM01</text>
+<text x="657" y="1125" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">actual_hours</text>
+<text x="797" y="1125" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">confirmed hours; reversals count negative</text>
+<text x="657" y="1143" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">planned_hours</text>
+<text x="797" y="1143" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">standard value x quantity / base quantity</text>
+<text x="657" y="1161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">target_hours</text>
+<text x="797" y="1161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">for the day&#x27;s weekday; 0 when there is none</text>
+<path d="M460,919 L460,965 L700,965 L700,988" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="516.4" y="947" width="87.19999999999999" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="560" y="959.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">actual hours</text>
+<path d="M800,865 L800,988" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="806" y="954" width="93.8" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="810" y="966.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">planned hours</text>
+<path d="M1090,775 L1090,988" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1096" y="954" width="87.19999999999999" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1100" y="966.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">target hours</text>
+<rect x="45" y="990" width="330" height="145" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="210.0" y="1010" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">gold.dim_date</text>
+<text x="210.0" y="1028" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">one row per calendar day (not built here)</text>
+<line x1="53" y1="1037" x2="367" y2="1037" stroke="#546e7a" stroke-width="1"/>
+<text x="57" y="1053" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">date</text>
+<text x="172" y="1053" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">key</text>
+<text x="57" y="1071" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">year</text>
+<text x="172" y="1071" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026</text>
+<text x="57" y="1089" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">month_name</text>
+<text x="172" y="1089" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">sorted by month_number</text>
+<text x="57" y="1107" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">month_number</text>
+<text x="172" y="1107" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">hidden</text>
+<text x="57" y="1125" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">weekday</text>
+<text x="172" y="1125" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Mon ... Sun</text>
+<rect x="45" y="1155" width="330" height="127" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="210.0" y="1175" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">gold.dim_work_centre</text>
+<text x="210.0" y="1193" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">one row per plant and work centre (not built here)</text>
+<line x1="53" y1="1202" x2="367" y2="1202" stroke="#546e7a" stroke-width="1"/>
+<text x="57" y="1218" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">work_centre_key</text>
+<text x="182" y="1218" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">key, hidden: PL01|ASM01</text>
+<text x="57" y="1236" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">plant</text>
+<text x="182" y="1236" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">PL01</text>
+<text x="57" y="1254" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">work_centre</text>
+<text x="182" y="1254" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">ASM01</text>
+<text x="57" y="1272" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">work_centre_name</text>
+<text x="182" y="1272" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the readable name</text>
+<path d="M645,1050 L377,1050" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="437.7" y="1032" width="146.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="511" y="1044.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">production_day = date</text>
+<path d="M645,1165 L510,1165 L510,1205 L377,1205" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="524.5" y="1147" width="107.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="578" y="1159.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">work_centre_key</text>
+<rect x="645" y="1193" width="550" height="72" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="920.0" y="1214.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">sm_production_hours</text>
+<text x="920.0" y="1231.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">Direct Lake model on the fact and the two dimensions; Actual Hours, Planned Hours</text>
+<text x="920.0" y="1248.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">and Actual vs Plan % = DIVIDE (blank when nothing was planned)</text>
+<path d="M920,1171 L920,1191" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="30" y="1330" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Grey panels = where the tables live. Bold column = column name; next to it, what it holds and the SAP field (AFRU, AFVV) it comes from.</text>
+<text x="30" y="1348" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Arrows between tables = how they relate (the column they share); arrows into Gold = what each source adds.</text>
+<text x="30" y="1380" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1367" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1380" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this sample</text>
+<rect x="255.0" y="1367" width="16" height="16" rx="3" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="277.0" y="1380" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Changes on every run</text>
+<rect x="415.0" y="1367" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="437.0" y="1380" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text></svg>

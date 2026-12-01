@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="602" viewBox="0 0 1240 602"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="602" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">The 6 automated rules: what each check reads, catches and lets through</text>
+<rect x="30" y="60" width="80" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Rule</text>
+<rect x="110" y="60" width="190" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="118" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Check (function)</text>
+<rect x="300" y="60" width="160" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="308" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Reads</text>
+<rect x="460" y="60" width="270" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="468" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Catches</text>
+<rect x="730" y="60" width="210" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="738" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Lets through</text>
+<rect x="940" y="60" width="270" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Example in fixtures/workspace_bad</text>
+<rect x="30" y="93" width="80" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">NAM-01</text>
+<rect x="110" y="93" width="190" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">check_item_names</text>
+<rect x="300" y="93" width="160" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="308" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">.platform of every</text>
+<text x="308" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">item folder</text>
+<rect x="460" y="93" width="270" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="468" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">no type prefix (nb_, pl_, sm_, lh_);</text>
+<text x="468" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not lowercase snake case;</text>
+<text x="468" y="145" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">nb_ or pl_ without a verb and a</text>
+<text x="468" y="162" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">thing; displayName not the folder</text>
+<rect x="730" y="93" width="210" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="738" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">nb_load_sales,</text>
+<text x="738" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pl_load_sales_intraday;</text>
+<text x="738" y="145" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">sm_sales, lh_gold: one word</text>
+<text x="738" y="162" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">is enough there</text>
+<rect x="940" y="93" width="270" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">nb_BuildCustomer: not lowercase</text>
+<text x="948" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">snake case; pl_deliveries: needs</text>
+<text x="948" y="145" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pl_&lt;verb&gt;_&lt;thing&gt;</text>
+<rect x="30" y="177" width="80" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="195" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">DEP-01</text>
+<rect x="110" y="177" width="190" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="118" y="195" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">check_hardcoded_ids</text>
+<rect x="300" y="177" width="160" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="308" y="195" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">every file of every</text>
+<text x="308" y="212" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">item</text>
+<rect x="460" y="177" width="270" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="468" y="195" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a GUID that is not an all-zero</text>
+<text x="468" y="212" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">placeholder</text>
+<rect x="730" y="177" width="210" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="738" y="195" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">logicalIds: zeros plus a</text>
+<text x="738" y="212" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">counter, upper case too;</text>
+<text x="738" y="229" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">IDs in config/ (they</text>
+<text x="738" y="246" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">belong there)</text>
+<rect x="940" y="177" width="270" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="195" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pipeline-content.json:53 of</text>
+<text x="948" y="212" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pl_load_sales: the ID the tests</text>
+<text x="948" y="229" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">plant for @@HARDCODED_ID@@</text>
+<rect x="30" y="261" width="80" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="279" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">LAY-04</text>
+<rect x="110" y="261" width="190" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118" y="279" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">check_calculated_columns</text>
+<rect x="300" y="261" width="160" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="308" y="279" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">.tmdl files of</text>
+<text x="308" y="296" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">semantic models</text>
+<rect x="460" y="261" width="270" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="468" y="279" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a line column &lt;name&gt; = &lt;expr&gt;,</text>
+<text x="468" y="296" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">with a quoted or a bare name</text>
+<rect x="730" y="261" width="210" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="738" y="279" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">measures; source columns</text>
+<text x="738" y="296" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(no = sign); .tmdl files</text>
+<text x="738" y="313" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">outside a semantic model</text>
+<rect x="940" y="261" width="270" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="279" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">fact_sales_order.tmdl:22 margin;</text>
+<text x="948" y="296" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">dim_customer.tmdl:16</text>
+<text x="948" y="313" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">&#x27;Customer Label&#x27;</text>
+<rect x="30" y="328" width="80" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">LAY-01</text>
+<rect x="110" y="328" width="190" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="118" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">check_bronze_row_filters</text>
+<rect x="300" y="328" width="160" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="308" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">config/</text>
+<text x="308" y="363" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">load_table.csv</text>
+<rect x="460" y="328" width="270" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="468" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a row_filter on any row, active</text>
+<text x="468" y="363" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">or not: an inactive row can be</text>
+<text x="468" y="380" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">switched on</text>
+<rect x="730" y="328" width="210" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="738" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">blank or spaces-only</text>
+<text x="738" y="363" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">filters</text>
+<rect x="940" y="328" width="270" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">load_table.csv:2 KNA1 (SYS_A):</text>
+<text x="948" y="363" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">LAND1 = &#x27;DE&#x27;; line 4 VBAK:</text>
+<text x="948" y="380" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">ERDAT &gt;= &#x27;20240101&#x27;</text>
+<rect x="30" y="395" width="80" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="413" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">DQ-01</text>
+<rect x="110" y="395" width="190" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118" y="413" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">check_gold_dq_coverage</text>
+<rect x="300" y="395" width="160" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="308" y="413" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">config/gold_table.csv,</text>
+<text x="308" y="430" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">config/dq_check.csv</text>
+<rect x="460" y="395" width="270" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="468" y="413" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">an active Gold table with no</text>
+<text x="468" y="430" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">active check (names matched</text>
+<text x="468" y="447" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">without case)</text>
+<rect x="730" y="395" width="210" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="738" y="413" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">inactive Gold tables</text>
+<text x="738" y="430" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(dim_sales_channel_old)</text>
+<rect x="940" y="395" width="270" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="413" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">gold_table.csv:4 fact_delivery:</text>
+<text x="948" y="430" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">no check; line 5 dim_material:</text>
+<text x="948" y="447" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">only an inactive check</text>
+<rect x="30" y="462" width="80" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="480" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">CFG-02</text>
+<rect x="110" y="462" width="190" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="118" y="480" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">check_source_owners</text>
+<rect x="300" y="462" width="160" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="308" y="480" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">config/</text>
+<text x="308" y="497" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">load_table.csv</text>
+<rect x="460" y="462" width="270" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="468" y="480" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">an active source table (per</text>
+<text x="468" y="497" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">source system) with no owner</text>
+<text x="468" y="514" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pipeline, or with more than one</text>
+<rect x="730" y="462" width="210" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="738" y="480" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the same owner on</text>
+<text x="738" y="497" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">several rows; inactive</text>
+<text x="738" y="514" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">rows</text>
+<rect x="940" y="462" width="270" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="948" y="480" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">load_table.csv:5 VBAP (SYS_A):</text>
+<text x="948" y="497" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pl_load_sales and</text>
+<text x="948" y="514" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pl_load_sales_intraday;</text>
+<text x="948" y="531" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">line 8 LIKP: no owner</text>
+<text x="30" y="572" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Rows in the order lint_workspace runs the checks (its CHECKS list). Every check adds its findings; none stops the run.</text>
+<text x="30" y="590" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Run on the stored bad export, the linter gives 10 findings: every planted one except DEP-01, which only the tests plant.</text></svg>

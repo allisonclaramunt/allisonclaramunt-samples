@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1086" viewBox="0 0 1240 1086"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1086" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">The change gates: when a layer works, and when it only logs</text>
+<rect x="30" y="52" width="1180" height="950" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="72.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">pl_cycle_intraday (numbers as in 02_cycle)</text>
+<rect x="50" y="90" width="400" height="72" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="250.0" y="111.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">1. lkp_cycle_tables</text>
+<text x="250.0" y="128.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">meta.v_cycle_tables: the tables of the load group;</text>
+<text x="250.0" y="145.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">silver_version_consumed is -1 when never read</text>
+<path d="M250,162 L250,188" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="50" y="190" width="400" height="110" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="250.0" y="213.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">2. nb_read_bronze_versions</text>
+<text x="250.0" y="230.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">lists each table&#x27;s _delta_log folder: the highest</text>
+<text x="250.0" y="247.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">commit (.json) or checkpoint version wins;</text>
+<text x="250.0" y="264.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">10.checkpoint, 11.json, 12.json give 12 (0 to 9 aged</text>
+<text x="250.0" y="281.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">out); an unreadable log gives -1</text>
+<rect x="50" y="330" width="400" height="90" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="250.0" y="352.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Why -1 when the log is unreadable</text>
+<text x="250.0" y="369.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">an unreadable log is not &quot;no change&quot;:</text>
+<text x="250.0" y="386.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-1 is never greater than the version</text>
+<text x="250.0" y="403.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">consumed, and it is logged as failed</text>
+<rect x="480" y="80" width="715" height="455" rx="10" fill="#f1f4f6" stroke="#b0bec5" stroke-width="1.2"/>
+<text x="494" y="100" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#455a64">fe_silver_views: for each table, 4 at a time (steps 3 to 3b)</text>
+<polygon points="640,130.0 790.0,190 640,250.0 490.0,190" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="640" y="176.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">3. if_bronze_changed</text>
+<text x="640" y="193.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">bronze_version greater than</text>
+<text x="640" y="209.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">silver_version_consumed?</text>
+<path d="M450,245 L465,245 L465,190 L488,190" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="815" y="154" width="365" height="72" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="997.5" y="175.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">3a. nb_refresh_silver_view</text>
+<text x="997.5" y="192.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">creates the view from meta.column_map when it is</text>
+<text x="997.5" y="209.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">missing, then refreshes it</text>
+<path d="M790,190 L813,190" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="787.1" y="166" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="801" y="178.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<rect x="815" y="280" width="210" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="920.0" y="302.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1b5e20">3b. sp_mark_silver_refreshed</text>
+<text x="920.0" y="319.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#1b5e20">consumed = bronze_version,</text>
+<text x="920.0" y="335.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#1b5e20">silver_refreshed_at = now;</text>
+<text x="920.0" y="352.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#1b5e20">logs refreshed</text>
+<rect x="1035" y="280" width="145" height="90" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1107.5" y="310.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#8e1b1b">sp_log_silver_failed</text>
+<text x="1107.5" y="327.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8e1b1b">logs failed with</text>
+<text x="1107.5" y="343.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#8e1b1b">the error message</text>
+<path d="M920,226 L920,278" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="924" y="238" width="67.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="928" y="250.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">succeeded</text>
+<path d="M1107,226 L1107,278" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1111" y="238" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1115" y="250.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">failed</text>
+<path d="M640,250 L640,293" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="644" y="260" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="648" y="272.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<polygon points="640,295.0 750.0,340 640,385.0 530.0,340" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="640" y="335.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">bronze_version</text>
+<text x="640" y="351.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">is -1?</text>
+<rect x="500" y="430" width="200" height="80" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="600.0" y="455.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">sp_log_silver_skipped</text>
+<text x="600.0" y="472.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">logs failed: Bronze</text>
+<text x="600.0" y="489.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">Delta log unreadable</text>
+<rect x="720" y="430" width="200" height="80" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="820.0" y="455.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">sp_log_silver_skipped</text>
+<text x="820.0" y="472.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">logs skipped:</text>
+<text x="820.0" y="489.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">no Bronze change</text>
+<path d="M585,362 L585,428" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="553.2" y="382" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="577" y="394.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">yes</text>
+<path d="M695,362 L705,362 L705,400 L790,400 L790,428" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="734.4" y="376" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="745" y="388.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<rect x="50" y="575" width="1145" height="410" rx="10" fill="#f1f4f6" stroke="#b0bec5" stroke-width="1.2"/>
+<text x="64" y="595" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#455a64">Gold gate: once per run, when every table is done (steps 4 to 5b)</text>
+<rect x="65" y="615" width="380" height="110" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="255.0" y="638.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">4. lkp_gold_gate</text>
+<text x="255.0" y="655.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">meta.v_gold_gate for the load group:</text>
+<text x="255.0" y="672.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">source_marker = latest silver_refreshed_at</text>
+<text x="255.0" y="689.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">last_marker = source_marker of the last</text>
+<text x="255.0" y="706.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">Gold refresh that succeeded (run log)</text>
+<text x="480" y="625" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#37474f">meta.v_gold_gate: how input_changed is set (markers only grow)</text>
+<rect x="480" y="635" width="190" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="486" y="651" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">source_marker</text>
+<rect x="670" y="635" width="190" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="676" y="651" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">last_marker</text>
+<rect x="860" y="635" width="110" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="866" y="651" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">input_changed</text>
+<rect x="970" y="635" width="200" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="976" y="651" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">so Gold</text>
+<rect x="480" y="664" width="190" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="486" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">none: no Silver refresh</text>
+<rect x="670" y="664" width="190" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="676" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">any</text>
+<rect x="860" y="664" width="110" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="866" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">0</text>
+<rect x="970" y="664" width="200" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="976" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">is skipped</text>
+<rect x="480" y="693" width="190" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="486" y="709" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">2026-11-03 06:01:25</text>
+<rect x="670" y="693" width="190" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="676" y="709" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">none: first Gold refresh</text>
+<rect x="860" y="693" width="110" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="866" y="709" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">1</text>
+<rect x="970" y="693" width="200" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="976" y="709" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">runs</text>
+<rect x="480" y="722" width="190" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="486" y="738" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">06:49:20</text>
+<rect x="670" y="722" width="190" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="676" y="738" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">06:25:00</text>
+<rect x="860" y="722" width="110" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="866" y="738" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">1</text>
+<rect x="970" y="722" width="200" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="976" y="738" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">runs: Silver moved</text>
+<rect x="480" y="751" width="190" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="486" y="767" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">06:25:00</text>
+<rect x="670" y="751" width="190" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="676" y="767" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">06:25:00</text>
+<rect x="860" y="751" width="110" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="866" y="767" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">0</text>
+<rect x="970" y="751" width="200" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="976" y="767" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">is skipped</text>
+<polygon points="255,770.0 400.0,820 255,870.0 110.0,820" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="255" y="815.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">5. if_silver_changed</text>
+<text x="255" y="831.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">input_changed = 1?</text>
+<path d="M255,725 L255,768" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="90" y="895" width="330" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="255.0" y="919.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">sp_log_gold_skipped</text>
+<text x="255.0" y="936.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">logs skipped: no Silver change</text>
+<path d="M255,870 L255,893" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="259" y="869" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="263" y="881.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<rect x="480" y="785" width="700" height="72" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="830.0" y="806.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">5a. nb_refresh_gold_workcentre</text>
+<text x="830.0" y="823.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">refresh_with_logging asks has_input_changed again: no source marker gives failed</text>
+<text x="830.0" y="840.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">(&quot;cannot tell&quot;); an error gives failed with the real reason; else rebuilds: refreshed</text>
+<path d="M400,820 L478,820" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="425.1" y="796" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="439" y="808.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<rect x="480" y="893" width="340" height="72" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="650.0" y="914.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">5b. sp_log_gold</text>
+<text x="650.0" y="931.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">writes the row the notebook returned:</text>
+<text x="650.0" y="948.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">refreshed or failed, with the reason</text>
+<rect x="840" y="893" width="340" height="72" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1010.0" y="914.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">sp_log_gold_failed</text>
+<text x="1010.0" y="931.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">the notebook activity itself failed:</text>
+<text x="1010.0" y="948.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">logs failed with the error message</text>
+<path d="M650,857 L650,891" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="654" y="861" width="67.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="658" y="873.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">succeeded</text>
+<path d="M1010,857 L1010,891" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1014" y="861" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1018" y="873.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">failed</text>
+<path d="M700,535 L700,573" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="706" y="544" width="265.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="710" y="556.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">when every table is done, failed or not</text>
+<text x="30" y="1016" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Numbers = the execution order, as in 02_cycle. Dashed frame = what pl_cycle_intraday runs; grey panels = the loop per table and the Gold gate.</text>
+<text x="30" y="1034" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">A marker is anything that only grows: a Delta version for Silver, the time Silver last changed for Gold.</text>
+<text x="30" y="1066" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1053" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1066" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this sample</text>
+<rect x="255.0" y="1053" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="277.0" y="1066" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<polygon points="372.6,1052 381.6,1061 372.6,1070 363.6,1061" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="386.6" y="1066" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Decision (yes / no)</text>
+<rect x="518.3" y="1053" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="540.3" y="1066" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>
