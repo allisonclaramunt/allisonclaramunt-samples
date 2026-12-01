@@ -1,0 +1,24 @@
+table dim_customer
+
+	column sk_customer
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sk_customer
+
+	column customer_code
+		dataType: string
+		sourceColumn: customer_code
+
+	column customer_name
+		dataType: string
+		sourceColumn: customer_name
+
+	column 'Customer Label' = dim_customer[customer_code] & " " & dim_customer[customer_name]
+		dataType: string
+
+	partition dim_customer = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			schemaName: dbo
+			expressionSource: lh_gold

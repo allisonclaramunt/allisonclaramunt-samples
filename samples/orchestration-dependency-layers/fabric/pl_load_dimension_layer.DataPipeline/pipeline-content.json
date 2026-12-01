@@ -1,0 +1,70 @@
+{
+  "properties": {
+    "description": "Runs the dimension notebooks of one layer in parallel, a bounded number at a time. Called by pl_load_dimensions once per layer; fails when any notebook still fails after its retries.",
+    "parameters": {
+      "layer_no": {
+        "type": "int",
+        "defaultValue": 1
+      },
+      "items": {
+        "type": "array",
+        "defaultValue": []
+      }
+    },
+    "activities": [
+      {
+        "name": "for_each_dimension",
+        "description": "Parallel inside one layer. batchCount bounds how many Spark sessions start at once on shared capacity.",
+        "type": "ForEach",
+        "dependsOn": [],
+        "typeProperties": {
+          "isSequential": false,
+          "batchCount": 4,
+          "items": {
+            "value": "@pipeline().parameters.items",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "run_dimension_notebook",
+              "description": "One dimension. Retries cover sessions that fail at start-up on busy capacity.",
+              "type": "TridentNotebook",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 180,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "notebookId": {
+                  "value": "@item().notebook_id",
+                  "type": "Expression"
+                },
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "sessionTag": "dimension_layer",
+                "parameters": {
+                  "dimension_name": {
+                    "value": {
+                      "value": "@item().dimension_name",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "layer_no": {
+                    "value": {
+                      "value": "@pipeline().parameters.layer_no",
+                      "type": "Expression"
+                    },
+                    "type": "int"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

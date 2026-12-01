@@ -1,0 +1,175 @@
+{
+  "properties": {
+    "description": "Loads every active file of one load group: Lookup on meta.v_file_orchestration, then nb_load_file per file, 10 in parallel. A failed file is logged and the others carry on; the run fails at the end if any file failed.",
+    "parameters": {
+      "load_group": {
+        "type": "string",
+        "defaultValue": "planning"
+      }
+    },
+    "variables": {
+      "failed_files": {
+        "type": "Array",
+        "defaultValue": []
+      }
+    },
+    "activities": [
+      {
+        "name": "Lookup files of load group",
+        "description": "Active files of the requested load group, one row per file.",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60
+        },
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {
+              "value": "SELECT load_group, file_id, file_key, folder_path, file_name_pattern, sheet_name, header_row, target_table, load_mode, source_tag_rule FROM meta.v_file_orchestration WHERE load_group = '@{pipeline().parameters.load_group}' ORDER BY file_id",
+              "type": "Expression"
+            },
+            "queryTimeout": "00:05:00",
+            "partitionOption": "None"
+          },
+          "firstRowOnly": false,
+          "datasetSettings": {
+            "type": "AzureSqlTable",
+            "typeProperties": {
+              "database": "sqldb_meta"
+            },
+            "externalReferences": {
+              "connection": "<connection-id>"
+            }
+          }
+        }
+      },
+      {
+        "name": "For each file",
+        "description": "One iteration per file, 10 at a time. A failed file fails only its own iteration.",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "Lookup files of load group",
+            "dependencyConditions": [ "Succeeded" ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@activity('Lookup files of load group').output.value",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 10,
+          "activities": [
+            {
+              "name": "Load file",
+              "type": "TridentNotebook",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 0
+              },
+              "typeProperties": {
+                "notebookId": "00000000-0000-0000-0000-000000006001",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "file_key": { "value": { "value": "@item().file_key", "type": "Expression" }, "type": "string" },
+                  "folder_path": { "value": { "value": "@item().folder_path", "type": "Expression" }, "type": "string" },
+                  "file_name_pattern": { "value": { "value": "@item().file_name_pattern", "type": "Expression" }, "type": "string" },
+                  "sheet_name": { "value": { "value": "@item().sheet_name", "type": "Expression" }, "type": "string" },
+                  "header_row": { "value": { "value": "@item().header_row", "type": "Expression" }, "type": "int" },
+                  "target_table": { "value": { "value": "@item().target_table", "type": "Expression" }, "type": "string" },
+                  "load_mode": { "value": { "value": "@item().load_mode", "type": "Expression" }, "type": "string" },
+                  "source_tag_rule": { "value": { "value": "@item().source_tag_rule", "type": "Expression" }, "type": "string" }
+                }
+              }
+            },
+            {
+              "name": "Log file failure",
+              "description": "One run_log row per failed file: folder, file and the notebook's error.",
+              "type": "SqlServerStoredProcedure",
+              "dependsOn": [
+                {
+                  "activity": "Load file",
+                  "dependencyConditions": [ "Failed" ]
+                }
+              ],
+              "policy": {
+                "timeout": "0.00:05:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 30
+              },
+              "typeProperties": {
+                "storedProcedureName": "[meta].[usp_log_file_failure]",
+                "storedProcedureParameters": {
+                  "pipeline_run_id": { "value": { "value": "@pipeline().RunId", "type": "Expression" }, "type": "String" },
+                  "load_group": { "value": { "value": "@pipeline().parameters.load_group", "type": "Expression" }, "type": "String" },
+                  "file_id": { "value": { "value": "@item().file_id", "type": "Expression" }, "type": "Int32" },
+                  "file_key": { "value": { "value": "@item().file_key", "type": "Expression" }, "type": "String" },
+                  "folder_path": { "value": { "value": "@item().folder_path", "type": "Expression" }, "type": "String" },
+                  "error_message": { "value": { "value": "@activity('Load file').error.message", "type": "Expression" }, "type": "String" }
+                }
+              },
+              "externalReferences": {
+                "connection": "<connection-id>"
+              }
+            },
+            {
+              "name": "Remember failed file",
+              "description": "Collects the failed file for the final check. Append is safe in a parallel ForEach.",
+              "type": "AppendVariable",
+              "dependsOn": [
+                {
+                  "activity": "Load file",
+                  "dependencyConditions": [ "Failed" ]
+                }
+              ],
+              "typeProperties": {
+                "variableName": "failed_files",
+                "value": {
+                  "value": "@concat(item().file_key, ' (', item().folder_path, ')')",
+                  "type": "Expression"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Any file failed",
+        "description": "Every file has had its turn; now fail the run if any of them failed, naming them.",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "For each file",
+            "dependencyConditions": [ "Completed" ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@greater(length(variables('failed_files')), 0)",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "Fail run with file list",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Load group ', pipeline().parameters.load_group, ': ', string(length(variables('failed_files'))), ' file(s) failed: ', join(variables('failed_files'), ', '), '. Details in meta.run_log.')",
+                  "type": "Expression"
+                },
+                "errorCode": "FILE_LOAD_FAILED"
+              }
+            }
+          ],
+          "ifFalseActivities": []
+        }
+      }
+    ]
+  }
+}

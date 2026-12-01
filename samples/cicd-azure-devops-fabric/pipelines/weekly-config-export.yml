@@ -1,0 +1,83 @@
+# Weekly export of the metadata database's config rows to git.
+#
+# The config rows live in the database, not in git. Once a week this pipeline writes each config
+# table to a CSV file and commits the files to the branch "config-export", so every change of the
+# config has a dated, diffable history. It is a record, not a release: nothing is deployed.
+#
+# Prerequisites:
+# - the build service has "Contribute" on the config-export branch (Project Settings > Repositories > Security);
+# - the service connection <service-connection> can read the DEV metadata database.
+
+trigger: none
+pr: none
+
+schedules:
+  - cron: '0 4 * * 1'
+    displayName: Weekly config export (Monday 04:00 UTC)
+    branches:
+      include:
+        - main
+    always: true
+
+pool:
+  vmImage: windows-latest
+
+variables:
+  # Linked to Key Vault: sql-server, sql-database of the DEV metadata database
+  - group: vg-release-dev
+  - name: export_branch
+    value: config-export
+  - name: export_dir
+    value: config_export
+
+steps:
+  - checkout: self
+    persistCredentials: true
+    fetchDepth: 0
+
+  # Step 1: work on the export branch, on top of its history (created on the first run)
+  - pwsh: |
+      git config user.name "Config export"
+      git config user.email "noreply@example.com"
+      git ls-remote --exit-code --heads origin $(export_branch) | Out-Null
+      if ($LASTEXITCODE -eq 0) {
+        git fetch origin $(export_branch)
+        git checkout -B $(export_branch) FETCH_HEAD
+      } else {
+        git checkout -B $(export_branch)
+      }
+    displayName: Check out the export branch
+
+  # Step 2: one CSV per config table, sorted by its key so the weekly diff shows only real changes
+  - task: AzureCLI@2
+    displayName: Export config rows to CSV
+    inputs:
+      azureSubscription: '<service-connection>'
+      scriptType: pscore
+      scriptLocation: inlineScript
+      inlineScript: |
+        Install-Module SqlServer -Scope CurrentUser -Force -AllowClobber
+        $token = az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv
+        $tables = [ordered]@{
+          'meta.load_table' = 'source_system, source_table'
+          'meta.column_map' = 'source_system, source_table, source_column'
+        }
+        New-Item -ItemType Directory -Force -Path "$(export_dir)" | Out-Null
+        foreach ($table in $tables.Keys) {
+          $query = "SELECT * FROM $table ORDER BY $($tables[$table]);"
+          # UTF-8 on purpose: read as ANSI, accents would double and break the next load
+          Invoke-Sqlcmd -ServerInstance "$(sql-server)" -Database "$(sql-database)" -AccessToken $token -Query $query -ErrorAction Stop |
+            Export-Csv -Path "$(export_dir)/$table.csv" -NoTypeInformation -Encoding utf8
+        }
+
+  # Step 3: commit only when a row changed
+  - pwsh: |
+      git add "$(export_dir)"
+      git diff --cached --quiet
+      if ($LASTEXITCODE -eq 0) {
+        Write-Host "No config change this week; nothing to commit."
+        exit 0
+      }
+      git commit -m "Config export $(Build.BuildNumber)"
+      git push origin "HEAD:refs/heads/$(export_branch)"
+    displayName: Commit the export

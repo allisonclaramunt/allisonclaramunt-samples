@@ -1,0 +1,94 @@
+# CD: one build, then DEV -> QA -> PROD, all from the same commit.
+#
+# - BUILD runs once per merge into main and publishes one artifact ("release"): the items, the
+#   release scripts and the DACPAC. Every stage deploys that artifact, so all three stages get
+#   exactly the same commit, never a later one.
+# - Each stage backs up the config rows, previews and publishes the schema, merges the config rows,
+#   publishes the Fabric items and then runs the post-deployment checks (templates/release-stage.yml).
+# - PROD waits for the approval set on the Azure DevOps environment "fabric-prod"
+#   (Pipelines > Environments > fabric-prod > Approvals and checks).
+# - Secrets come from variable groups linked to Key Vault, one per stage; nothing secret is in git.
+
+name: rel_$(Date:yyyyMMdd)$(Rev:_r)
+
+trigger:
+  branches:
+    include:
+      - main
+
+pr: none
+
+stages:
+  - stage: BUILD
+    displayName: Build the release artifact
+    jobs:
+      - job: build
+        pool:
+          vmImage: windows-latest
+        steps:
+          - checkout: self
+            fetchDepth: 1
+
+          - task: UsePythonVersion@0
+            displayName: Use Python 3.10
+            inputs:
+              versionSpec: '3.10'
+
+          # Step 1: the same checks as the pull request, on the merged commit
+          - script: |
+              python -m pip install pytest
+              python checks/check_item_definitions.py fabric
+              python checks/find_hardcoded_ids.py fabric deploy/parameter.yml
+              python checks/check_parameter_coverage.py deploy/parameter.yml
+              python -m pytest tests -q
+            displayName: Checks on the merged commit
+
+          # Step 2: build the DACPAC of the metadata database
+          - script: dotnet build sql/sqldb_meta.sqlproj --configuration Release --output $(Build.ArtifactStagingDirectory)/dacpac
+            displayName: Build sqldb_meta.dacpac
+
+          # Step 3: copy what the stages deploy
+          - task: CopyFiles@2
+            displayName: Collect release files
+            inputs:
+              SourceFolder: $(Build.SourcesDirectory)
+              Contents: |
+                fabric/**
+                deploy/**
+                sql/release/**
+              TargetFolder: $(Build.ArtifactStagingDirectory)
+
+          - publish: $(Build.ArtifactStagingDirectory)
+            artifact: release
+            displayName: Publish the release artifact
+
+  - stage: DEV
+    displayName: Release to DEV
+    dependsOn: BUILD
+    jobs:
+      - template: templates/release-stage.yml
+        parameters:
+          stage: DEV
+          environment: fabric-dev
+          variableGroup: vg-release-dev
+
+  - stage: QA
+    displayName: Release to QA
+    dependsOn: DEV
+    jobs:
+      - template: templates/release-stage.yml
+        parameters:
+          stage: QA
+          environment: fabric-qa
+          variableGroup: vg-release-qa
+
+  - stage: PROD
+    displayName: Release to PROD (after approval)
+    dependsOn: QA
+    condition: succeeded('QA')
+    jobs:
+      - template: templates/release-stage.yml
+        parameters:
+          stage: PROD
+          environment: fabric-prod
+          variableGroup: vg-release-prod

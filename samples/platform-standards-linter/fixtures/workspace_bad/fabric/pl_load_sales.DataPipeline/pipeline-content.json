@@ -1,0 +1,58 @@
+{
+  "properties": {
+    "parameters": {
+      "load_group": { "type": "string", "defaultValue": "sales" }
+    },
+    "activities": [
+      {
+        "name": "lookup_load_tables",
+        "type": "Lookup",
+        "dependsOn": [],
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": "SELECT source_system, source_table FROM meta.load_table WHERE owner_pipeline = 'pl_load_sales' AND is_active = 1"
+          },
+          "datasetSettings": {
+            "type": "AzureSqlTable",
+            "typeProperties": { "database": "sqldb_meta" },
+            "externalReferences": { "connection": "<connection-id>" }
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "foreach_load_table",
+        "type": "ForEach",
+        "dependsOn": [ { "activity": "lookup_load_tables", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": {
+          "items": { "value": "@activity('lookup_load_tables').output.value", "type": "Expression" },
+          "batchCount": 4,
+          "activities": [
+            {
+              "name": "load_source_table",
+              "type": "TridentNotebook",
+              "typeProperties": {
+                "notebookId": "00000000-0000-0000-0000-000000011011",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "source_system": { "value": "@item().source_system", "type": "string" },
+                  "source_table": { "value": "@item().source_table", "type": "string" }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "build_sales_order",
+        "type": "TridentNotebook",
+        "dependsOn": [ { "activity": "foreach_load_table", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000011012",
+          "workspaceId": "@@HARDCODED_ID@@"
+        }
+      }
+    ]
+  }
+}

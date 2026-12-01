@@ -1,0 +1,12 @@
+check_id,check_name,check_type,target_workspace,target_lakehouse,target_table,column_name,key_columns,row_filter,ref_workspace,ref_lakehouse,ref_table,ref_column,allowed_values,max_age_hours,min_rows,tolerance_pct,severity,is_active
+1,Customer number filled,not_null,ws_gold,lh_gold,dim_customer,KUNNR,"source_system,NAME1",,,,,,,,,,high,1
+2,Billing document filled,not_null,ws_gold,lh_gold,fact_billing,VBELN,"VBELN,POSNR",,,,,,,,,,high,1
+3,One current row per customer and system,unique_key,ws_gold,lh_gold,dim_customer,,"KUNNR,source_system",is_current = '1',,,,,,,,,high,1
+4,One row per billing item,unique_key,ws_gold,lh_gold,fact_billing,,"VBELN,POSNR",,,,,,,,,,high,1
+5,Billing customer exists in customer dimension,referential,ws_gold,lh_gold,fact_billing,KUNNR,,,ws_gold,lh_gold,dim_customer,KUNNR,,,,,high,1
+6,Billing type is a known type,allowed_values,ws_gold,lh_gold,fact_billing,FKART,,,,,,,"F2,G2,RE",,,,medium,1
+7,Material data extracted within 26 hours,freshness,ws_gold,lh_gold,dim_material,source_extracted_at,,,,,,,,26,,,high,1
+8,Billing data extracted within 26 hours,freshness,ws_gold,lh_gold,fact_billing,source_extracted_at,,,,,,,,26,,,high,1
+9,Billing has at least 10 rows,row_count_min,ws_gold,lh_gold,fact_billing,,,,,,,,,,10,,medium,1
+10,Returns has at least 1 row,row_count_min,ws_gold,lh_gold,fact_returns,,,,,,,,,,1,,medium,1
+11,Billing net value matches source per company,reconciliation,ws_gold,lh_gold,fact_billing,NETWR,BUKRS,,ws_data,lh_bronze,billing_totals,NETWR_total,,,,0.5,high,1

@@ -1,0 +1,26 @@
+table dim_customer
+
+	column sk_customer
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sk_customer
+
+	column customer_code
+		dataType: string
+		sourceColumn: customer_code
+
+	column customer_name
+		dataType: string
+		sourceColumn: customer_name
+
+	/// Built in Gold as customer_code + " " + customer_name, not in the model
+	column customer_label
+		dataType: string
+		sourceColumn: customer_label
+
+	partition dim_customer = entity
+		mode: directLake
+		source
+			entityName: dim_customer
+			schemaName: dbo
+			expressionSource: lh_gold

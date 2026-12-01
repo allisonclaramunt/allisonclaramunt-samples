@@ -1,0 +1,138 @@
+{
+  "properties": {
+    "description": "Daily monitoring run: quality checks, freshness checks, monitoring model refresh. Fails visibly when any check fails, errors or writes no result: a green run tells you the process finished, not that the result is right.",
+    "parameters": {},
+    "activities": [
+      {
+        "name": "Log run start",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [],
+        "policy": { "timeout": "0.00:05:00", "retry": 1, "retryIntervalInSeconds": 30 },
+        "typeProperties": {
+          "storedProcedureName": "[meta].[usp_run_log_start]",
+          "storedProcedureParameters": {
+            "run_id": { "value": "@pipeline().RunId", "type": "String" },
+            "pipeline_name": { "value": "@pipeline().Pipeline", "type": "String" }
+          }
+        },
+        "externalReferences": { "connection": "<connection-id>" }
+      },
+      {
+        "name": "Run quality checks",
+        "description": "Every active check except freshness. The notebook returns its counts as JSON.",
+        "type": "TridentNotebook",
+        "dependsOn": [ { "activity": "Log run start", "dependencyConditions": [ "Succeeded" ] } ],
+        "policy": { "timeout": "0.01:00:00", "retry": 0 },
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000005001",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "run_id": { "value": "@pipeline().RunId", "type": "string" },
+            "check_group": { "value": "quality", "type": "string" }
+          }
+        }
+      },
+      {
+        "name": "Run freshness checks",
+        "description": "Freshness from the source extraction time, never from the refresh time.",
+        "type": "TridentNotebook",
+        "dependsOn": [ { "activity": "Run quality checks", "dependencyConditions": [ "Succeeded" ] } ],
+        "policy": { "timeout": "0.00:30:00", "retry": 0 },
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000005001",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "run_id": { "value": "@pipeline().RunId", "type": "string" },
+            "check_group": { "value": "freshness", "type": "string" }
+          }
+        }
+      },
+      {
+        "name": "Refresh monitoring model",
+        "description": "Refreshed before the gate, so the report shows today's failures too.",
+        "type": "PBISemanticModelRefresh",
+        "dependsOn": [ { "activity": "Run freshness checks", "dependencyConditions": [ "Succeeded" ] } ],
+        "policy": { "timeout": "0.00:30:00", "retry": 1, "retryIntervalInSeconds": 120 },
+        "typeProperties": {
+          "method": "post",
+          "groupId": "00000000-0000-0000-0000-000000000000",
+          "datasetId": "00000000-0000-0000-0000-000000005004",
+          "commitMode": "Transactional",
+          "waitOnCompletion": true,
+          "operationType": "SemanticModelRefresh"
+        },
+        "externalReferences": { "connection": "<connection-id>" }
+      },
+      {
+        "name": "Fail when any check found a problem",
+        "description": "problem_count = failed + errors + checks with no result.",
+        "type": "IfCondition",
+        "dependsOn": [ { "activity": "Refresh monitoring model", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": {
+          "expression": {
+            "value": "@or(greater(json(activity('Run quality checks').output.result.exitValue).problem_count, 0), greater(json(activity('Run freshness checks').output.result.exitValue).problem_count, 0))",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "Checks found problems",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Data-quality checks found problems. Quality: ', activity('Run quality checks').output.result.exitValue, ' Freshness: ', activity('Run freshness checks').output.result.exitValue)",
+                  "type": "Expression"
+                },
+                "errorCode": "DQ_CHECKS_FAILED"
+              }
+            }
+          ],
+          "ifFalseActivities": []
+        }
+      },
+      {
+        "name": "Log run OK",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [ { "activity": "Fail when any check found a problem", "dependencyConditions": [ "Succeeded" ] } ],
+        "policy": { "timeout": "0.00:05:00", "retry": 1, "retryIntervalInSeconds": 30 },
+        "typeProperties": {
+          "storedProcedureName": "[meta].[usp_run_log_end]",
+          "storedProcedureParameters": {
+            "run_id": { "value": "@pipeline().RunId", "type": "String" },
+            "pipeline_name": { "value": "@pipeline().Pipeline", "type": "String" },
+            "status": { "value": "OK", "type": "String" },
+            "message": { "value": "All checks passed.", "type": "String" }
+          }
+        },
+        "externalReferences": { "connection": "<connection-id>" }
+      },
+      {
+        "name": "Log run failed",
+        "description": "Runs when the gate failed, or was skipped because an earlier step failed, so the log is always closed.",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [ { "activity": "Fail when any check found a problem", "dependencyConditions": [ "Failed", "Skipped" ] } ],
+        "policy": { "timeout": "0.00:05:00", "retry": 1, "retryIntervalInSeconds": 30 },
+        "typeProperties": {
+          "storedProcedureName": "[meta].[usp_run_log_end]",
+          "storedProcedureParameters": {
+            "run_id": { "value": "@pipeline().RunId", "type": "String" },
+            "pipeline_name": { "value": "@pipeline().Pipeline", "type": "String" },
+            "status": { "value": "Failed", "type": "String" },
+            "message": { "value": "A check failed, errored or wrote no result, or a step failed. See lh_gold.dq_result for this run_id.", "type": "String" }
+          }
+        },
+        "externalReferences": { "connection": "<connection-id>" }
+      },
+      {
+        "name": "Fail the run",
+        "description": "Logging the failure succeeds; this keeps the pipeline itself red.",
+        "type": "Fail",
+        "dependsOn": [ { "activity": "Log run failed", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": {
+          "message": "Monitoring run failed. See meta.run_log and lh_gold.dq_result for this run.",
+          "errorCode": "MONITORING_RUN_FAILED"
+        }
+      }
+    ]
+  }
+}

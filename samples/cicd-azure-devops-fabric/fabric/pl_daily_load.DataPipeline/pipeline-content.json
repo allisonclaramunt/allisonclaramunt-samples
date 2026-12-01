@@ -1,0 +1,93 @@
+{
+  "properties": {
+    "parameters": {
+      "load_group": { "type": "string", "defaultValue": "daily" },
+      "release_id": { "type": "string", "defaultValue": "manual" }
+    },
+    "activities": [
+      {
+        "name": "lookup_load_tables",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": { "timeout": "0.00:10:00", "retry": 1, "retryIntervalInSeconds": 30 },
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {
+              "value": "@concat('SELECT target_table FROM meta.load_table WHERE is_active = 1 AND load_group = ''', pipeline().parameters.load_group, ''' ORDER BY target_table')",
+              "type": "Expression"
+            },
+            "queryTimeout": "00:10:00"
+          },
+          "datasetSettings": {
+            "type": "AzureSqlTable",
+            "schema": [],
+            "typeProperties": { "database": "sqldb_meta" },
+            "externalReferences": { "connection": "<connection-id>" }
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "foreach_load_table",
+        "type": "ForEach",
+        "dependsOn": [ { "activity": "lookup_load_tables", "dependencyConditions": [ "Succeeded" ] } ],
+        "typeProperties": {
+          "items": { "value": "@activity('lookup_load_tables').output.value", "type": "Expression" },
+          "isSequential": false,
+          "batchCount": 4,
+          "activities": [
+            {
+              "name": "run_nb_hello_gold",
+              "type": "TridentNotebook",
+              "dependsOn": [],
+              "policy": { "timeout": "0.01:00:00", "retry": 0 },
+              "typeProperties": {
+                "notebookId": "00000000-0000-0000-0000-000000007001",
+                "workspaceId": "00000000-0000-0000-0000-00000000a100",
+                "parameters": {
+                  "table_name": { "value": { "value": "@item().target_table", "type": "Expression" }, "type": "string" },
+                  "release_id": { "value": { "value": "@pipeline().parameters.release_id", "type": "Expression" }, "type": "string" }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "lookup_gold_marker_count",
+        "type": "Lookup",
+        "dependsOn": [ { "activity": "foreach_load_table", "dependencyConditions": [ "Succeeded" ] } ],
+        "policy": { "timeout": "0.00:10:00", "retry": 1, "retryIntervalInSeconds": 30 },
+        "typeProperties": {
+          "source": {
+            "type": "DataWarehouseSource",
+            "sqlReaderQuery": {
+              "value": "@concat('SELECT COUNT(*) AS marker_rows FROM dbo.release_marker WHERE release_id = ''', pipeline().parameters.release_id, '''')",
+              "type": "Expression"
+            },
+            "queryTimeout": "00:10:00"
+          },
+          "datasetSettings": {
+            "type": "DataWarehouseTable",
+            "schema": [],
+            "linkedService": {
+              "name": "lh_gold_sql",
+              "properties": {
+                "type": "DataWarehouse",
+                "typeProperties": {
+                  "artifactId": "00000000-0000-0000-0000-00000000a003",
+                  "endpoint": "gold-dev.sql.example.com",
+                  "workspaceId": "00000000-0000-0000-0000-00000000a001"
+                },
+                "annotations": []
+              }
+            },
+            "annotations": []
+          },
+          "firstRowOnly": true
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+# Target workspace per stage, read by deploy.py and post_deploy_check.py.
+#
+# workspace_id:   the workspace the Fabric items are published to (replace the all-zero IDs with yours)
+# workspace_name: shown in the release log only
+# exclude_items:  item names that stay out of this stage's release, for example ["nb_draft_report"].
+#                 [] means nothing is excluded; deploy.py then uses a pattern that matches no item,
+#                 never an empty pattern (an empty pattern matches every item).
+
+DEV:
+  workspace_id: "00000000-0000-0000-0000-00000000a100"
+  workspace_name: "<dev-items-workspace>"
+  exclude_items: []
+
+QA:
+  workspace_id: "00000000-0000-0000-0000-00000000b100"
+  workspace_name: "<qa-items-workspace>"
+  exclude_items: []
+
+PROD:
+  workspace_id: "00000000-0000-0000-0000-00000000c100"
+  workspace_name: "<prod-items-workspace>"
+  exclude_items: []

@@ -1,0 +1,35 @@
+/// One row per check (the grain is fixed in Gold, never in the model).
+table dim_check
+
+	column check_id
+		dataType: int64
+		isKey
+		summarizeBy: none
+		sourceColumn: check_id
+
+	column check_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: check_name
+
+	column check_type
+		dataType: string
+		summarizeBy: none
+		sourceColumn: check_type
+
+	column target_table
+		dataType: string
+		summarizeBy: none
+		sourceColumn: target_table
+
+	column severity
+		dataType: string
+		summarizeBy: none
+		sourceColumn: severity
+
+	partition dim_check = entity
+		mode: directLake
+		source
+			entityName: dim_check
+			schemaName: dbo
+			expressionSource: DatabaseQuery

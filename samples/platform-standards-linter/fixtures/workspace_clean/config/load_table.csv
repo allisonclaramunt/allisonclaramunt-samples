@@ -1,0 +1,8 @@
+load_id,source_system,source_table,load_mode,row_filter,owner_pipeline,is_active
+1,SYS_A,KNA1,FULL,,pl_load_sales,1
+2,SYS_B,KNA1,FULL,,pl_load_sales,1
+3,SYS_A,VBAK,DELTA,,pl_load_sales,1
+4,SYS_A,VBAP,DELTA,,pl_load_sales,1
+5,SYS_B,VBAK,DELTA,,pl_load_sales,1
+6,SYS_B,VBAP,DELTA,,pl_load_sales,1
+7,SYS_A,LIKP,DELTA,,pl_load_deliveries,0

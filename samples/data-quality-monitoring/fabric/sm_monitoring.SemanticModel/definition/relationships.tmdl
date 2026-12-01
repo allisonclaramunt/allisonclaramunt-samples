@@ -1,0 +1,7 @@
+relationship dq_result_to_dim_check
+	fromColumn: dq_result.check_id
+	toColumn: dim_check.check_id
+
+relationship dq_result_to_dim_date
+	fromColumn: dq_result.run_date
+	toColumn: dim_date.date

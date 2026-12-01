@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  SqlPackage publish profile of the metadata database (used for the preview and for the publish).
+
+  Why these settings:
+  - DropIndexesNotInSource=False: the platform creates some indexes by itself, in one environment
+    only. They are not in the project, and a release must not try to drop them: planning that drop
+    can break the release (even the preview), and dropping them would undo the platform's own tuning.
+  - BlockOnPossibleDataLoss=True: a change that could lose config rows stops the release instead of
+    running. Data changes go through the release scripts, never through a schema publish.
+  - Nothing the target stage owns is dropped: objects, permissions, role members and users stay.
+    Each stage keeps its own access; deployments never carry users or credentials.
+-->
+<Project ToolsVersion="Current" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TargetDatabaseName>sqldb_meta</TargetDatabaseName>
+    <CreateNewDatabase>False</CreateNewDatabase>
+    <BlockOnPossibleDataLoss>True</BlockOnPossibleDataLoss>
+    <DropIndexesNotInSource>False</DropIndexesNotInSource>
+    <DropStatisticsNotInSource>False</DropStatisticsNotInSource>
+    <DropObjectsNotInSource>False</DropObjectsNotInSource>
+    <DropPermissionsNotInSource>False</DropPermissionsNotInSource>
+    <DropRoleMembersNotInSource>False</DropRoleMembersNotInSource>
+    <IgnorePermissions>True</IgnorePermissions>
+    <IgnoreRoleMembership>True</IgnoreRoleMembership>
+    <ExcludeObjectTypes>Users;Logins;RoleMembership;Permissions;Credentials;DatabaseScopedCredentials</ExcludeObjectTypes>
+    <GenerateSmartDefaults>False</GenerateSmartDefaults>
+    <IncludeTransactionalScripts>True</IncludeTransactionalScripts>
+  </PropertyGroup>
+</Project>

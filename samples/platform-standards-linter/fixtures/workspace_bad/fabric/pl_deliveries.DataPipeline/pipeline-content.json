@@ -1,0 +1,20 @@
+{
+  "properties": {
+    "parameters": {},
+    "activities": [
+      {
+        "name": "load_deliveries",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000011011",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "source_system": { "value": "SYS_A", "type": "string" },
+            "source_table": { "value": "LIKP", "type": "string" }
+          }
+        }
+      }
+    ]
+  }
+}

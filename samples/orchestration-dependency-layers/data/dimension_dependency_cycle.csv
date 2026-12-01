@@ -1,0 +1,7 @@
+dimension_name,notebook_name,notebook_id,depends_on,is_active
+dim_country,nb_build_dim_country,00000000-0000-0000-0000-000000004101,,X
+dim_region,nb_build_dim_region,00000000-0000-0000-0000-000000004105,dim_country,X
+dim_region,nb_build_dim_region,00000000-0000-0000-0000-000000004105,dim_customer,X
+dim_customer,nb_build_dim_customer,00000000-0000-0000-0000-000000004109,dim_country,X
+dim_customer,nb_build_dim_customer,00000000-0000-0000-0000-000000004109,dim_region,X
+dim_supplier,nb_build_dim_supplier,00000000-0000-0000-0000-000000004110,dim_region,X

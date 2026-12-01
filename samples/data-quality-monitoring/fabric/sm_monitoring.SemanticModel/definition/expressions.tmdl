@@ -1,0 +1,6 @@
+/// Direct Lake source: the SQL endpoint of lh_gold
+expression DatabaseQuery =
+		let
+			database = Sql.Database("<lh-gold-sql-endpoint>", "<lh-gold-endpoint-id>")
+		in
+			database

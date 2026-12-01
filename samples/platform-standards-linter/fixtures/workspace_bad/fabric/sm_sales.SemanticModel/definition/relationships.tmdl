@@ -1,0 +1,3 @@
+relationship fact_sales_order_customer
+	fromColumn: fact_sales_order.sk_customer
+	toColumn: dim_customer.sk_customer

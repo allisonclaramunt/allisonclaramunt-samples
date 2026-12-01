@@ -1,0 +1,58 @@
+# CI: validation of every pull request into main.
+#
+# Azure Repos starts it through the branch policy of main ("Build validation", required),
+# so no CI trigger here. The pr: keyword applies to GitHub and Bitbucket repositories only.
+#
+# It checks, without any access to Fabric or to a secret:
+#   1. item definitions parse;
+#   2. item names follow the naming rules;
+#   3. no hard-coded ID outside parameter.yml;
+#   4. parameter.yml has a DEV, QA and PROD value for every entry;
+#   5. the unit tests of the checks and of the release script pass.
+
+trigger: none
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  python_version: '3.10'
+
+steps:
+  - checkout: self
+    fetchDepth: 1
+
+  - task: UsePythonVersion@0
+    displayName: Use Python $(python_version)
+    inputs:
+      versionSpec: $(python_version)
+
+  - script: python -m pip install --upgrade pip pytest
+    displayName: Install test tools
+
+  # Step 1: every item definition parses
+  - script: python checks/check_item_definitions.py fabric
+    displayName: Item definitions parse
+
+  # Step 2: nb_ / pl_ / sm_ prefixes, lower-case snake case, displayName = folder name
+  - script: python checks/check_item_names.py fabric
+    displayName: Item naming rules
+
+  # Step 3: every ID in an item file is parameterised or a logicalId
+  - script: python checks/find_hardcoded_ids.py fabric deploy/parameter.yml
+    displayName: No hard-coded IDs
+
+  # Step 4: every find_replace entry covers DEV, QA and PROD
+  - script: python checks/check_parameter_coverage.py deploy/parameter.yml
+    displayName: Parameter file covers every stage
+
+  # Step 5: unit tests
+  - script: python -m pytest tests -q --junitxml=$(Common.TestResultsDirectory)/ci-tests.xml
+    displayName: Unit tests
+
+  - task: PublishTestResults@2
+    displayName: Publish test results
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: $(Common.TestResultsDirectory)/ci-tests.xml

@@ -1,0 +1,144 @@
+# One stage of the release: config database first, then Fabric items, then post-deployment checks.
+#
+# Order inside the stage:
+#   1. back up the config rows (00_backup_config_rows.sql)
+#   2. preview the schema change (SqlPackage DeployReport, kept as an artifact)
+#   3. publish the schema (SqlPackage Publish with sqldb_meta.publish.xml)
+#   4. merge the config rows (10_config_rows_merge.sql)
+#   5. publish the Fabric items (deploy/deploy.py, fabric-cicd)
+#   6. post-deployment checks: items exist (deploy/post_deploy_check.py), config rows are clean (20_post_release_checks.sql)
+#
+# Identity: everything runs as the release service principal.
+# - SQL steps run inside AzureCLI@2 under the service connection <service-connection>.
+# - The Python steps read the same principal's tenant, app ID and secret from the stage's variable group,
+#   which is linked to Key Vault. Key Vault secrets are mapped into env explicitly; they never reach the log.
+
+parameters:
+  - name: stage
+    type: string
+  - name: environment
+    type: string
+  - name: variableGroup
+    type: string
+  - name: serviceConnection
+    type: string
+    default: '<service-connection>'
+
+jobs:
+  - deployment: release_${{ parameters.stage }}
+    displayName: Release to ${{ parameters.stage }}
+    environment: ${{ parameters.environment }}
+    pool:
+      vmImage: windows-latest
+    variables:
+      # Linked to Key Vault: sp-tenant-id, sp-app-id, sp-app-secret, sql-server, sql-database
+      - group: ${{ parameters.variableGroup }}
+      - name: release_dir
+        value: $(Pipeline.Workspace)/release
+    strategy:
+      runOnce:
+        deploy:
+          steps:
+            - download: current
+              artifact: release
+              displayName: Download the release artifact of this run
+
+            - task: UsePythonVersion@0
+              displayName: Use Python 3.10
+              inputs:
+                versionSpec: '3.10'
+
+            - pwsh: |
+                python -m pip install fabric-cicd azure-identity
+                dotnet tool install --global microsoft.sqlpackage
+                Install-Module SqlServer -Scope CurrentUser -Force -AllowClobber
+              displayName: Install release tools
+
+            # Step 1: back up the config rows, stamped with the release id
+            - task: AzureCLI@2
+              displayName: Back up config rows
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                scriptType: pscore
+                scriptLocation: inlineScript
+                inlineScript: |
+                  $token = az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv
+                  Invoke-Sqlcmd -ServerInstance "$(sql-server)" -Database "$(sql-database)" -AccessToken $token `
+                    -InputFile "$(release_dir)/sql/release/00_backup_config_rows.sql" `
+                    -Variable "release_id=$(Build.BuildNumber)" -ErrorAction Stop -Verbose
+
+            # Step 2: preview the schema change; nothing changes in the database
+            - task: AzureCLI@2
+              displayName: Preview the schema change
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                scriptType: pscore
+                scriptLocation: inlineScript
+                inlineScript: |
+                  $token = az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv
+                  sqlpackage /Action:DeployReport `
+                    /SourceFile:"$(release_dir)/dacpac/sqldb_meta.dacpac" `
+                    /Profile:"$(release_dir)/sql/release/sqldb_meta.publish.xml" `
+                    /TargetServerName:"$(sql-server)" /TargetDatabaseName:"$(sql-database)" /AccessToken:$token `
+                    /OutputPath:"$(Build.ArtifactStagingDirectory)/deploy_report_${{ parameters.stage }}.xml" `
+                    /DiagnosticsFile:"$(Build.ArtifactStagingDirectory)/sqlpackage_preview_${{ parameters.stage }}.log"
+
+            - publish: $(Build.ArtifactStagingDirectory)
+              artifact: schema_preview_${{ parameters.stage }}
+              displayName: Keep the preview report
+              condition: always()
+
+            # Step 3: publish the schema with the release profile (never drops what the stage owns)
+            - task: AzureCLI@2
+              displayName: Publish the schema
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                scriptType: pscore
+                scriptLocation: inlineScript
+                inlineScript: |
+                  $token = az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv
+                  sqlpackage /Action:Publish `
+                    /SourceFile:"$(release_dir)/dacpac/sqldb_meta.dacpac" `
+                    /Profile:"$(release_dir)/sql/release/sqldb_meta.publish.xml" `
+                    /TargetServerName:"$(sql-server)" /TargetDatabaseName:"$(sql-database)" /AccessToken:$token
+
+            # Step 4: merge the config rows of the release (idempotent)
+            - task: AzureCLI@2
+              displayName: Merge config rows
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                scriptType: pscore
+                scriptLocation: inlineScript
+                inlineScript: |
+                  $token = az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv
+                  Invoke-Sqlcmd -ServerInstance "$(sql-server)" -Database "$(sql-database)" -AccessToken $token `
+                    -InputFile "$(release_dir)/sql/release/10_config_rows_merge.sql" -ErrorAction Stop -Verbose
+
+            # Step 5: publish the Fabric items with the stage's parameter values
+            - script: python "$(release_dir)/deploy/deploy.py" --environment ${{ parameters.stage }}
+              displayName: Publish Fabric items
+              env:
+                SP_TENANT_ID: $(sp-tenant-id)
+                SP_APP_ID: $(sp-app-id)
+                SP_APP_SECRET: $(sp-app-secret)
+
+            # Step 6a: post-deployment check, every released item exists in the workspace
+            - script: python "$(release_dir)/deploy/post_deploy_check.py" --environment ${{ parameters.stage }}
+              displayName: Post-deployment check - items exist
+              env:
+                SP_TENANT_ID: $(sp-tenant-id)
+                SP_APP_ID: $(sp-app-id)
+                SP_APP_SECRET: $(sp-app-secret)
+
+            # Step 6b: post-deployment check, config rows hold no DEV values and no broken accents
+            - task: AzureCLI@2
+              displayName: Post-deployment check - config rows
+              inputs:
+                azureSubscription: ${{ parameters.serviceConnection }}
+                scriptType: pscore
+                scriptLocation: inlineScript
+                inlineScript: |
+                  $token = az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv
+                  Invoke-Sqlcmd -ServerInstance "$(sql-server)" -Database "$(sql-database)" -AccessToken $token `
+                    -InputFile "$(release_dir)/sql/release/20_post_release_checks.sql" `
+                    -Variable "stage=${{ parameters.stage }}" -ErrorAction Stop -Verbose

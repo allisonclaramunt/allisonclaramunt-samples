@@ -1,0 +1,7 @@
+dimension_name,notebook_name,notebook_id,depends_on,is_active
+dim_material_group,nb_build_dim_material_group,00000000-0000-0000-0000-000000004103,,X
+dim_unit_of_measure,nb_build_dim_unit_of_measure,00000000-0000-0000-0000-000000004104,,X
+dim_material,nb_build_dim_material,00000000-0000-0000-0000-000000004107,dim_material_group,X
+dim_material,nb_build_dim_material,00000000-0000-0000-0000-000000004107,dim_material_type,X
+dim_customer,nb_build_dim_customer,00000000-0000-0000-0000-000000004109,dim_customer_group_legacy,X
+dim_customer_group_legacy,nb_build_dim_customer_group_legacy,00000000-0000-0000-0000-000000004113,,

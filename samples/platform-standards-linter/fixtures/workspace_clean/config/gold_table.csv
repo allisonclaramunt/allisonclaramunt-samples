@@ -1,0 +1,4 @@
+table_name,subject_area,is_active
+dim_customer,sales,1
+fact_sales_order,sales,1
+dim_sales_channel_old,sales,0

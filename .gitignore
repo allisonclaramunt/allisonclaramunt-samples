@@ -1,0 +1,29 @@
+# Local working notes. Never in git.
+Evidence (internal)/
+
+# Secrets and credentials
+.env
+.env.*
+*.pem
+*.pfx
+*.p12
+*.key
+*credentials*
+*secret*
+*token*
+.mcp.json
+settings.local.json
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+spark-warehouse/
+metastore_db/
+derby.log
+
+# Office lock files and OS clutter
+~$*
+Thumbs.db
+.DS_Store

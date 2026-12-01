@@ -1,0 +1,28 @@
+table fact_sales_order
+
+	measure 'Net Amount' = SUM(fact_sales_order[net_amount])
+		formatString: #,0.00
+
+	measure 'Margin' = SUM(fact_sales_order[margin_amount])
+		formatString: #,0.00
+
+	column sk_customer
+		dataType: int64
+		summarizeBy: none
+		sourceColumn: sk_customer
+
+	column net_amount
+		dataType: decimal
+		sourceColumn: net_amount
+
+	/// Built in Gold as net_amount - cost_amount, not in the model
+	column margin_amount
+		dataType: decimal
+		sourceColumn: margin_amount
+
+	partition fact_sales_order = entity
+		mode: directLake
+		source
+			entityName: fact_sales_order
+			schemaName: dbo
+			expressionSource: lh_gold

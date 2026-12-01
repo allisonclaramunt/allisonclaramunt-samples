@@ -1,0 +1,269 @@
+{
+  "properties": {
+    "description": "Loads the base dimensions layer by layer: layers one after another, the dimensions of one layer in parallel (child pipeline pl_load_dimension_layer). A failed layer stops the later layers and the fact build.",
+    "concurrency": 1,
+    "parameters": {},
+    "variables": {
+      "layer_failed": {
+        "type": "Boolean",
+        "defaultValue": false
+      },
+      "failed_layer_no": {
+        "type": "String",
+        "defaultValue": ""
+      }
+    },
+    "activities": [
+      {
+        "name": "plan_dimension_layers",
+        "description": "Checks ownership, missing dependencies and cycles, then writes the layers as JSON.",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:30:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000004001",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "owner_pipeline": {
+              "value": {
+                "value": "@pipeline().PipelineName",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "lookup_dimension_layers",
+        "description": "Reads the plan file written by plan_dimension_layers.",
+        "type": "Lookup",
+        "dependsOn": [
+          {
+            "activity": "plan_dimension_layers",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "JsonSource",
+            "storeSettings": {
+              "type": "LakehouseReadSettings",
+              "recursive": false,
+              "enablePartitionDiscovery": false
+            },
+            "formatSettings": {
+              "type": "JsonReadSettings"
+            }
+          },
+          "firstRowOnly": true,
+          "datasetSettings": {
+            "type": "Json",
+            "typeProperties": {
+              "location": {
+                "type": "LakehouseLocation",
+                "folderPath": "orchestration",
+                "fileName": "dimension_layers.json"
+              }
+            },
+            "schema": {},
+            "linkedService": {
+              "name": "lh_gold",
+              "properties": {
+                "type": "Lakehouse",
+                "typeProperties": {
+                  "workspaceId": "00000000-0000-0000-0000-000000000000",
+                  "artifactId": "00000000-0000-0000-0000-0000000040a1",
+                  "rootFolder": "Files"
+                }
+              }
+            }
+          }
+        }
+      },
+      {
+        "name": "for_each_layer",
+        "description": "Sequential: layer 2 starts only after layer 1 has finished.",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "lookup_dimension_layers",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "isSequential": true,
+          "items": {
+            "value": "@activity('lookup_dimension_layers').output.firstRow.layers",
+            "type": "Expression"
+          },
+          "activities": [
+            {
+              "name": "if_earlier_layers_succeeded",
+              "description": "A ForEach keeps going after a failed iteration, so later layers are skipped here once a layer has failed.",
+              "type": "IfCondition",
+              "dependsOn": [],
+              "typeProperties": {
+                "expression": {
+                  "value": "@not(variables('layer_failed'))",
+                  "type": "Expression"
+                },
+                "ifTrueActivities": [
+                  {
+                    "name": "run_layer",
+                    "description": "Runs the notebooks of one layer in parallel and waits for all of them.",
+                    "type": "InvokePipeline",
+                    "dependsOn": [],
+                    "policy": {
+                      "secureInput": false
+                    },
+                    "typeProperties": {
+                      "operationType": "InvokeFabricPipeline",
+                      "pipelineId": "00000000-0000-0000-0000-000000004003",
+                      "workspaceId": "00000000-0000-0000-0000-000000000000",
+                      "waitOnCompletion": true,
+                      "parameters": {
+                        "layer_no": {
+                          "value": "@item().layer",
+                          "type": "Expression"
+                        },
+                        "items": {
+                          "value": "@item().items",
+                          "type": "Expression"
+                        }
+                      }
+                    },
+                    "externalReferences": {
+                      "connection": "<pipeline-invoke-connection-id>"
+                    }
+                  },
+                  {
+                    "name": "mark_layer_failed",
+                    "type": "SetVariable",
+                    "dependsOn": [
+                      {
+                        "activity": "run_layer",
+                        "dependencyConditions": [
+                          "Failed"
+                        ]
+                      }
+                    ],
+                    "policy": {
+                      "secureOutput": false,
+                      "secureInput": false
+                    },
+                    "typeProperties": {
+                      "variableName": "layer_failed",
+                      "value": {
+                        "value": "@bool(true)",
+                        "type": "Expression"
+                      }
+                    }
+                  },
+                  {
+                    "name": "remember_failed_layer",
+                    "type": "SetVariable",
+                    "dependsOn": [
+                      {
+                        "activity": "mark_layer_failed",
+                        "dependencyConditions": [
+                          "Succeeded"
+                        ]
+                      }
+                    ],
+                    "policy": {
+                      "secureOutput": false,
+                      "secureInput": false
+                    },
+                    "typeProperties": {
+                      "variableName": "failed_layer_no",
+                      "value": {
+                        "value": "@string(item().layer)",
+                        "type": "Expression"
+                      }
+                    }
+                  }
+                ],
+                "ifFalseActivities": []
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "if_a_layer_failed",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "for_each_layer",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "expression": {
+            "value": "@variables('layer_failed')",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "stop_before_fact_build",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": {
+                  "value": "@concat('Dimension layer ', variables('failed_layer_no'), ' failed. Later layers and the fact build did not run.')",
+                  "type": "Expression"
+                },
+                "errorCode": "DIMENSION_LAYER_FAILED"
+              }
+            }
+          ],
+          "ifFalseActivities": []
+        }
+      },
+      {
+        "name": "build_fact",
+        "description": "Runs only when every dimension layer succeeded.",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "if_a_layer_failed",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 300,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000004005",
+          "workspaceId": "00000000-0000-0000-0000-000000000000"
+        }
+      }
+    ]
+  }
+}

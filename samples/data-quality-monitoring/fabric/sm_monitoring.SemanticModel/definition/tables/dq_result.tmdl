@@ -1,0 +1,83 @@
+/// One row per check and run, written by nb_run_dq_checks.
+table dq_result
+
+	/// Results of every check in the current filter context.
+	measure 'Checks Run' = COUNTROWS ( dq_result )
+		formatString: #,0
+
+	measure 'Checks Passed' = CALCULATE ( COUNTROWS ( dq_result ), dq_result[status] = "pass" )
+		formatString: #,0
+
+	/// Fails and errors: a check that could not run counts as failed, never as passed.
+	measure 'Checks Failed' = CALCULATE ( COUNTROWS ( dq_result ), dq_result[status] IN { "fail", "error" } )
+		formatString: #,0
+
+	/// Share of check results that passed.
+	measure 'Pass Rate %' = DIVIDE ( [Checks Passed], [Checks Run] )
+		formatString: 0.0%
+
+	column check_id
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: check_id
+
+	column check_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: check_name
+
+	column target_table
+		dataType: string
+		summarizeBy: none
+		sourceColumn: target_table
+
+	column status
+		dataType: string
+		summarizeBy: none
+		sourceColumn: status
+
+	column failed_row_count
+		dataType: int64
+		summarizeBy: sum
+		sourceColumn: failed_row_count
+
+	column measured_value
+		dataType: double
+		summarizeBy: none
+		sourceColumn: measured_value
+
+	column sample_keys
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sample_keys
+
+	column error_message
+		dataType: string
+		summarizeBy: none
+		sourceColumn: error_message
+
+	column run_id
+		dataType: string
+		summarizeBy: none
+		sourceColumn: run_id
+
+	column run_at
+		dataType: dateTime
+		formatString: yyyy-mm-dd hh:nn
+		summarizeBy: none
+		sourceColumn: run_at
+
+	column run_date
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: run_date
+
+	partition dq_result = entity
+		mode: directLake
+		source
+			entityName: dq_result
+			schemaName: dbo
+			expressionSource: DatabaseQuery
