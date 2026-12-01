@@ -1,0 +1,83 @@
+{
+  "name": "pl_daily_sales",
+  "properties": {
+    "description": "Daily run: copy the ERP tables to raw, transform them in Spark, then load the fact table in the dedicated SQL pool.",
+    "parameters": {
+      "tables": { "type": "array", "defaultValue": [ "VBAK", "VBAP", "KNA1" ] },
+      "run_date": { "type": "string", "defaultValue": "" }
+    },
+    "variables": {
+      "run_date": { "type": "String" }
+    },
+    "activities": [
+      {
+        "name": "Set run date",
+        "description": "The run_date parameter, or today (UTC) when it is empty.",
+        "type": "SetVariable",
+        "dependsOn": [],
+        "userProperties": [],
+        "typeProperties": {
+          "variableName": "run_date",
+          "value": { "value": "@if(empty(pipeline().parameters.run_date), formatDateTime(utcnow(), 'yyyy-MM-dd'), pipeline().parameters.run_date)", "type": "Expression" }
+        }
+      },
+      {
+        "name": "For each ERP table",
+        "type": "ForEach",
+        "dependsOn": [ { "activity": "Set run date", "dependencyConditions": [ "Succeeded" ] } ],
+        "userProperties": [],
+        "typeProperties": {
+          "items": { "value": "@pipeline().parameters.tables", "type": "Expression" },
+          "isSequential": false,
+          "batchCount": 3,
+          "activities": [
+            {
+              "name": "Copy ERP table",
+              "type": "ExecutePipeline",
+              "dependsOn": [],
+              "userProperties": [],
+              "typeProperties": {
+                "pipeline": { "referenceName": "pl_copy_erp_to_raw", "type": "PipelineReference" },
+                "waitOnCompletion": true,
+                "parameters": {
+                  "table_name": { "value": "@item()", "type": "Expression" },
+                  "run_date": { "value": "@variables('run_date')", "type": "Expression" }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Transform tables",
+        "type": "ExecutePipeline",
+        "dependsOn": [ { "activity": "For each ERP table", "dependencyConditions": [ "Succeeded" ] } ],
+        "userProperties": [],
+        "typeProperties": {
+          "pipeline": { "referenceName": "pl_transform_tables", "type": "PipelineReference" },
+          "waitOnCompletion": true,
+          "parameters": {
+            "tables": { "value": "@pipeline().parameters.tables", "type": "Expression" },
+            "run_date": { "value": "@variables('run_date')", "type": "Expression" }
+          }
+        }
+      },
+      {
+        "name": "Load fact sales",
+        "type": "SqlPoolStoredProcedure",
+        "dependsOn": [ { "activity": "Transform tables", "dependencyConditions": [ "Succeeded" ] } ],
+        "policy": { "timeout": "0.01:00:00", "retry": 1, "retryIntervalInSeconds": 120, "secureOutput": false, "secureInput": false },
+        "userProperties": [],
+        "sqlPool": { "referenceName": "sqldw_sales", "type": "SqlPoolReference" },
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[usp_load_fact_sales]",
+          "storedProcedureParameters": {
+            "run_date": { "value": { "value": "@variables('run_date')", "type": "Expression" }, "type": "DateTime" }
+          }
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "type": "Microsoft.Synapse/workspaces/pipelines"
+}

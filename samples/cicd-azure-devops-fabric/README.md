@@ -4,7 +4,21 @@ A self-contained sample of a pattern I use in Microsoft Fabric data platforms. A
 
 This folder plays the role of a repository root. It holds a minimal Fabric deploy payload, the stage values that turn DEV references into QA and PROD ones, the Azure DevOps pipelines that check and release it, the release scripts of the metadata database, and the tests of the checks and of the release script.
 
-See [diagram.md](diagram.md) for the flow.
+See [diagram.md](diagram.md) for the flow as a Mermaid chart, and the diagrams below.
+
+## Diagrams
+
+![Release flow](diagrams/01_release_flow.svg)
+
+One commit goes from a pull request through the CI checks to main, then the same artifact goes to DEV, QA and, after a named approver, PROD, always as the release service principal.
+
+![Pipeline stages](diagrams/02_pipeline_stages.svg)
+
+The steps of `cd-release.yml` in execution order: the BUILD stage, then the stage template that DEV, QA and PROD each run, with the failure path of every step.
+
+![Config release](diagrams/03_config_release.svg)
+
+The configuration database part of each stage: backup, preview, publish with the profile, idempotent merge and post-release checks, and why the profile keeps `DropIndexesNotInSource=False`.
 
 ## What it shows
 

@@ -1,0 +1,25 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users",
+  "value": [
+    {
+      "id": "00000000-0000-0000-0000-0000000f0001",
+      "displayName": "Fabrikam User 01",
+      "mailNickname": "fuser01",
+      "jobTitle": "Buyer",
+      "department": "Purchasing",
+      "accountEnabled": true,
+      "onPremisesExtensionAttributes": { "extensionAttribute1": "PL05", "extensionAttribute2": null },
+      "assignedLicenses": []
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000f0002",
+      "displayName": "Fabrikam User 02",
+      "mailNickname": "fuser02",
+      "jobTitle": "Analyst",
+      "department": "Finance",
+      "accountEnabled": true,
+      "onPremisesExtensionAttributes": { "extensionAttribute1": "PL05", "extensionAttribute2": null },
+      "assignedLicenses": []
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "name": "pl_transform_tables",
+  "properties": {
+    "description": "Cleans every ERP table of the run into curated (one notebook run per table, 3 in parallel), then builds the sales items.",
+    "parameters": {
+      "tables": { "type": "array", "defaultValue": [ "VBAK", "VBAP", "KNA1" ] },
+      "run_date": { "type": "string", "defaultValue": "2026-11-30" }
+    },
+    "activities": [
+      {
+        "name": "For each table",
+        "type": "ForEach",
+        "dependsOn": [],
+        "userProperties": [],
+        "typeProperties": {
+          "items": { "value": "@pipeline().parameters.tables", "type": "Expression" },
+          "isSequential": false,
+          "batchCount": 3,
+          "activities": [
+            {
+              "name": "Clean table",
+              "type": "SynapseNotebook",
+              "dependsOn": [],
+              "policy": { "timeout": "0.01:00:00", "retry": 0, "secureOutput": false, "secureInput": false },
+              "userProperties": [],
+              "typeProperties": {
+                "notebook": { "referenceName": "nb_clean_erp_table", "type": "NotebookReference" },
+                "parameters": {
+                  "table_name": { "value": { "value": "@item()", "type": "Expression" }, "type": "string" },
+                  "run_date": { "value": { "value": "@pipeline().parameters.run_date", "type": "Expression" }, "type": "string" }
+                },
+                "snapshot": true,
+                "sparkPool": { "referenceName": "sp_medium", "type": "BigDataPoolReference" },
+                "executorSize": "Medium",
+                "driverSize": "Medium",
+                "numExecutors": 2,
+                "conf": { "spark.dynamicAllocation.enabled": false }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Build sales items",
+        "type": "SynapseNotebook",
+        "dependsOn": [ { "activity": "For each table", "dependencyConditions": [ "Succeeded" ] } ],
+        "policy": { "timeout": "0.01:00:00", "retry": 0, "secureOutput": false, "secureInput": false },
+        "userProperties": [],
+        "typeProperties": {
+          "notebook": { "referenceName": "nb_build_sales_items", "type": "NotebookReference" },
+          "parameters": {
+            "run_date": { "value": { "value": "@pipeline().parameters.run_date", "type": "Expression" }, "type": "string" }
+          },
+          "snapshot": true,
+          "sparkPool": { "referenceName": "sp_medium", "type": "BigDataPoolReference" }
+        }
+      }
+    ],
+    "annotations": []
+  },
+  "type": "Microsoft.Synapse/workspaces/pipelines"
+}

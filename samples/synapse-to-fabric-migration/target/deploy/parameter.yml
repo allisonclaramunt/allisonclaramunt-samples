@@ -1,0 +1,63 @@
+# fabric-cicd find/replace for the migrated workload (target/fabric) and the Graph ingestion (graph-ingestion/fabric).
+# Same-workspace references (a pipeline calling a notebook or a child pipeline) use logicalIds and an all-zero
+# workspace id, which git sync resolves. Everything below lives outside the items' own workspace or differs per
+# stage, so the items carry a placeholder and each stage gets its own value at deployment.
+
+find_replace:
+  # Data workspace and its lakehouses (the OneLake paths and the notebooks' default lakehouse)
+  - find_value: "00000000-0000-0000-0000-0000000040c1"   # data workspace id (placeholder)
+    replace_value:
+      DEV: "<data workspace id in DEV>"
+      QA: "<data workspace id in QA>"
+      PROD: "<data workspace id in PROD>"
+  - find_value: "00000000-0000-0000-0000-0000000040b1"   # lh_bronze lakehouse id (placeholder)
+    replace_value:
+      DEV: "<lh_bronze id in DEV>"
+      QA: "<lh_bronze id in QA>"
+      PROD: "<lh_bronze id in PROD>"
+  - find_value: "00000000-0000-0000-0000-0000000040b2"   # lh_silver lakehouse id (placeholder)
+    replace_value:
+      DEV: "<lh_silver id in DEV>"
+      QA: "<lh_silver id in QA>"
+      PROD: "<lh_silver id in PROD>"
+
+  # Warehouse that replaces the dedicated SQL pool (stored-procedure activity of pl_daily_sales)
+  - find_value: "00000000-0000-0000-0000-0000000040e1"   # wh_sales warehouse id (placeholder)
+    replace_value:
+      DEV: "<wh_sales id in DEV>"
+      QA: "<wh_sales id in QA>"
+      PROD: "<wh_sales id in PROD>"
+  - find_value: "<wh-sales-sql-endpoint>"
+    replace_value:
+      DEV: "<wh_sales SQL endpoint in DEV>"
+      QA: "<wh_sales SQL endpoint in QA>"
+      PROD: "<wh_sales SQL endpoint in PROD>"
+
+  # Connections that replace the linked services, plus the pipeline-invoke and metadata-database connections
+  - find_value: "<conn-azure-sql-erp>"      # was linked service ls_azure_sql_erp
+    replace_value:
+      DEV: "<connection id ERP extract DEV>"
+      QA: "<connection id ERP extract QA>"
+      PROD: "<connection id ERP extract PROD>"
+  - find_value: "<conn-adls-lake>"          # was linked service ls_adls_lake
+    replace_value:
+      DEV: "<connection id data lake DEV>"
+      QA: "<connection id data lake QA>"
+      PROD: "<connection id data lake PROD>"
+  - find_value: "<conn-pipeline-invoke>"    # InvokePipeline activities of pl_daily_sales
+    replace_value:
+      DEV: "<pipeline-invoke connection id DEV>"
+      QA: "<pipeline-invoke connection id QA>"
+      PROD: "<pipeline-invoke connection id PROD>"
+  - find_value: "<conn-sqldb-meta>"         # Lookup of meta.graph_tenant in pl_ingest_graph
+    replace_value:
+      DEV: "<sqldb_meta connection id DEV>"
+      QA: "<sqldb_meta connection id QA>"
+      PROD: "<sqldb_meta connection id PROD>"
+
+  # Key Vault with the Graph app keys (one secret per tenant)
+  - find_value: "<key-vault-url>"
+    replace_value:
+      DEV: "<key vault URL DEV>"
+      QA: "<key vault URL QA>"
+      PROD: "<key vault URL PROD>"

@@ -1,0 +1,69 @@
+/// Hours per production day, plant and work centre, from lh_gold.gold.fact_workcentre_day.
+table fact_workcentre_day
+
+	/// Hours confirmed in SAP; reversals count negative.
+	measure 'Actual Hours' = SUM ( fact_workcentre_day[actual_hours] )
+		formatString: #,0.00
+		displayFolder: Hours
+
+	/// Hours planned on the operations, on their scheduled start day.
+	measure 'Planned Hours' = SUM ( fact_workcentre_day[planned_hours] )
+		formatString: #,0.00
+		displayFolder: Hours
+
+	/// Actual hours as a share of planned hours. Blank when nothing was planned.
+	measure 'Actual vs Plan %' = DIVIDE ( [Actual Hours], [Planned Hours] )
+		formatString: 0.0%
+		displayFolder: Hours
+
+	column production_day
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		summarizeBy: none
+		sourceColumn: production_day
+
+	column plant
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: plant
+
+	column work_centre
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: work_centre
+
+	column work_centre_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: work_centre_key
+
+	column actual_hours
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: actual_hours
+
+	column planned_hours
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: planned_hours
+
+	/// Target hours from the targets workbook, for the day's weekday.
+	column target_hours
+		dataType: double
+		formatString: #,0.00
+		summarizeBy: sum
+		sourceColumn: target_hours
+
+	partition fact_workcentre_day = entity
+		mode: directLake
+		source
+			entityName: fact_workcentre_day
+			schemaName: gold
+			expressionSource: DatabaseQuery
+

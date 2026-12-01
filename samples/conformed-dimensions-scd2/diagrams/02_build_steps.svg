@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1162" viewBox="0 0 1240 1162"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1162" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">What one dimension notebook runs, step by step</text>
+<rect x="320" y="60" width="580" height="1025" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="334" y="80.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">nb_dim_&lt;dimension&gt;: a copy of nb_template_dimension</text>
+<rect x="360" y="100" width="520" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="120.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">stop_if_placeholders_left</text>
+<text x="620.0" y="138.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">stops a copy that still holds</text>
+<text x="620.0" y="155.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">a &lt;placeholder&gt; parameter</text>
+<circle cx="360" cy="100" r="12" fill="#37474f"/>
+<text x="360" y="104.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">1</text>
+<rect x="360" y="196.5" width="520" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="217.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">business_key_for</text>
+<text x="620.0" y="234.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">reads is_key = &#x27;X&#x27; from meta.column_map and</text>
+<text x="620.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">drops MANDT and SPRAS: KUNNR is the code left</text>
+<circle cx="360" cy="196.5" r="12" fill="#37474f"/>
+<text x="360" y="201.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">2</text>
+<path d="M620,168.5 L620,194.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="624" y="168.5" width="67.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="628" y="180.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">none left</text>
+<rect x="360" y="293.0" width="520" height="86.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="313.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">prepare_system_versions (SYS_A, then SYS_B)</text>
+<text x="620.0" y="331.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">SCD Type 2 versions per system: drops rows</text>
+<text x="620.0" y="348.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">delivered twice, ends each version the day before</text>
+<text x="620.0" y="366.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the next, merges rows that repeat the one before</text>
+<circle cx="360" cy="293.0" r="12" fill="#37474f"/>
+<text x="360" y="297.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">3</text>
+<path d="M620,265.0 L620,291.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="360" y="407.0" width="520" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="427.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">combine_systems</text>
+<text x="620.0" y="445.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">SYS_A wins; SYS_B fills NULL or blank fields</text>
+<text x="620.0" y="462.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">with the SYS_B value valid at that time</text>
+<circle cx="360" cy="407.0" r="12" fill="#37474f"/>
+<text x="360" y="411.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">4</text>
+<path d="M620,379.0 L620,405.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="360" y="503.5" width="520" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="524.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">add_text (optional block)</text>
+<text x="620.0" y="541.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">filled text first, then E &gt; D &gt; local, SYS_A</text>
+<text x="620.0" y="559.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">before SYS_B; text history cuts new versions</text>
+<circle cx="360" cy="503.5" r="12" fill="#37474f"/>
+<text x="360" y="508.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">5</text>
+<path d="M620,475.5 L620,501.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="360" y="600.0" width="520" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="620.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">add_links</text>
+<text x="620.0" y="638.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">another dimension as its key + code: empty code</text>
+<text x="620.0" y="655.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">-2 on an optional link, code not found -1</text>
+<circle cx="360" cy="600.0" r="12" fill="#37474f"/>
+<text x="360" y="604.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">6</text>
+<path d="M620,572.0 L620,598.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="360" y="696.5" width="520" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="717.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">finish_dimension</text>
+<text x="620.0" y="734.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">KUNNR -&gt; CustomerCode, member_key, version_key,</text>
+<text x="620.0" y="752.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">then the -1 Not available and -2 Not assigned rows</text>
+<circle cx="360" cy="696.5" r="12" fill="#37474f"/>
+<text x="360" y="701.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">7</text>
+<path d="M620,668.5 L620,694.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="360" y="793.0" width="520" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="813.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">run_checks</text>
+<text x="620.0" y="831.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">one current version, no gaps or overlaps, unique</text>
+<text x="620.0" y="848.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">version_key; a link not found only warns</text>
+<circle cx="360" cy="793.0" r="12" fill="#37474f"/>
+<text x="360" y="797.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">8</text>
+<path d="M620,765.0 L620,791.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M620,861.5 L620,887.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polygon points="620,889.5 735.0,937.5 620,985.5 505.0,937.5" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="620" y="932.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">Did a stop</text>
+<text x="620" y="949.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">check fail?</text>
+<rect x="360" y="1013.5" width="520" height="51.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="1034.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">write_gold_table</text>
+<text x="620.0" y="1051.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">replaces lh_gold.dim_&lt;dimension&gt;</text>
+<circle cx="360" cy="1013.5" r="12" fill="#37474f"/>
+<text x="360" y="1018.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">9</text>
+<path d="M620,985.5 L620,1011.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="624" y="985.5" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="628" y="997.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<path d="M40,200.75 A120.0,10 0 0,1 280,200.75 L280,260.75 A120.0,10 0 0,1 40,260.75 Z" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<path d="M40,200.75 A120.0,10 0 0,0 280,200.75" fill="none" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="160.0" y="221.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">meta.column_map</text>
+<text x="160.0" y="238.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the key flag of each</text>
+<text x="160.0" y="256.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">SAP table field</text>
+<path d="M280,230.75 L358,230.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M40,306.0 A120.0,10 0 0,1 280,306.0 L280,366.0 A120.0,10 0 0,1 40,366.0 Z" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<path d="M40,306.0 A120.0,10 0 0,0 280,306.0" fill="none" stroke="#546e7a" stroke-width="1.6"/>
+<text x="160.0" y="326.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">lh_silver.sys_a_&lt;table&gt;</text>
+<text x="160.0" y="343.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">and sys_b_&lt;table&gt;:</text>
+<text x="160.0" y="361.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">change rows of both systems</text>
+<path d="M280,336.0 L358,336.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M40,507.75 A120.0,10 0 0,1 280,507.75 L280,567.75 A120.0,10 0 0,1 40,567.75 Z" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<path d="M40,507.75 A120.0,10 0 0,0 280,507.75" fill="none" stroke="#546e7a" stroke-width="1.6"/>
+<text x="160.0" y="528.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">sys_a_t005t, sys_b_t005t</text>
+<text x="160.0" y="545.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">country texts</text>
+<text x="160.0" y="563.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">(nb_dim_country only)</text>
+<path d="M280,537.75 L358,537.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M40,604.25 A120.0,10 0 0,1 280,604.25 L280,664.25 A120.0,10 0 0,1 40,664.25 Z" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<path d="M40,604.25 A120.0,10 0 0,0 280,604.25" fill="none" stroke="#1565c0" stroke-width="1.6"/>
+<text x="160.0" y="624.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">lh_gold.dim_country</text>
+<text x="160.0" y="642.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">its member keys</text>
+<text x="160.0" y="659.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">(nb_dim_customer only)</text>
+<path d="M280,634.25 L358,634.25" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1020" y="100.25" width="200" height="68" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1120.0" y="120.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8e1b1b">Copy stopped</text>
+<text x="1120.0" y="138.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">names the parameters that</text>
+<text x="1120.0" y="155.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">still hold a placeholder</text>
+<path d="M880,134.25 L1018,134.25" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="903.2" y="116.25" width="113.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="960" y="128.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">placeholder left</text>
+<rect x="1020" y="903.5" width="200" height="68" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1120.0" y="923.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8e1b1b">Load stopped</text>
+<text x="1120.0" y="941.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">nothing is written;</text>
+<text x="1120.0" y="958.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">Gold keeps the last load</text>
+<path d="M735,937.5 L1018,937.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="786.1" y="919.5" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="800" y="931.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<path d="M1020,1009.0 A100.0,10 0 0,1 1220,1009.0 L1220,1069.0 A100.0,10 0 0,1 1020,1069.0 Z" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<path d="M1020,1009.0 A100.0,10 0 0,0 1220,1009.0" fill="none" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1120.0" y="1029.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">lh_gold.dim_&lt;dimension&gt;</text>
+<text x="1120.0" y="1046.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">every version plus</text>
+<text x="1120.0" y="1064.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">the -1 / -2 rows</text>
+<path d="M880,1039.0 L1018,1039.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="929.6" y="1021.0" width="60.8" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="960" y="1033.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">replaces</text>
+<text x="30" y="1108" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Numbers = execution order. The dashed frame holds the steps one dimension notebook runs. After the load, the same three stop rules run again from meta.dq_check.</text>
+<text x="30" y="1142" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1129" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1142" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this sample</text>
+<rect x="255.0" y="1129" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="277.0" y="1142" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="433.9" y="1129" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="455.9" y="1142" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="543.5" y="1129" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="565.5" y="1142" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<polygon points="680.0,1128 689.0,1137 680.0,1146 671.0,1137" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="694.0" y="1142" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Decision (yes / no)</text></svg>

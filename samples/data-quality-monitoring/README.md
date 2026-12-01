@@ -2,6 +2,22 @@
 
 A self-contained sample of a pattern I use in Microsoft Fabric data platforms. All names and data are fictitious.
 
+## Diagrams
+
+![The architecture](diagrams/01_architecture.svg)
+
+How the check rows, the check runner, the result tables, the monitoring model and the two logs fit together.
+
+![One check run](diagrams/02_check_run.svg)
+
+The daily pipeline's activities in execution order, what each notebook run does per check, and how any problem turns the run red.
+
+![The check types](diagrams/03_check_types.svg)
+
+The seven check types, what each one finds, the config it reads and the violation planted for it in the sample data.
+
+The pictures are drawn by [diagrams/source/diagrams.py](diagrams/source/diagrams.py).
+
 ## What it shows
 
 - **Checks as config rows.** `meta.dq_check` holds one row per check. The runner turns each row into a small check function, with one builder per check type and no big if/else.

@@ -1,0 +1,26 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users",
+  "@odata.nextLink": "https://graph.microsoft.com/v1.0/users?$top=2&$skiptoken=contoso-page-2",
+  "value": [
+    {
+      "id": "00000000-0000-0000-0000-0000000c0001",
+      "displayName": "Contoso User 01",
+      "mailNickname": "cuser01",
+      "jobTitle": "Planner",
+      "department": "Supply",
+      "accountEnabled": true,
+      "onPremisesExtensionAttributes": { "extensionAttribute1": "PL01", "extensionAttribute2": null },
+      "assignedLicenses": [ { "skuId": "00000000-0000-0000-0000-000000005a01", "disabledPlans": [] } ]
+    },
+    {
+      "id": "00000000-0000-0000-0000-0000000c0002",
+      "displayName": "Contoso User 02",
+      "mailNickname": "cuser02",
+      "jobTitle": null,
+      "department": "Finance",
+      "accountEnabled": false,
+      "onPremisesExtensionAttributes": { "extensionAttribute1": "PL02", "extensionAttribute2": null },
+      "assignedLicenses": []
+    }
+  ]
+}

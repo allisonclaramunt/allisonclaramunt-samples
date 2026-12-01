@@ -1,0 +1,126 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+  "contentVersion": "1.0.0.0",
+  "metadata": {
+    "description": "SIMULATION for the synapse-to-fabric-migration sample: a fictitious Synapse workspace with one dedicated SQL pool, one Spark pool and two linked services. Every environment-specific value is a parameter; there are no real IDs."
+  },
+  "parameters": {
+    "workspaceName": {
+      "type": "string",
+      "metadata": { "description": "Synapse workspace name per environment, e.g. synw-sales-dev" }
+    },
+    "location": {
+      "type": "string",
+      "defaultValue": "[resourceGroup().location]"
+    },
+    "storageAccountUrl": {
+      "type": "string",
+      "metadata": { "description": "Primary ADLS Gen2 account URL, e.g. https://<storage-account>.dfs.core.windows.net" }
+    },
+    "storageFileSystem": {
+      "type": "string",
+      "defaultValue": "synapse",
+      "metadata": { "description": "Workspace default file system (container)" }
+    },
+    "sqlAdministratorLogin": {
+      "type": "string",
+      "metadata": { "description": "SQL admin login name; the secret itself comes from Key Vault at deployment" }
+    },
+    "sqlAdministratorLoginPassword": {
+      "type": "securestring",
+      "metadata": { "description": "Passed from a Key Vault reference in the parameter file, never stored here" }
+    },
+    "sqlPoolSku": {
+      "type": "string",
+      "defaultValue": "DW100c",
+      "allowedValues": [ "DW100c", "DW200c", "DW500c" ]
+    },
+    "erpSqlServer": {
+      "type": "string",
+      "metadata": { "description": "Azure SQL server of the ERP extract database, e.g. <server>.database.windows.net" }
+    },
+    "erpSqlDatabase": {
+      "type": "string",
+      "defaultValue": "sqldb_erp_extract"
+    }
+  },
+  "variables": {
+    "sqlPoolName": "sqldw_sales",
+    "sparkPoolName": "sp_medium"
+  },
+  "resources": [
+    {
+      "type": "Microsoft.Synapse/workspaces",
+      "apiVersion": "2021-06-01",
+      "name": "[parameters('workspaceName')]",
+      "location": "[parameters('location')]",
+      "identity": { "type": "SystemAssigned" },
+      "properties": {
+        "defaultDataLakeStorage": {
+          "accountUrl": "[parameters('storageAccountUrl')]",
+          "filesystem": "[parameters('storageFileSystem')]"
+        },
+        "sqlAdministratorLogin": "[parameters('sqlAdministratorLogin')]",
+        "sqlAdministratorLoginPassword": "[parameters('sqlAdministratorLoginPassword')]",
+        "publicNetworkAccess": "Disabled",
+        "managedVirtualNetwork": "default"
+      }
+    },
+    {
+      "type": "Microsoft.Synapse/workspaces/sqlPools",
+      "apiVersion": "2021-06-01",
+      "name": "[concat(parameters('workspaceName'), '/', variables('sqlPoolName'))]",
+      "location": "[parameters('location')]",
+      "sku": { "name": "[parameters('sqlPoolSku')]" },
+      "properties": {
+        "collation": "SQL_Latin1_General_CP1_CI_AS",
+        "createMode": "Default",
+        "storageAccountType": "GRS"
+      },
+      "dependsOn": [ "[resourceId('Microsoft.Synapse/workspaces', parameters('workspaceName'))]" ]
+    },
+    {
+      "type": "Microsoft.Synapse/workspaces/bigDataPools",
+      "apiVersion": "2021-06-01",
+      "name": "[concat(parameters('workspaceName'), '/', variables('sparkPoolName'))]",
+      "location": "[parameters('location')]",
+      "properties": {
+        "sparkVersion": "3.4",
+        "nodeSize": "Medium",
+        "nodeSizeFamily": "MemoryOptimized",
+        "autoScale": { "enabled": true, "minNodeCount": 3, "maxNodeCount": 6 },
+        "autoPause": { "enabled": true, "delayInMinutes": 15 },
+        "dynamicExecutorAllocation": { "enabled": false }
+      },
+      "dependsOn": [ "[resourceId('Microsoft.Synapse/workspaces', parameters('workspaceName'))]" ]
+    },
+    {
+      "type": "Microsoft.Synapse/workspaces/linkedServices",
+      "apiVersion": "2019-06-01-preview",
+      "name": "[concat(parameters('workspaceName'), '/ls_azure_sql_erp')]",
+      "properties": {
+        "description": "ERP extract database (Azure SQL), read with the workspace managed identity",
+        "type": "AzureSqlDatabase",
+        "typeProperties": {
+          "connectionString": "[concat('Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=', parameters('erpSqlServer'), ';Initial Catalog=', parameters('erpSqlDatabase'))]"
+        },
+        "connectVia": { "referenceName": "AutoResolveIntegrationRuntime", "type": "IntegrationRuntimeReference" }
+      },
+      "dependsOn": [ "[resourceId('Microsoft.Synapse/workspaces', parameters('workspaceName'))]" ]
+    },
+    {
+      "type": "Microsoft.Synapse/workspaces/linkedServices",
+      "apiVersion": "2019-06-01-preview",
+      "name": "[concat(parameters('workspaceName'), '/ls_adls_lake')]",
+      "properties": {
+        "description": "Data lake (ADLS Gen2) with the raw and curated containers",
+        "type": "AzureBlobFS",
+        "typeProperties": {
+          "url": "[parameters('storageAccountUrl')]"
+        },
+        "connectVia": { "referenceName": "AutoResolveIntegrationRuntime", "type": "IntegrationRuntimeReference" }
+      },
+      "dependsOn": [ "[resourceId('Microsoft.Synapse/workspaces', parameters('workspaceName'))]" ]
+    }
+  ]
+}

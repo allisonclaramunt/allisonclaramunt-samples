@@ -1,0 +1,46 @@
+{
+  "description": "What each Synapse name becomes in Fabric. Read by inventory.py, convert_pipeline.py and convert_notebook.py. The GUIDs are all-zero placeholders; target/deploy/parameter.yml binds the environment-specific ones.",
+  "workspace_id": "00000000-0000-0000-0000-000000000000",
+  "items": {
+    "pl_copy_erp_to_raw": { "type": "DataPipeline", "logicalId": "00000000-0000-0000-0000-000000004011" },
+    "pl_transform_tables": { "type": "DataPipeline", "logicalId": "00000000-0000-0000-0000-000000004012" },
+    "pl_daily_sales": { "type": "DataPipeline", "logicalId": "00000000-0000-0000-0000-000000004013" },
+    "nb_clean_erp_table": { "type": "Notebook", "logicalId": "00000000-0000-0000-0000-000000004014" },
+    "nb_build_sales_items": { "type": "Notebook", "logicalId": "00000000-0000-0000-0000-000000004015" }
+  },
+  "linked_services": {
+    "ls_azure_sql_erp": "<conn-azure-sql-erp>",
+    "ls_adls_lake": "<conn-adls-lake>"
+  },
+  "pipeline_invoke_connection": "<conn-pipeline-invoke>",
+  "sql_pools": {
+    "sqldw_sales": {
+      "warehouse": "wh_sales",
+      "artifactId": "00000000-0000-0000-0000-0000000040e1",
+      "endpoint": "<wh-sales-sql-endpoint>"
+    }
+  },
+  "spark_pools": {
+    "sp_medium": "env_spark_medium"
+  },
+  "default_lakehouse": {
+    "name": "lh_silver",
+    "id": "00000000-0000-0000-0000-0000000040b2",
+    "workspace_id": "00000000-0000-0000-0000-0000000040c1"
+  },
+  "paths": {
+    "abfss://raw@stcontosolake.dfs.core.windows.net": "abfss://00000000-0000-0000-0000-0000000040c1@onelake.dfs.fabric.microsoft.com/00000000-0000-0000-0000-0000000040b1/Files/raw",
+    "abfss://curated@stcontosolake.dfs.core.windows.net": "abfss://00000000-0000-0000-0000-0000000040c1@onelake.dfs.fabric.microsoft.com/00000000-0000-0000-0000-0000000040b2/Tables"
+  },
+  "sql_objects": {
+    "eds_raw": "not needed: lh_bronze shortcut Files/raw points to the same container",
+    "eff_parquet": "not needed: lakehouse tables are Delta",
+    "ext.kna1": "lh_silver.dbo.kna1 (Delta table from nb_clean_erp_table, read by a cross-database query)",
+    "stg.sales_items": "lh_silver.dbo.sales_items (Delta table from nb_build_sales_items, read by a cross-database query)",
+    "dbo.dim_customer": "wh_sales.dbo.dim_customer",
+    "dbo.fact_sales": "wh_sales.dbo.fact_sales",
+    "dbo.load_log": "wh_sales.dbo.load_log",
+    "dbo.mv_customer_sales": "wh_sales.dbo.v_customer_sales (plain view)",
+    "dbo.usp_load_fact_sales": "wh_sales.dbo.usp_load_fact_sales"
+  }
+}

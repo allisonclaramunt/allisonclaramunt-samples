@@ -1,6 +1,12 @@
 # Microsoft Fabric data engineering samples
 
-Six small, self-contained samples of patterns I use when building data platforms on Microsoft Fabric: conformed dimensions, metadata-driven orchestration and ingestion, data-quality monitoring, CI/CD and platform standards. Each sample holds Fabric items in git format, T-SQL for a metadata database, small fake SAP-shaped data and pytest tests that run the notebook logic locally on PySpark. All names and data are fictitious.
+Eight self-contained samples of patterns I use when building data platforms on Microsoft Fabric: conformed dimensions, metadata-driven orchestration and ingestion, near-real-time SAP change data capture, data-quality monitoring, CI/CD, platform standards and a simulated Synapse-to-Fabric migration. Each sample holds Fabric items in git format, T-SQL for a metadata database, small fake SAP-shaped data, diagrams and pytest tests that run the logic locally. All names and data are fictitious.
+
+## How the samples fit together
+
+![Where each sample sits on a Microsoft Fabric data platform](diagrams/00_overview.svg)
+
+Every sample's own README opens with its diagrams: the architecture, the run step by step, and the key logic.
 
 ## Samples
 
@@ -10,8 +16,10 @@ Six small, self-contained samples of patterns I use when building data platforms
 | [orchestration-dependency-layers](samples/orchestration-dependency-layers/) | Dimension loads ordered in dependency layers from config, parallel inside a layer, a failure gate before the fact build; idempotent daily and incremental snapshots | Fabric data pipelines, PySpark, Delta `replaceWhere`, T-SQL |
 | [data-quality-monitoring](samples/data-quality-monitoring/) | Data-quality checks as config rows, one stored result per check and run, freshness from the source age, a pipeline that fails when the data is wrong; table lineage and a permissions history | Fabric notebooks and pipelines, PySpark, Direct Lake semantic model (TMDL), T-SQL |
 | [metadata-driven-file-ingestion](samples/metadata-driven-file-ingestion/) | Excel files registered as config rows and loaded raw to Bronze by one reusable notebook per load group; a new file is a new row, not new code | Fabric data pipelines, PySpark, openpyxl, T-SQL |
+| [near-real-time-sap-cdc](samples/near-real-time-sap-cdc/) | SAP change data capture refreshed every 12 minutes, with a change gate at every layer: Silver only for tables whose Bronze version moved, Gold only when Silver changed; one log row per object and cycle, a health gate that fails the run, freshness statistics | Fabric data pipelines, mirrored database, materialized lake views, PySpark, Direct Lake semantic model (TMDL), T-SQL |
 | [cicd-azure-devops-fabric](samples/cicd-azure-devops-fabric/) | One artifact released to DEV, QA and PROD with stage values in a parameter file, pull-request checks, and the metadata database released in the same run | Azure DevOps YAML pipelines, fabric-cicd, SqlPackage, Python |
 | [platform-standards-linter](samples/platform-standards-linter/) | A written rule set, a linter for the rules a machine can check, a review checklist for the rest, and an additive fix to a shared procedure | Python, Fabric git format, TMDL, T-SQL |
+| [synapse-to-fabric-migration](samples/synapse-to-fabric-migration/) | A simulated Synapse workspace moved to Fabric in waves: an inventory that grades every object, pipeline and notebook converters with a manual-review list, a dedicated-pool T-SQL compatibility check, parity on old vs new extracts; plus multi-tenant Microsoft Graph ingestion with tenant-scoped reads | Python, Fabric data pipelines and notebooks, Fabric Warehouse T-SQL, fabric-cicd, Microsoft Graph REST |
 
 Each sample folder has its own README with what it shows, its files, how to run its tests and what it leaves out. [CONVENTIONS.md](CONVENTIONS.md) describes the layout and the rules the samples follow.
 
@@ -56,4 +64,10 @@ The tests need no Fabric workspace and no network. Notebook cells that only work
 
 ## Author
 
-Allison Claramunt - [LinkedIn](https://www.linkedin.com/in/allison-claramunt/)
+Allison Claramunt · [LinkedIn](https://www.linkedin.com/in/allison-claramunt/)
+
+**Microsoft certifications** (verifiable on Microsoft Learn: select one to open it):
+
+- [DP-700 Fabric Data Engineer Associate](https://learn.microsoft.com/api/credentials/share/en-us/allisonclaramunt/90BEC877D16CE47D?sharingId=3630E209AD0058FF)
+- [DP-600 Fabric Analytics Engineer Associate](https://learn.microsoft.com/api/credentials/share/en-us/allisonclaramunt/FC4B2A03AA076EA3?sharingId=3630E209AD0058FF)
+- [PL-300 Power BI Data Analyst Associate](https://learn.microsoft.com/api/credentials/share/en-us/allisonclaramunt/588320218D6B481E?sharingId=3630E209AD0058FF)

@@ -1,0 +1,24 @@
+{
+  "name": "ds_erp_sql_table",
+  "properties": {
+    "description": "One table of the ERP extract database; the table name is a parameter.",
+    "linkedServiceName": {
+      "referenceName": "ls_azure_sql_erp",
+      "type": "LinkedServiceReference"
+    },
+    "parameters": {
+      "table_name": { "type": "string" }
+    },
+    "annotations": [],
+    "type": "AzureSqlTable",
+    "schema": [],
+    "typeProperties": {
+      "schema": "dbo",
+      "table": {
+        "value": "@dataset().table_name",
+        "type": "Expression"
+      }
+    }
+  },
+  "type": "Microsoft.Synapse/workspaces/datasets"
+}

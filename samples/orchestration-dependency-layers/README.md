@@ -13,6 +13,22 @@ A self-contained sample of a pattern I use in Microsoft Fabric data platforms. A
 
 See [diagram.md](diagram.md) for the flow.
 
+## Diagrams
+
+![Layers](diagrams/01_layers.svg)
+
+The planner turns the dependency rows into four ordered layers: a dimension sits one layer after the last dimension it needs.
+
+![Pipeline run](diagrams/02_pipeline_run.svg)
+
+The parent pipeline runs the layers one after another through a child pipeline that runs the notebooks of one layer in parallel; after a failed layer the later layers are skipped and the run stops before the fact build.
+
+![Snapshot](diagrams/03_snapshot.svg)
+
+The snapshot notebook writes one day with `replaceWhere`, so a rerun replaces that day, and the incremental table stores only the new, changed and gone keys.
+
+The diagrams are drawn by [diagrams/source/diagrams.py](diagrams/source/diagrams.py) with the shared toolkit in [tools/diagrams](../../tools/diagrams/README.md).
+
 ## How it runs in Fabric
 
 1. `pl_load_dimensions` runs `nb_plan_layers`. It reads `meta.v_dimension_dependency` and `meta.source_table_owner`, runs the checks, and writes `{"layers": [{"layer": 1, "items": [...]}, ...]}` to `Files/orchestration/dimension_layers.json` in `lh_gold`.
@@ -35,6 +51,7 @@ The snapshot notebook reads one day of SAP stock (MARD fields), takes the day fr
 ```
 orchestration-dependency-layers/
 ├── diagram.md
+├── diagrams/                           the three diagrams above; source/diagrams.py draws them
 ├── deploy/
 │   └── parameter.yml                      fabric-cicd find/replace for the lh_gold id per environment
 ├── sql/

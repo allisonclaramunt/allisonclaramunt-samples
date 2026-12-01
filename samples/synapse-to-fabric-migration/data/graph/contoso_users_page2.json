@@ -1,0 +1,15 @@
+{
+  "@odata.context": "https://graph.microsoft.com/v1.0/$metadata#users",
+  "value": [
+    {
+      "@odata.type": "#microsoft.graph.user",
+      "id": "00000000-0000-0000-0000-0000000c0003",
+      "displayName": "Contoso User 03",
+      "mailNickname": "cuser03",
+      "department": "Supply",
+      "accountEnabled": true,
+      "onPremisesExtensionAttributes": { "extensionAttribute1": "PL01", "extensionAttribute2": "night shift" },
+      "assignedLicenses": [ { "skuId": "00000000-0000-0000-0000-000000005a02", "disabledPlans": [] } ]
+    }
+  ]
+}

@@ -1,0 +1,226 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="952" viewBox="0 0 1240 952"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="952" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">SCD Type 2 versions of one customer, and the two reserved members</text>
+<text x="30" y="68" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">lh_gold.dim_customer, customer 0000100023: four versions, then the -1 and -2 rows every dimension carries</text>
+<rect x="30" y="84" width="88" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="102" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">member_key</text>
+<rect x="118" y="84" width="88" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="126" y="102" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">version_key</text>
+<rect x="206" y="84" width="104" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="214" y="102" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">CustomerCode</text>
+<rect x="310" y="84" width="112" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="318" y="102" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">NAME1</text>
+<rect x="422" y="84" width="66" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="430" y="102" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">ORT01</text>
+<rect x="488" y="84" width="104" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="496" y="102" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">STCEG</text>
+<rect x="592" y="84" width="88" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="600" y="102" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">CountryKey</text>
+<rect x="680" y="84" width="90" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="688" y="102" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">valid_from</text>
+<rect x="770" y="84" width="90" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="778" y="102" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">valid_to</text>
+<rect x="860" y="84" width="76" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="868" y="102" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">is_current</text>
+<rect x="936" y="84" width="274" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="944" y="102" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">What happened</text>
+<rect x="30" y="117" width="88" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="135" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">M23</text>
+<rect x="118" y="117" width="88" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="126" y="135" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">V1</text>
+<rect x="206" y="117" width="104" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="214" y="135" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">0000100023</text>
+<rect x="310" y="117" width="112" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="318" y="135" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Contoso Retail</text>
+<rect x="422" y="117" width="66" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="430" y="135" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Vienna</text>
+<rect x="488" y="117" width="104" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="496" y="135" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(blank)</text>
+<rect x="592" y="117" width="88" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="600" y="135" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">M-AT</text>
+<rect x="680" y="117" width="90" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="688" y="135" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2021-01-01</text>
+<rect x="770" y="117" width="90" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="778" y="135" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2021-05-31</text>
+<rect x="860" y="117" width="76" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="868" y="135" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">false</text>
+<rect x="936" y="117" width="274" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="944" y="135" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">First SYS_A row;</text>
+<text x="944" y="152" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the VAT number is blank</text>
+<rect x="30" y="167" width="88" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="185" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">M23</text>
+<rect x="118" y="167" width="88" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="126" y="185" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">V2</text>
+<rect x="206" y="167" width="104" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="214" y="185" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">0000100023</text>
+<rect x="310" y="167" width="112" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="318" y="185" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Contoso Retail</text>
+<rect x="422" y="167" width="66" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="430" y="185" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Vienna</text>
+<rect x="488" y="167" width="104" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="496" y="185" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">ATU00000001</text>
+<rect x="592" y="167" width="88" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="600" y="185" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">M-AT</text>
+<rect x="680" y="167" width="90" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="688" y="185" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2021-06-01</text>
+<rect x="770" y="167" width="90" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="778" y="185" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2023-04-30</text>
+<rect x="860" y="167" width="76" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="868" y="185" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">false</text>
+<rect x="936" y="167" width="274" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="944" y="185" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">SYS_B has the VAT number</text>
+<text x="944" y="202" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">from 2021-06-01 and fills it</text>
+<rect x="30" y="217" width="88" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="235" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">M23</text>
+<rect x="118" y="217" width="88" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="126" y="235" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">V3</text>
+<rect x="206" y="217" width="104" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="214" y="235" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">0000100023</text>
+<rect x="310" y="217" width="112" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="318" y="235" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Contoso Retail</text>
+<rect x="422" y="217" width="66" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="430" y="235" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Graz</text>
+<rect x="488" y="217" width="104" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="496" y="235" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">ATU00000001</text>
+<rect x="592" y="217" width="88" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="600" y="235" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">M-AT</text>
+<rect x="680" y="217" width="90" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="688" y="235" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2023-05-01</text>
+<rect x="770" y="217" width="90" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="778" y="235" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2024-08-31</text>
+<rect x="860" y="217" width="76" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="868" y="235" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">false</text>
+<rect x="936" y="217" width="274" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="944" y="235" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Moved to Graz</text>
+<rect x="30" y="250" width="88" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="268" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">M23</text>
+<rect x="118" y="250" width="88" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="126" y="268" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">V4</text>
+<rect x="206" y="250" width="104" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="214" y="268" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">0000100023</text>
+<rect x="310" y="250" width="112" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="318" y="268" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Contoso Retail</text>
+<rect x="422" y="250" width="66" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="430" y="268" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Vienna</text>
+<rect x="488" y="250" width="104" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="496" y="268" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">ATU00000001</text>
+<rect x="592" y="250" width="88" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="600" y="268" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">M-AT</text>
+<rect x="680" y="250" width="90" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="688" y="268" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2024-09-01</text>
+<rect x="770" y="250" width="90" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="778" y="268" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">9999-12-31</text>
+<rect x="860" y="250" width="76" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="868" y="268" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">true</text>
+<rect x="936" y="250" width="274" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="944" y="268" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Back to Vienna: still a new</text>
+<text x="944" y="285" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">version, with its own key</text>
+<rect x="30" y="300" width="88" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="318" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">-1</text>
+<rect x="118" y="300" width="88" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="126" y="318" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-1</text>
+<rect x="206" y="300" width="104" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="214" y="318" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-1</text>
+<rect x="310" y="300" width="112" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="318" y="318" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Not available</text>
+<rect x="422" y="300" width="66" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="430" y="318" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238"></text>
+<rect x="488" y="300" width="104" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="496" y="318" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238"></text>
+<rect x="592" y="300" width="88" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="600" y="318" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-1</text>
+<rect x="680" y="300" width="90" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="688" y="318" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">1900-01-01</text>
+<rect x="770" y="300" width="90" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="778" y="318" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">9999-12-31</text>
+<rect x="860" y="300" width="76" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="868" y="318" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">true</text>
+<rect x="936" y="300" width="274" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="944" y="318" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Reserved: a value should</text>
+<text x="944" y="335" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">exist but was not found</text>
+<rect x="30" y="350" width="88" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="368" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">-2</text>
+<rect x="118" y="350" width="88" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="126" y="368" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-2</text>
+<rect x="206" y="350" width="104" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="214" y="368" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-2</text>
+<rect x="310" y="350" width="112" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="318" y="368" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Not assigned</text>
+<rect x="422" y="350" width="66" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="430" y="368" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238"></text>
+<rect x="488" y="350" width="104" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="496" y="368" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238"></text>
+<rect x="592" y="350" width="88" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="600" y="368" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-2</text>
+<rect x="680" y="350" width="90" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="688" y="368" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">1900-01-01</text>
+<rect x="770" y="350" width="90" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="778" y="368" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">9999-12-31</text>
+<rect x="860" y="350" width="76" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="868" y="368" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">true</text>
+<rect x="936" y="350" width="274" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="944" y="368" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Reserved: the source</text>
+<text x="944" y="385" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">says there is none</text>
+<text x="30" y="422" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">member_key stays the same on every version; version_key is new on every version. Both are hashed numbers, shown here as M23, V1 to V4 and M-AT (Austria).</text>
+<text x="30" y="439" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Each version ends the day before the next one starts; the last one ends on 9999-12-31 and is the current one. The SYS_B name Contoso Retail GmbH never replaces the SYS_A name.</text>
+<text x="30" y="484" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">How a customer version gets its CountryKey (link_dimension, from LAND1)</text>
+<rect x="40" y="649" width="210" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="145.0" y="669.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">link_dimension</text>
+<text x="145.0" y="687.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">looks up LAND1 in</text>
+<text x="145.0" y="704.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">lh_gold.dim_country</text>
+<polygon points="400,618.25 525.0,683.25 400,748.25 275.0,683.25" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="400" y="670.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">Is LAND1 empty, or a</text>
+<text x="400" y="686.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">code the source</text>
+<text x="400" y="703.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">confirms as none?</text>
+<path d="M250,683.25 L273,683.25" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polygon points="700,539.0 805.0,589 700,639.0 595.0,589" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="700" y="584.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">Is the link</text>
+<text x="700" y="600.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">mandatory?</text>
+<polygon points="700,749.0 805.0,799 700,849.0 595.0,799" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="700" y="794.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">Is LAND1 found</text>
+<text x="700" y="810.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">in dim_country?</text>
+<path d="M400,618.25 L400,589 L593,589" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="404" y="595.25" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="408" y="607.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<path d="M400,748.25 L400,799 L593,799" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="404" y="755.25" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="408" y="767.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<rect x="930" y="494" width="280" height="68" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1070.0" y="514.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">-1 Not available</text>
+<text x="1070.0" y="531.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">a mandatory link may not be</text>
+<text x="1070.0" y="549.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">empty: the value should exist</text>
+<rect x="930" y="614" width="280" height="68" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1070.0" y="634.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">-2 Not assigned</text>
+<text x="1070.0" y="651.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">0000100025, a one-time customer</text>
+<text x="1070.0" y="669.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">with no country</text>
+<rect x="930" y="704" width="280" height="68" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1070.0" y="724.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">The country&#x27;s member key</text>
+<text x="1070.0" y="741.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">0000100023 with AT</text>
+<text x="1070.0" y="759.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">-&gt; Austria&#x27;s key, M-AT</text>
+<rect x="930" y="824" width="280" height="68" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1070.0" y="844.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">-1 Not available</text>
+<text x="1070.0" y="861.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">0000100026 with XX; the</text>
+<text x="1070.0" y="879.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">check_link_found warning counts it</text>
+<path d="M700,539 L700,528.0 L928,528.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="704" y="511" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="708" y="523.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<path d="M805,589 L840,589 L840,648.0 L928,648.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="808" y="569" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="812" y="581.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<path d="M700,749 L700,738.0 L928,738.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="704" y="721" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="708" y="733.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<path d="M805,799 L840,799 L840,858.0 L928,858.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="808" y="779" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="812" y="791.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<rect x="40" y="784" width="250" height="68.5" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="165.0" y="804.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">The rule</text>
+<text x="165.0" y="822.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">-2 needs evidence from the</text>
+<text x="165.0" y="839.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">source. Any doubt means -1.</text>
+<text x="30" y="932" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="919" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="932" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this sample</text>
+<rect x="255.0" y="919" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="277.0" y="932" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<polygon points="391.5,918 400.5,927 391.5,936 382.5,927" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="405.5" y="932" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Decision (yes / no)</text>
+<rect x="537.2" y="919" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="559.2" y="932" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

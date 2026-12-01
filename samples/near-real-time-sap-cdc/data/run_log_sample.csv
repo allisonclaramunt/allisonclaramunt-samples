@@ -1,0 +1,84 @@
+cycle_id,object_name,status,reason,source_marker,logged_at
+run-01,sap.afru,refreshed,,41,2026-11-03 06:01:00
+run-01,sap.afko,refreshed,,48,2026-11-03 06:01:05
+run-01,sap.afpo,refreshed,,55,2026-11-03 06:01:10
+run-01,sap.afvc,refreshed,,62,2026-11-03 06:01:15
+run-01,sap.afvv,refreshed,,69,2026-11-03 06:01:20
+run-01,sap.crhd,refreshed,,76,2026-11-03 06:01:25
+run-01,gold.fact_workcentre_day,refreshed,,2026-11-03 06:01:25,2026-11-03 06:02:30
+run-02,sap.afru,refreshed,,42,2026-11-03 06:13:00
+run-02,sap.afko,skipped,no Bronze change,48,2026-11-03 06:13:05
+run-02,sap.afpo,skipped,no Bronze change,55,2026-11-03 06:13:10
+run-02,sap.afvc,skipped,no Bronze change,62,2026-11-03 06:13:15
+run-02,sap.afvv,skipped,no Bronze change,69,2026-11-03 06:13:20
+run-02,sap.crhd,skipped,no Bronze change,76,2026-11-03 06:13:25
+run-02,gold.fact_workcentre_day,refreshed,,2026-11-03 06:13:00,2026-11-03 06:14:00
+run-03,sap.afru,refreshed,,43,2026-11-03 06:25:00
+run-03,sap.afko,skipped,no Bronze change,48,2026-11-03 06:25:05
+run-03,sap.afpo,skipped,no Bronze change,55,2026-11-03 06:25:10
+run-03,sap.afvc,skipped,no Bronze change,62,2026-11-03 06:25:15
+run-03,sap.afvv,skipped,no Bronze change,69,2026-11-03 06:25:20
+run-03,sap.crhd,skipped,no Bronze change,76,2026-11-03 06:25:25
+run-03,gold.fact_workcentre_day,refreshed,,2026-11-03 06:25:00,2026-11-03 06:26:30
+run-04,sap.afru,skipped,no Bronze change,43,2026-11-03 06:37:00
+run-04,sap.afko,skipped,no Bronze change,48,2026-11-03 06:37:05
+run-04,sap.afpo,skipped,no Bronze change,55,2026-11-03 06:37:10
+run-04,sap.afvc,skipped,no Bronze change,62,2026-11-03 06:37:15
+run-04,sap.afvv,skipped,no Bronze change,69,2026-11-03 06:37:20
+run-04,sap.crhd,skipped,no Bronze change,76,2026-11-03 06:37:25
+run-04,gold.fact_workcentre_day,skipped,no Silver change,2026-11-03 06:25:00,2026-11-03 06:38:00
+run-05,sap.afru,refreshed,,44,2026-11-03 06:49:00
+run-05,sap.afko,skipped,no Bronze change,48,2026-11-03 06:49:05
+run-05,sap.afpo,skipped,no Bronze change,55,2026-11-03 06:49:10
+run-05,sap.afvc,refreshed,,63,2026-11-03 06:49:15
+run-05,sap.afvv,refreshed,,70,2026-11-03 06:49:20
+run-05,sap.crhd,skipped,no Bronze change,76,2026-11-03 06:49:25
+run-05,gold.fact_workcentre_day,refreshed,,2026-11-03 06:49:20,2026-11-03 06:50:30
+run-06,sap.afru,refreshed,,45,2026-11-03 07:01:00
+run-06,sap.afko,skipped,no Bronze change,48,2026-11-03 07:01:05
+run-06,sap.afpo,skipped,no Bronze change,55,2026-11-03 07:01:10
+run-06,sap.afvc,skipped,no Bronze change,63,2026-11-03 07:01:15
+run-06,sap.afvv,skipped,no Bronze change,70,2026-11-03 07:01:20
+run-06,sap.crhd,skipped,no Bronze change,76,2026-11-03 07:01:25
+run-06,gold.fact_workcentre_day,refreshed,,2026-11-03 07:01:00,2026-11-03 07:02:00
+run-07,sap.afru,refreshed,,46,2026-11-03 07:13:00
+run-07,sap.afko,skipped,no Bronze change,48,2026-11-03 07:13:05
+run-07,sap.afpo,skipped,no Bronze change,55,2026-11-03 07:13:10
+run-07,sap.afvc,skipped,no Bronze change,63,2026-11-03 07:13:15
+run-07,sap.afvv,failed,Spark session timed out after 10 minutes,70,2026-11-03 07:13:20
+run-07,sap.crhd,skipped,no Bronze change,76,2026-11-03 07:13:25
+run-07,gold.fact_workcentre_day,refreshed,,2026-11-03 07:13:00,2026-11-03 07:14:30
+run-08,sap.afru,refreshed,,47,2026-11-03 07:25:00
+run-08,sap.afko,skipped,no Bronze change,48,2026-11-03 07:25:05
+run-08,sap.afpo,skipped,no Bronze change,55,2026-11-03 07:25:10
+run-08,sap.afvc,refreshed,,64,2026-11-03 07:25:15
+run-08,sap.afvv,skipped,no Bronze change,70,2026-11-03 07:25:20
+run-08,sap.crhd,skipped,no Bronze change,76,2026-11-03 07:25:25
+run-08,gold.fact_workcentre_day,refreshed,,2026-11-03 07:25:15,2026-11-03 07:26:00
+run-09,sap.afru,refreshed,,48,2026-11-03 07:37:00
+run-09,sap.afko,skipped,no Bronze change,48,2026-11-03 07:37:05
+run-09,sap.afpo,skipped,no Bronze change,55,2026-11-03 07:37:10
+run-09,sap.afvc,skipped,no Bronze change,64,2026-11-03 07:37:15
+run-09,sap.afvv,skipped,no Bronze change,70,2026-11-03 07:37:20
+run-09,gold.fact_workcentre_day,refreshed,,2026-11-03 07:37:00,2026-11-03 07:38:30
+run-10,sap.afru,skipped,no Bronze change,48,2026-11-03 07:49:00
+run-10,sap.afko,skipped,no Bronze change,48,2026-11-03 07:49:05
+run-10,sap.afpo,skipped,no Bronze change,55,2026-11-03 07:49:10
+run-10,sap.afvc,skipped,no Bronze change,64,2026-11-03 07:49:15
+run-10,sap.afvv,skipped,no Bronze change,70,2026-11-03 07:49:20
+run-10,sap.crhd,skipped,no Bronze change,76,2026-11-03 07:49:25
+run-10,gold.fact_workcentre_day,skipped,no Silver change,2026-11-03 07:37:00,2026-11-03 07:50:00
+run-11,sap.afru,skipped,no Bronze change,48,2026-11-03 08:01:00
+run-11,sap.afko,skipped,no Bronze change,48,2026-11-03 08:01:05
+run-11,sap.afpo,skipped,no Bronze change,55,2026-11-03 08:01:10
+run-11,sap.afvc,skipped,no Bronze change,64,2026-11-03 08:01:15
+run-11,sap.afvv,skipped,no Bronze change,70,2026-11-03 08:01:20
+run-11,sap.crhd,skipped,no Bronze change,76,2026-11-03 08:01:25
+run-11,gold.fact_workcentre_day,skipped,no Silver change,2026-11-03 07:37:00,2026-11-03 08:02:30
+run-12,sap.afru,refreshed,,49,2026-11-03 08:13:00
+run-12,sap.afko,skipped,no Bronze change,48,2026-11-03 08:13:05
+run-12,sap.afpo,skipped,no Bronze change,55,2026-11-03 08:13:10
+run-12,sap.afvc,skipped,no Bronze change,64,2026-11-03 08:13:15
+run-12,sap.afvv,refreshed,,71,2026-11-03 08:13:20
+run-12,sap.crhd,skipped,no Bronze change,76,2026-11-03 08:13:25
+run-12,gold.fact_workcentre_day,refreshed,,2026-11-03 08:13:20,2026-11-03 08:14:00

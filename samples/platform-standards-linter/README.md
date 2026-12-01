@@ -4,7 +4,21 @@ A self-contained sample of a pattern I use in Microsoft Fabric data platforms. A
 
 A Fabric platform shared by several data products gets one written set of rules. The rules that a machine can check run in a linter on every change; the rest are checked in a review with a fixed checklist. When a review finds a defect in shared code, the fix is additive and the rule gets sharper.
 
-See [diagram.md](diagram.md) for the flow.
+See [diagram.md](diagram.md) for the flow as a Mermaid chart, and the diagrams below.
+
+## Diagrams
+
+![Governance loop](diagrams/01_governance_loop.svg)
+
+The written rules are checked by the linter and by a reviewer; a defect in shared code becomes an additive fix and a sharper rule.
+
+![Linter run](diagrams/02_linter_run.svg)
+
+What one run of `tools/lint_platform.py` does with a workspace export: six checks in order, one example finding each, then the exit code.
+
+![Review example](diagrams/03_review_example.svg)
+
+The column-map fix: before it, a table registered only in the intraday driver got no map rows; after it, both drivers are read and only missing rows are added.
 
 ## What is in the folder
 

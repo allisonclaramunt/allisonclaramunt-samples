@@ -1,0 +1,32 @@
+/// One row per plant and work centre.
+table dim_work_centre
+
+	column work_centre_key
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: work_centre_key
+
+	column plant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plant
+
+	column work_centre
+		dataType: string
+		summarizeBy: none
+		sourceColumn: work_centre
+
+	column work_centre_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: work_centre_name
+
+	partition dim_work_centre = entity
+		mode: directLake
+		source
+			entityName: dim_work_centre
+			schemaName: gold
+			expressionSource: DatabaseQuery
+

@@ -1,0 +1,170 @@
+{
+  "properties": {
+    "description": "Daily run: copy the ERP tables to raw, transform them in Spark, then load the fact table in the dedicated SQL pool.",
+    "parameters": {
+      "tables": {
+        "type": "array",
+        "defaultValue": [
+          "VBAK",
+          "VBAP",
+          "KNA1"
+        ]
+      },
+      "run_date": {
+        "type": "string",
+        "defaultValue": ""
+      }
+    },
+    "variables": {
+      "run_date": {
+        "type": "String"
+      }
+    },
+    "activities": [
+      {
+        "name": "Set run date",
+        "description": "The run_date parameter, or today (UTC) when it is empty.",
+        "type": "SetVariable",
+        "dependsOn": [],
+        "userProperties": [],
+        "typeProperties": {
+          "variableName": "run_date",
+          "value": {
+            "value": "@if(empty(pipeline().parameters.run_date), formatDateTime(utcnow(), 'yyyy-MM-dd'), pipeline().parameters.run_date)",
+            "type": "Expression"
+          }
+        }
+      },
+      {
+        "name": "For each ERP table",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "Set run date",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "userProperties": [],
+        "typeProperties": {
+          "items": {
+            "value": "@pipeline().parameters.tables",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 3,
+          "activities": [
+            {
+              "name": "Copy ERP table",
+              "type": "InvokePipeline",
+              "dependsOn": [],
+              "userProperties": [],
+              "policy": {
+                "secureInput": false
+              },
+              "typeProperties": {
+                "operationType": "InvokeFabricPipeline",
+                "pipelineId": "00000000-0000-0000-0000-000000004011",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "waitOnCompletion": true,
+                "parameters": {
+                  "table_name": {
+                    "value": "@item()",
+                    "type": "Expression"
+                  },
+                  "run_date": {
+                    "value": "@variables('run_date')",
+                    "type": "Expression"
+                  }
+                }
+              },
+              "externalReferences": {
+                "connection": "<conn-pipeline-invoke>"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Transform tables",
+        "type": "InvokePipeline",
+        "dependsOn": [
+          {
+            "activity": "For each ERP table",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "userProperties": [],
+        "policy": {
+          "secureInput": false
+        },
+        "typeProperties": {
+          "operationType": "InvokeFabricPipeline",
+          "pipelineId": "00000000-0000-0000-0000-000000004012",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "waitOnCompletion": true,
+          "parameters": {
+            "tables": {
+              "value": "@pipeline().parameters.tables",
+              "type": "Expression"
+            },
+            "run_date": {
+              "value": "@variables('run_date')",
+              "type": "Expression"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "<conn-pipeline-invoke>"
+        }
+      },
+      {
+        "name": "Load fact sales",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "Transform tables",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 1,
+          "retryIntervalInSeconds": 120,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "storedProcedureName": "[dbo].[usp_load_fact_sales]",
+          "storedProcedureParameters": {
+            "run_date": {
+              "value": {
+                "value": "@variables('run_date')",
+                "type": "Expression"
+              },
+              "type": "DateTime"
+            }
+          }
+        },
+        "linkedService": {
+          "name": "wh_sales",
+          "properties": {
+            "annotations": [],
+            "type": "DataWarehouse",
+            "typeProperties": {
+              "endpoint": "<wh-sales-sql-endpoint>",
+              "artifactId": "00000000-0000-0000-0000-0000000040e1",
+              "workspaceId": "00000000-0000-0000-0000-000000000000"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

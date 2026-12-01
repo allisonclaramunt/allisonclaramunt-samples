@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="640" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Where each sample sits on a Microsoft Fabric data platform</text>
+<text x="130" y="78.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Sources</text>
+<path d="M30,102 A100.0,10 0 0,1 230,102 L230,144 A100.0,10 0 0,1 30,144 Z" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<path d="M30,102 A100.0,10 0 0,0 230,102" fill="none" stroke="#546e7a" stroke-width="1.6"/>
+<text x="130.0" y="122.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">SAP</text>
+<text x="130.0" y="140.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238">two systems, change capture</text>
+<rect x="30" y="182" width="200" height="56" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="130.0" y="205.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Business files</text>
+<text x="130.0" y="223.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238">Excel: budgets, targets</text>
+<rect x="30" y="266" width="200" height="56" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="130.0" y="289.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">REST APIs</text>
+<text x="130.0" y="307.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238">Microsoft Graph, JSON pages</text>
+<rect x="30" y="350" width="200" height="56" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="130.0" y="373.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Legacy Synapse workspace</text>
+<text x="130.0" y="391.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238">pipelines, notebooks, SQL pool</text>
+<text x="405" y="78.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Ingestion and migration</text>
+<rect x="280" y="92" width="250" height="62" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="405.0" y="109.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">near-real-time-sap-cdc</text>
+<text x="405.0" y="126.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">SAP data every 12 minutes,</text>
+<text x="405.0" y="144.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">change gate at every layer</text>
+<rect x="280" y="182" width="250" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="405.0" y="205.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">metadata-driven-file-ingestion</text>
+<text x="405.0" y="222.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">a new file is one config row</text>
+<rect x="280" y="266" width="250" height="140" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="405.0" y="304.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">synapse-to-fabric-migration</text>
+<text x="405.0" y="322.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">inventory, converters, parity</text>
+<text x="405.0" y="339.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">and cutover plan;</text>
+<text x="405.0" y="357.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">multi-tenant Graph ingestion,</text>
+<text x="405.0" y="374.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">every row scoped to its tenant</text>
+<rect x="580" y="82" width="395" height="340" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="594" y="102.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">OneLake · Lakehouse · Delta tables</text>
+<path d="M600,126 A52.5,10 0 0,1 705,126 L705,176 A52.5,10 0 0,1 600,176 Z" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<path d="M600,126 A52.5,10 0 0,0 705,126" fill="none" stroke="#546e7a" stroke-width="1.6"/>
+<text x="652.5" y="150.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Bronze</text>
+<text x="652.5" y="168.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238">raw</text>
+<path d="M725,126 A52.5,10 0 0,1 830,126 L830,176 A52.5,10 0 0,1 725,176 Z" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<path d="M725,126 A52.5,10 0 0,0 830,126" fill="none" stroke="#546e7a" stroke-width="1.6"/>
+<text x="777.5" y="150.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Silver</text>
+<text x="777.5" y="168.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238">renamed</text>
+<path d="M850,126 A52.5,10 0 0,1 955,126 L955,176 A52.5,10 0 0,1 850,176 Z" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<path d="M850,126 A52.5,10 0 0,0 955,126" fill="none" stroke="#546e7a" stroke-width="1.6"/>
+<text x="902.5" y="150.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Gold</text>
+<text x="902.5" y="168.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238">modelled</text>
+<path d="M705,151 L725,151" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M830,151 L850,151" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="600" y="236" width="355" height="62" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="777.5" y="253.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">conformed-dimensions-scd2</text>
+<text x="777.5" y="270.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">template + shared library: keys, SCD Type 2,</text>
+<text x="777.5" y="288.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">two systems harmonised, -1 / -2 members</text>
+<rect x="600" y="336" width="355" height="62" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="777.5" y="353.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">orchestration-dependency-layers</text>
+<text x="777.5" y="370.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">dimension loads in dependency layers,</text>
+<text x="777.5" y="388.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">idempotent snapshots</text>
+<path d="M902,236 L902,186" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="908.2" y="193" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="932" y="205.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">builds</text>
+<path d="M777,336 L777,298" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="773.2" y="299" width="113.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="830" y="311.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">orders the loads</text>
+<path d="M230,123 L280,123" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M230,210 L280,210" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M230,294 L280,294" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M230,378 L280,378" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M530,112 L590,112 L590,132 L600,132" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M530,210 L585,210 L585,160 L600,160" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M530,336 L568,336 L568,176 L600,176" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="1110" y="78.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Consumers</text>
+<rect x="1010" y="116" width="200" height="56" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1110.0" y="139.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d3c78">Direct Lake models</text>
+<text x="1110.0" y="157.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#0d3c78">and reports</text>
+<rect x="1010" y="206" width="200" height="56" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1110.0" y="229.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d3c78">AI agents and</text>
+<text x="1110.0" y="247.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#0d3c78">GenAI applications</text>
+<path d="M955,140 L1010,140" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M955,170 L985,170 L985,234 L1010,234" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="462" width="1180" height="110" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="482.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Across the platform</text>
+<rect x="60" y="496" width="340" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="230.0" y="521.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">data-quality-monitoring</text>
+<text x="230.0" y="538.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">checks as config, stored results, freshness</text>
+<rect x="450" y="496" width="340" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="521.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">cicd-azure-devops-fabric</text>
+<text x="620.0" y="538.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">one artifact, DEV → QA → PROD</text>
+<rect x="840" y="496" width="340" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1010.0" y="521.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">platform-standards-linter</text>
+<text x="1010.0" y="538.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">written rules, a linter, reviews</text>
+<path d="M620,496 L620,422" fill="none" stroke="#455a64" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="623.4" y="428" width="153.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="700" y="440.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">check, release, govern</text>
+<text x="30" y="620" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="607" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="620" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this sample</text>
+<rect x="255.0" y="607" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="277.0" y="620" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="433.9" y="607" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="455.9" y="620" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text></svg>

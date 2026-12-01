@@ -1,0 +1,22 @@
+object,type,complexity,reason,target_item,wave
+<workspaceName>,workspace,Low,"one Fabric workspace per stage, connected to git; no publish branch",Fabric workspaces DEV / QA / PROD,1
+sqldw_sales,dedicated SQL pool,Medium,data reloaded and T-SQL rewritten (see the SQL rows),Warehouse wh_sales,1
+sp_medium,Spark pool,Low,node size and autoscale move to an environment,Fabric environment env_spark_medium,1
+ls_azure_sql_erp,linked service (AzureSqlDatabase),Low,becomes a Fabric connection,connection <conn-azure-sql-erp>,1
+ls_adls_lake,linked service (AzureBlobFS),Low,becomes a Fabric connection; notebooks read the container through a shortcut,connection <conn-adls-lake> + OneLake shortcut lh_bronze/Files/raw,1
+eds_raw,SQL external data source,High,tsql_compat: external_object,not needed: lh_bronze shortcut Files/raw points to the same container,1
+eff_parquet,SQL external file format,High,tsql_compat: external_object,not needed: lakehouse tables are Delta,1
+ext.kna1,SQL external table,High,"tsql_compat: external_object, unicode_text_type","lh_silver.dbo.kna1 (Delta table from nb_clean_erp_table, read by a cross-database query)",1
+stg.sales_items,SQL table,Medium,"tsql_compat: datetime_type, distribution, heap_or_clustered_index, unicode_text_type","lh_silver.dbo.sales_items (Delta table from nb_build_sales_items, read by a cross-database query)",1
+dbo.dim_customer,SQL table,Medium,"tsql_compat: clustered_columnstore, datetime_type, distribution, identity, unicode_text_type",wh_sales.dbo.dim_customer,1
+dbo.fact_sales,SQL table,Medium,"tsql_compat: clustered_columnstore, distribution, money_type, unicode_text_type",wh_sales.dbo.fact_sales,1
+dbo.load_log,SQL table,Medium,"tsql_compat: datetime_type, distribution, heap_or_clustered_index, unicode_text_type",wh_sales.dbo.load_log,1
+ds_erp_sql_table,dataset,Low,inlined into the Copy activity: Fabric pipelines have no datasets,inlined in pl_copy_erp_to_raw,2
+ds_raw_parquet,dataset,Low,inlined into the Copy activity: Fabric pipelines have no datasets,inlined in pl_copy_erp_to_raw,2
+pl_copy_erp_to_raw,pipeline,Low,converts automatically: Copy,pl_copy_erp_to_raw.DataPipeline,2
+pl_transform_tables,pipeline,Medium,"Spark pool sp_medium and session sizing (executorSize, driverSize, numExecutors, conf) dropped",pl_transform_tables.DataPipeline,2
+nb_build_sales_items,notebook,High,%%configure session settings; Synapse dedicated-pool connector (synapsesql),nb_build_sales_items.Notebook,2
+nb_clean_erp_table,notebook,Low,converts automatically: Synapse Spark pool settings dropped; default lakehouse lh_silver set; mssparkutils -> notebookutils; 2 data-lake path(s) mapped to OneLake,nb_clean_erp_table.Notebook,2
+pl_daily_sales,pipeline,Medium,procedure [dbo].[usp_load_fact_sales] now runs on Warehouse wh_sales,pl_daily_sales.DataPipeline,3
+dbo.mv_customer_sales,SQL materialized view,High,"tsql_compat: distribution, materialized_view",wh_sales.dbo.v_customer_sales (plain view),3
+dbo.usp_load_fact_sales,SQL procedure,High,"tsql_compat: distribution, heap_or_clustered_index, materialized_view, pdw_dmv",wh_sales.dbo.usp_load_fact_sales,3

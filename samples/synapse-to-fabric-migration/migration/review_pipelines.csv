@@ -1,0 +1,3 @@
+item,activity,effort,finding,action
+pl_daily_sales,Load fact sales,Medium,procedure [dbo].[usp_load_fact_sales] now runs on Warehouse wh_sales,Deploy the rewritten procedure (target/warehouse) before the first run; check its parameters
+pl_transform_tables,Clean table,Medium,"Spark pool sp_medium and session sizing (executorSize, driverSize, numExecutors, conf) dropped",Put the sizing in the Fabric environment env_spark_medium

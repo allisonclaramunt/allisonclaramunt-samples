@@ -1,0 +1,8 @@
+/// Direct Lake source: the SQL endpoint of lh_gold. Both values are placeholders, filled per environment at release.
+expression DatabaseQuery =
+		let
+		    database = Sql.Database("<lh-gold-sql-endpoint>", "<lh-gold-id>")
+		in
+		    database
+	lineageTag: 00000000-0000-0000-0000-000000003101
+

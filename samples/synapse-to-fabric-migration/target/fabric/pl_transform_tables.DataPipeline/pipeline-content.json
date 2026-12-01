@@ -1,0 +1,101 @@
+{
+  "properties": {
+    "description": "Cleans every ERP table of the run into curated (one notebook run per table, 3 in parallel), then builds the sales items.",
+    "parameters": {
+      "tables": {
+        "type": "array",
+        "defaultValue": [
+          "VBAK",
+          "VBAP",
+          "KNA1"
+        ]
+      },
+      "run_date": {
+        "type": "string",
+        "defaultValue": "2026-11-30"
+      }
+    },
+    "activities": [
+      {
+        "name": "For each table",
+        "type": "ForEach",
+        "dependsOn": [],
+        "userProperties": [],
+        "typeProperties": {
+          "items": {
+            "value": "@pipeline().parameters.tables",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 3,
+          "activities": [
+            {
+              "name": "Clean table",
+              "type": "TridentNotebook",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 0,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "userProperties": [],
+              "typeProperties": {
+                "notebookId": "00000000-0000-0000-0000-000000004014",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "table_name": {
+                    "value": {
+                      "value": "@item()",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "run_date": {
+                    "value": {
+                      "value": "@pipeline().parameters.run_date",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "Build sales items",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "For each table",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.01:00:00",
+          "retry": 0,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000004015",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "run_date": {
+              "value": {
+                "value": "@pipeline().parameters.run_date",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      }
+    ]
+  }
+}

@@ -1,0 +1,3 @@
+item,cell,effort,finding,action
+nb_build_sales_items,2,Medium,%%configure session settings,"Check the sizes against the Fabric capacity, or move them to the environment"
+nb_build_sales_items,7,High,Synapse dedicated-pool connector (synapsesql),Remove the write: wh_sales reads lh_silver.dbo.<table> by a cross-database query (target/warehouse)

@@ -6,6 +6,22 @@ Business Excel files (budget, forecast, sales targets, a price list) are registe
 
 See [diagram.md](diagram.md) for the flow.
 
+## Diagrams
+
+![Architecture](diagrams/01_architecture.svg)
+
+The config rows decide which files a load group loads; the pipeline runs the loader once per file, the loader lands each file raw in Bronze, and a failed file gets its own log row.
+
+![Pipeline run](diagrams/02_pipeline_run.svg)
+
+One run of `pl_load_files`, step by step: a failed file is logged and remembered while the others go on, and the run fails at the end, naming every failed file.
+
+![Reload modes](diagrams/03_reload_modes.svg)
+
+`REPLACE` swaps only the rows of the file's own source tag and `FULL` overwrites the table, so loading the same file twice never doubles its rows.
+
+The diagrams are drawn by [diagrams/source/diagrams.py](diagrams/source/diagrams.py) with the shared toolkit in [tools/diagrams](../../tools/diagrams/README.md).
+
 ## What is in the folder
 
 | Path | What it is |
@@ -18,6 +34,7 @@ See [diagram.md](diagram.md) for the flow.
 | [sql/06_register_new_file_example.sql](sql/06_register_new_file_example.sql) | Onboarding a new file: two guarded rows, a check, rollback by deactivation |
 | [fabric/pl_load_files.DataPipeline](fabric/pl_load_files.DataPipeline/pipeline-content.json) | Parameter `load_group`; Lookup on the view; ForEach (batchCount 10) running `nb_load_file`; on failure a stored-procedure log row and the file added to a list; a final step that fails the run and names the failed files |
 | [fabric/nb_load_file.Notebook](fabric/nb_load_file.Notebook/notebook-content.py) | The loader: newest matching file, sheet read as text, lineage columns, REPLACE or FULL, JSON result |
+| [diagrams/](diagrams/) | The three diagrams above and the script that draws them |
 | [tests/](tests/) | pytest on local Spark; the workbooks are built at test time with openpyxl |
 
 There is no `data/` folder: no Excel file is stored. [tests/conftest.py](tests/conftest.py) writes small `.xlsx` files into a temporary folder for each test, for example two years of the same targets file, a next-year file with an extra column, a price list with title rows above its header, a workbook with a renamed sheet and a file that matches no pattern.

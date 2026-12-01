@@ -1,0 +1,64 @@
+{
+  "name": "pl_copy_erp_to_raw",
+  "properties": {
+    "description": "Copies one ERP table from Azure SQL to the raw container as Parquet, in a folder per run date.",
+    "parameters": {
+      "table_name": { "type": "string", "defaultValue": "VBAK" },
+      "run_date": { "type": "string", "defaultValue": "2026-11-30" }
+    },
+    "activities": [
+      {
+        "name": "Copy table to raw",
+        "description": "Whole table, every column: raw stays raw.",
+        "type": "Copy",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.02:00:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "userProperties": [],
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "queryTimeout": "02:00:00",
+            "partitionOption": "None"
+          },
+          "sink": {
+            "type": "ParquetSink",
+            "storeSettings": { "type": "AzureBlobFSWriteSettings" },
+            "formatSettings": { "type": "ParquetWriteSettings" }
+          },
+          "enableStaging": false,
+          "translator": {
+            "type": "TabularTranslator",
+            "typeConversion": true,
+            "typeConversionSettings": { "allowDataTruncation": false, "treatBooleanAsNumber": false }
+          }
+        },
+        "inputs": [
+          {
+            "referenceName": "ds_erp_sql_table",
+            "type": "DatasetReference",
+            "parameters": {
+              "table_name": { "value": "@pipeline().parameters.table_name", "type": "Expression" }
+            }
+          }
+        ],
+        "outputs": [
+          {
+            "referenceName": "ds_raw_parquet",
+            "type": "DatasetReference",
+            "parameters": {
+              "folder": { "value": "@concat('erp/', pipeline().parameters.table_name, '/', pipeline().parameters.run_date)", "type": "Expression" }
+            }
+          }
+        ]
+      }
+    ],
+    "annotations": []
+  },
+  "type": "Microsoft.Synapse/workspaces/pipelines"
+}

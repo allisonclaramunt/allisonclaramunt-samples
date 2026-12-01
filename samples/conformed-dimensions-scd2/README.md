@@ -2,6 +2,22 @@
 
 A self-contained sample of a pattern I use in Microsoft Fabric data platforms. All names and data are fictitious.
 
+## Diagrams
+
+![The framework](diagrams/01_framework.svg)
+
+How the two SAP systems in Silver, the template, the shared library and the key config come together in the Gold dimensions, and where the checks run.
+
+![The build steps](diagrams/02_build_steps.svg)
+
+The nine steps one dimension notebook runs, in execution order, with what each step reads and when the load stops.
+
+![SCD2 versions and reserved members](diagrams/03_scd2_and_members.svg)
+
+The four versions of customer 0000100023 next to the -1 and -2 rows, and how a link code becomes a key, "Not available" or "Not assigned".
+
+The Mermaid version is in [diagram.md](diagram.md). The pictures are drawn by [diagrams/source/diagrams.py](diagrams/source/diagrams.py).
+
 ## What the sample shows
 
 A small, runnable version of a framework for conformed Gold dimensions:

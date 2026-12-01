@@ -1,0 +1,85 @@
+{
+  "properties": {
+    "description": "Loads one Microsoft Graph resource for every active tenant: Lookup on meta.graph_tenant, then nb_ingest_graph once per tenant, 4 in parallel. Each run holds one tenant's token, rows and write only.",
+    "parameters": {
+      "resource": {
+        "type": "string",
+        "defaultValue": "users"
+      }
+    },
+    "activities": [
+      {
+        "name": "Lookup active tenants",
+        "description": "One row per active tenant: code, directory id, app id, Key Vault secret name.",
+        "type": "Lookup",
+        "dependsOn": [],
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 60
+        },
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": "SELECT tenant_id, directory_id, app_id, secret_name FROM meta.graph_tenant WHERE is_active = 1 ORDER BY tenant_id",
+            "queryTimeout": "00:05:00",
+            "partitionOption": "None"
+          },
+          "firstRowOnly": false,
+          "datasetSettings": {
+            "type": "AzureSqlTable",
+            "typeProperties": {
+              "database": "sqldb_meta"
+            },
+            "externalReferences": {
+              "connection": "<conn-sqldb-meta>"
+            }
+          }
+        }
+      },
+      {
+        "name": "For each tenant",
+        "description": "One notebook run per tenant; a failed tenant fails only its own iteration.",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "Lookup active tenants",
+            "dependencyConditions": [ "Succeeded" ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@activity('Lookup active tenants').output.value",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 4,
+          "activities": [
+            {
+              "name": "Ingest tenant",
+              "type": "TridentNotebook",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 1,
+                "retryIntervalInSeconds": 300
+              },
+              "typeProperties": {
+                "notebookId": "00000000-0000-0000-0000-000000004016",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "tenant_id": { "value": { "value": "@item().tenant_id", "type": "Expression" }, "type": "string" },
+                  "directory_id": { "value": { "value": "@item().directory_id", "type": "Expression" }, "type": "string" },
+                  "app_id": { "value": { "value": "@item().app_id", "type": "Expression" }, "type": "string" },
+                  "secret_name": { "value": { "value": "@item().secret_name", "type": "Expression" }, "type": "string" },
+                  "key_vault_url": { "value": "<key-vault-url>", "type": "string" },
+                  "resource": { "value": { "value": "@pipeline().parameters.resource", "type": "Expression" }, "type": "string" }
+                }
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

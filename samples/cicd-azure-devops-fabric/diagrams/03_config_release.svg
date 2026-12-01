@@ -1,0 +1,133 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="864" viewBox="0 0 1240 864"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="864" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Release of the configuration database (sqldb_meta) inside each stage</text>
+<rect x="30" y="50" width="1180" height="285" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="70.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">templates/release-stage.yml: the config database steps (numbers as in the stage diagram)</text>
+<rect x="45" y="90" width="206" height="100" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="148.0" y="117.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Back up config rows</text>
+<text x="148.0" y="134.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">00_backup_config_rows.sql</text>
+<text x="148.0" y="151.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">one meta_backup copy per</text>
+<text x="148.0" y="168.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">table, named by release</text>
+<circle cx="48" cy="93" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="48" y="97.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">7</text>
+<rect x="45" y="245" width="206" height="72" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="148.0" y="266.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Unsafe release id</text>
+<text x="148.0" y="283.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">THROW 50001: no copy,</text>
+<text x="148.0" y="300.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">nothing changed</text>
+<defs><marker id="arrow_red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker></defs>
+<path d="M148,190 L148,243" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="152" y="204" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="156" y="216.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">fails</text>
+<rect x="281" y="90" width="206" height="100" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="384.0" y="117.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Preview the schema change</text>
+<text x="384.0" y="134.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">SqlPackage DeployReport</text>
+<text x="384.0" y="151.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">with the profile;</text>
+<text x="384.0" y="168.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">changes nothing</text>
+<circle cx="284" cy="93" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="284" y="97.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">8</text>
+<path d="M251,140 L279,140" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="281" y="245" width="206" height="72" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="384.0" y="266.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Plan fails</text>
+<text x="384.0" y="283.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">stops before any change;</text>
+<text x="384.0" y="300.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">the report is kept</text>
+<path d="M384,190 L384,243" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="388" y="204" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="392" y="216.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">fails</text>
+<rect x="517" y="90" width="206" height="100" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="117.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Publish the schema</text>
+<text x="620.0" y="134.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">SqlPackage Publish with</text>
+<text x="620.0" y="151.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">sqldb_meta.publish.xml</text>
+<text x="620.0" y="168.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">(settings below)</text>
+<circle cx="520" cy="93" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="520" y="97.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">9</text>
+<path d="M487,140 L515,140" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="517" y="245" width="206" height="72" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="620.0" y="266.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Possible data loss</text>
+<text x="620.0" y="283.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">the publish is blocked</text>
+<text x="620.0" y="300.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">(BlockOnPossibleDataLoss)</text>
+<path d="M620,190 L620,243" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="624" y="204" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="628" y="216.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">fails</text>
+<rect x="753" y="90" width="206" height="100" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="856.0" y="117.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Merge config rows</text>
+<text x="856.0" y="134.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">10_config_rows_merge.sql</text>
+<text x="856.0" y="151.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">idempotent MERGE</text>
+<text x="856.0" y="168.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">(rules below)</text>
+<circle cx="756" cy="93" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="756" y="97.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">10</text>
+<path d="M723,140 L751,140" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="753" y="245" width="206" height="72" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="856.0" y="266.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Any error</text>
+<text x="856.0" y="283.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">the whole MERGE rolls</text>
+<text x="856.0" y="300.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">back (one transaction)</text>
+<path d="M856,190 L856,243" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="860" y="204" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="864" y="216.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">fails</text>
+<rect x="989" y="90" width="206" height="100" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1092.0" y="117.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Post-release checks</text>
+<text x="1092.0" y="134.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">20_post_release_checks.sql</text>
+<text x="1092.0" y="151.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">read-only; fails the</text>
+<text x="1092.0" y="168.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">stage on a finding</text>
+<circle cx="992" cy="93" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="992" y="97.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">13</text>
+<path d="M959,140 L987,140" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="989" y="245" width="206" height="72" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1092.0" y="266.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">A finding</text>
+<text x="1092.0" y="283.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">THROW 50002 after the</text>
+<text x="1092.0" y="300.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">findings are listed</text>
+<path d="M1092,190 L1092,243" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="1096" y="204" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1100" y="216.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">fails</text>
+<rect x="45" y="360" width="300" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="53" y="378" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Setting in sqldb_meta.publish.xml</text>
+<rect x="345" y="360" width="360" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="353" y="378" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Why</text>
+<rect x="45" y="393" width="300" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="53" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">DropIndexesNotInSource=False</text>
+<rect x="345" y="393" width="360" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="353" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">indexes the platform made in one stage</text>
+<text x="353" y="428" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">stay; no drop is ever planned</text>
+<rect x="45" y="443" width="300" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="53" y="461" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">BlockOnPossibleDataLoss=True</text>
+<rect x="345" y="443" width="360" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="353" y="461" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a change that could lose config rows</text>
+<text x="353" y="478" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">stops the release instead of running</text>
+<rect x="45" y="493" width="300" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="53" y="511" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">DropObjectsNotInSource=False</text>
+<text x="53" y="528" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">and the same for permissions</text>
+<text x="53" y="545" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">and role members</text>
+<rect x="345" y="493" width="360" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="353" y="511" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">nothing the stage owns is dropped</text>
+<rect x="45" y="560" width="300" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="53" y="578" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">ExcludeObjectTypes:</text>
+<text x="53" y="595" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Users, Logins, Permissions, ...</text>
+<rect x="345" y="560" width="360" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="353" y="578" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">each stage keeps its own access;</text>
+<text x="353" y="595" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">no user or credential travels</text>
+<rect x="45" y="630" width="660" height="125" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="375.0" y="661.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Why DropIndexesNotInSource=False</text>
+<text x="375.0" y="678.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">The platform creates some indexes by itself, in one stage only.</text>
+<text x="375.0" y="695.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">They are not in the database project. With True, SqlPackage plans to</text>
+<text x="375.0" y="712.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">drop them: planning that drop can break the release, even the preview</text>
+<text x="375.0" y="729.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(step 8), and the drop would undo the platform&#x27;s own tuning.</text>
+<rect x="735" y="360" width="460" height="150" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="965.0" y="386.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">10_config_rows_merge.sql</text>
+<text x="965.0" y="403.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">matches each row on its business key, never on an identity</text>
+<text x="965.0" y="420.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">updates a row only when a value differs:</text>
+<text x="965.0" y="437.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">a second run changes 0 rows</text>
+<text x="965.0" y="454.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">inserts the rows that are missing</text>
+<text x="965.0" y="471.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">never deletes: rows only in the stage stay</text>
+<text x="965.0" y="488.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">never touches last_load_utc: no full reloads</text>
+<rect x="735" y="535" width="460" height="115" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="965.0" y="561.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">20_post_release_checks.sql</text>
+<text x="965.0" y="578.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">fails the stage when a config table is empty,</text>
+<text x="965.0" y="595.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">when a value outside DEV still points at DEV,</text>
+<text x="965.0" y="612.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">or when an accent is broken (UTF-8 read as ANSI);</text>
+<text x="965.0" y="629.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the findings are listed before the THROW</text>
+<text x="30" y="794" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Numbers in dark circles = the execution order, as in 02_pipeline_stages. Steps 11 and 12 (Fabric items) run between 10 and 13.</text>
+<text x="30" y="812" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Dashed frame = the steps of the stage template that touch the config database, in DEV, QA and PROD.</text>
+<text x="30" y="844" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="831" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="844" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this sample</text>
+<rect x="255.0" y="831" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="277.0" y="844" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="364.6" y="831" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="386.6" y="844" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>
