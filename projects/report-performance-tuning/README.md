@@ -2,7 +2,7 @@
 
 From my work: rebuilt from the report-speed work I delivered on a manufacturer's SAP-based operations dashboard in Microsoft Fabric, where I made slow report pages many times faster without changing a figure.
 
-A self-contained project showing a pattern I use in Microsoft Fabric data platforms. All names and data are fictitious.
+Client code and data are confidential, so every name, number and row here is invented.
 
 ## 1 At a glance
 

@@ -4,7 +4,7 @@ From my work: rebuilt from the full front-end test I ran on the business reports
 
 A report in PBIR format and its TMDL model are checked file by file, before anyone opens them: every field exists, every matrix is bound and its saved levels are keyed right, every button and bookmark lands somewhere. Then the tool writes the click-through plan a person still works through: every tab, button, matrix level, slicer alone, slicer pair and all slicers together.
 
-A self-contained project showing a pattern I use in Microsoft Fabric data platforms. All names and data are fictitious.
+Client code and data are confidential, so every name, number and row here is invented.
 
 ## 1 At a glance
 

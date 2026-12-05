@@ -2,7 +2,7 @@
 
 From my work: rebuilt from a profitability-analysis (SAP CO-PA) fix I delivered on a manufacturer's Microsoft Fabric platform, where I restored a cost line for one of two SAP source systems and proved, row by row, that nothing else moved.
 
-A self-contained project showing a pattern I use in Microsoft Fabric data platforms. All names and data are fictitious.
+Client code and data are confidential, so every name, number and row here is invented.
 
 ## 1 At a glance
 

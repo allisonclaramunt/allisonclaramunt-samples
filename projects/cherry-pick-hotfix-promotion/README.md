@@ -2,11 +2,11 @@
 
 From my work: rebuilt from a hotfix I promoted to the test stage of a Microsoft Fabric platform for a manufacturer, by cherry-pick and with a release limited to one workspace, so nothing else on the platform was redeployed.
 
-A self-contained project of a pattern I use in Microsoft Fabric data platforms. All names and data are fictitious.
+Client code and data are confidential, so every name, number and row here is invented.
 
 ## 1 At a glance
 
-![A hotfix by cherry-pick: only the fix travels, only one workspace is released](diagrams/01_at_a_glance.svg)
+![Hotfix by cherry-pick: copy only the fix, release only one workspace, prove it](diagrams/01_at_a_glance.svg)
 
 - **Only the fix travels.** `build_promote_branch.py` starts a branch from the target stage's branch (`qa` or `prod`), never from `dev`, and cherry-picks only the listed hotfix commits with `-x`. A commit that touches a file outside the allowed scope is refused before any branch exists.
 - **Only one workspace is released.** `release_scope.yml` limits the fabric-cicd release to one workspace folder. Orchestration (pipelines and their schedules) and semantic models are not touched, so whatever the target stage has there, including a fix made by hand, stays as it is.

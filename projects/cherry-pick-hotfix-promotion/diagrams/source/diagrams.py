@@ -127,49 +127,32 @@ def table_diagram(name, title, col_widths, rows, notes, row_kinds=None, height=N
 # ---------------------------------------------------------------------------
 
 def draw_at_a_glance():
-    s = Svg(WIDTH, 640, "A hotfix by cherry-pick: only the fix travels, only one workspace is released")
+    s = Svg(WIDTH, 400, "Hotfix by cherry-pick: only the fix moves, only one workspace is released")
 
-    # Row 1: dev -> build the promote branch -> pre-release check -> review
-    card(s, 35, 80, 270, 120, ["dev branch", "*orchestration change: stays", "*hotfix: picked",
-                               "*draft (InDevelopment): stays", "nothing is merged from dev"], kind="existing")
-    card(s, 365, 80, 250, 120, ["build_promote_branch.py", "new branch from qa, not dev", "cherry-pick -x of the hotfix",
-                                "any file outside the scope:", "refused, nothing created"], step=1)
-    card(s, 675, 80, 240, 120, ["prerelease_check.py", "lists what WOULD be published", "fails on in-development",
-                                "items or files the release", "would not carry"], step=2)
-    card(s, 975, 80, 230, 120, ["Reviewer", "*reads a one-commit", "pull request, merges", "without squash"],
-         kind="actor", step=3, person=True)
-    s.arrow([(305, 140), (363, 140)], label="hotfix only")
-    s.arrow([(615, 140), (673, 140)])
-    s.arrow([(915, 140), (973, 140)])
+    # 1 Copy only the fix
+    s.container(30, 70, 380, 270, "1. Copy only the fix", title_x=220)
+    s.text(50, 112, ["DEV branch"], size=12.5, anchor="start", color=NOTES_COLOR, bold_first=True)
+    card(s, 50, 122, 105, 52, ["other change", "stays in DEV"], kind="existing", size=11.5)
+    card(s, 165, 122, 105, 52, ["the hotfix"], kind="new", size=12.5)
+    card(s, 280, 122, 110, 52, ["draft work", "stays in DEV"], kind="existing", size=11.5)
+    s.arrow([(217, 174), (217, 230)], label="cherry-pick", label_at=(262, 204))
+    card(s, 50, 232, 340, 52, ["QA branch", "+ the hotfix, nothing else"], kind="ok")
+    s.text(220, 312, ["a reviewer approves the change"], size=12, color=NOTES_COLOR)
 
-    # Row 2, right to left: qa -> scoped release -> data run -> compare
-    card(s, 975, 270, 230, 100, ["qa branch", "the merge commit holds", "the hotfix and nothing else"],
-         kind="existing", step=4)
-    card(s, 675, 270, 240, 100, ["deploy_scoped.py", "after an approval: publishes", "ONE workspace folder"], step=5)
-    card(s, 365, 270, 250, 100, ["Data run in QA", "the usual schedule runs", "the notebook with the fix"],
-         kind="existing", step=6)
-    card(s, 35, 270, 270, 100, ["compare_before_after.py", "totals before vs after;", "proven on planted faults first"],
-         kind="ok", step=7)
-    s.arrow([(1090, 200), (1090, 268)], label="merge")
-    s.arrow([(975, 320), (917, 320)])
-    s.arrow([(675, 320), (617, 320)])
-    s.arrow([(365, 320), (307, 320)])
+    # 2 Release only one workspace
+    s.container(440, 70, 370, 270, "2. Release only one workspace", title_x=625)
+    card(s, 460, 112, 330, 56, ["Notebooks workspace", "updated: the fixed notebook"], kind="ok")
+    card(s, 460, 186, 330, 56, ["Pipelines workspace", "untouched: schedules stay as they are"], kind="existing")
+    card(s, 460, 260, 330, 56, ["Models workspace", "untouched: manual fixes survive"], kind="existing")
 
-    # Row 3: the QA workspaces
-    s.container(330, 420, 880, 160, "Fabric, QA stage: one workspace per folder of the branch", title_x=640)
-    card(s, 350, 455, 270, 100, ["process workspace", "notebooks: republished;", "only the fixed one changes"],
-         kind="ok")
-    card(s, 645, 455, 270, 100, ["orchestrate workspace", "not touched: pipelines and", "their schedules stay as they are"],
-         kind="existing")
-    card(s, 940, 455, 250, 100, ["model workspace", "not touched: any fix made", "there by hand survives"],
-         kind="existing")
-    s.arrow([(795, 370), (795, 400), (485, 400), (485, 453)], label="only this folder", label_at=(640, 394))
+    # 3 Prove it
+    s.container(840, 70, 370, 270, "3. Prove it", title_x=1025)
+    card(s, 860, 140, 330, 76, ["Before vs after", "the fix arrived,", "nothing else moved"], kind="ok")
+    s.text(1025, 262, ["the check first proves it can", "catch planted faults"], size=12, color=NOTES_COLOR)
 
-    s.text(35, 450, ["What the hotfix", "does not need:"], size=12.5, anchor="start", color=NOTES_COLOR, bold_first=True)
-    s.text(35, 492, ["a full merge dev -> qa,", "a release of every", "workspace, or a manual", "edit in QA"],
-           size=12, anchor="start", color=NOTES_COLOR)
-    order_legend(s, 616, "1 to 4 build, check, review and merge the promote branch; 5 to 7 release, run and compare.")
-    finish(s, "01_at_a_glance.svg", ["PROD follows the same path from the prod branch, once QA is confirmed."])
+    s.arrow([(410, 205), (440, 205)])
+    s.arrow([(810, 205), (840, 205)])
+    finish(s, "01_at_a_glance.svg", ["Steps 1 to 3 in order. Production follows the same path once QA is confirmed."])
 
 
 # ---------------------------------------------------------------------------
