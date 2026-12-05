@@ -215,71 +215,25 @@ def draw_governance_loop():
 # ---------------------------------------------------------------------------
 
 def draw_linter_run():
-    s = Svg(WIDTH, 870, "tools/lint_platform.py: what one run does with a workspace export")
+    """02_linter_run.svg: what the tool does with one change, in plain words."""
+    s = Svg(1240, 420, "What the tool does on every change")
+    card(s, 30, 120, 230, 120, ["1. A change", "notebooks, pipelines,", "semantic models and", "control table rows"], kind="existing")
+    card(s, 320, 70, 380, 230, ["2. Six checks, one per rule",
+                                "names follow one pattern",
+                                "no environment ID written in an item",
+                                "no calculated columns in models",
+                                "Bronze loads keep every row",
+                                "every Gold table has a quality check",
+                                "every source table has one owner pipeline"], kind="new")
+    s.arrow([(260, 180), (318, 180)])
+    s.decision(830, 185, 170, 100, ["3. Any", "finding?"])
+    s.arrow([(700, 185), (745, 185)])
+    card(s, 960, 70, 250, 80, ["Change passes", "it can go to test"], kind="ok")
+    card(s, 960, 220, 250, 110, ["Change stops", "each finding names the rule,", "the file and the line,", "e.g. DQ-01 gold_table.csv:4"], kind="error")
+    s.arrow([(830, 135), (830, 110), (958, 110)], label="no", label_at=(880, 102))
+    s.arrow([(830, 235), (830, 275), (958, 275)], label="yes", label_at=(880, 267))
+    finish(s, "02_linter_run.svg", ["Steps 1 to 3 in order. Every check runs, even after a finding, so one run lists all of them."])
 
-    # The two inputs of the export
-    card(s, 40, 95, 220, 234, ["fabric/", "items in Fabric git format:", ".platform files, item files,",
-                               "semantic model .tmdl files"], kind="existing", size=12)
-    card(s, 40, 347, 220, 234, ["config/", "CSV export of the control", "tables: load_table.csv,",
-                                "gold_table.csv, dq_check.csv"], kind="existing", size=12)
-
-    s.container(315, 50, 410, 810, "lint_platform.py <workspace export>")
-    s.text(790, 58, ["One example finding per check (fixtures/workspace_bad;",
-                     "the DEP-01 one is planted by the tests)"], size=12, anchor="start", color="#455a64")
-    checks = [
-        (["check_item_names (NAM-01)", "type prefix, lowercase snake case,", "displayName = folder name"],
-         ["NAM-01 fabric/pl_deliveries.DataPipeline/.platform:3", "'pl_deliveries' must be lowercase snake case",
-          "shaped pl_<verb>_<thing>"]),
-        (["check_hardcoded_ids (DEP-01)", "a GUID in an item file that is not", "an all-zero placeholder"],
-         ["DEP-01 fabric/<item>/<file>:<line>", "hard-coded ID <GUID>: use an all-zero",
-          "placeholder and a deployment parameter"]),
-        (["check_calculated_columns (LAY-04)", "a TMDL line", "column <name> = <expression>"],
-         ["LAY-04 .../tables/fact_sales_order.tmdl:22", "calculated column margin:",
-          "build it in the Gold table instead"]),
-        (["check_bronze_row_filters (LAY-01)", "a load_table.csv row with a row", "filter, active or not"],
-         ["LAY-01 config/load_table.csv:2", "KNA1 (SYS_A) has a row filter:", "LAND1 = 'DE'"]),
-        (["check_gold_dq_coverage (DQ-01)", "an active Gold table with no", "active check in dq_check.csv"],
-         ["DQ-01 config/gold_table.csv:4", "Gold table fact_delivery has no active",
-          "DQ check in dq_check.csv"]),
-        (["check_source_owners (CFG-02)", "a source table with no owner", "pipeline, or with more than one"],
-         ["CFG-02 config/load_table.csv:5", "VBAP (SYS_A) has 2 owner pipelines:",
-          "pl_load_sales, pl_load_sales_intraday"]),
-    ]
-    top = 95
-    for i, (step_lines, finding_lines) in enumerate(checks):
-        card(s, 340, top, 360, 66, step_lines, step=i + 1, size=12)
-        card(s, 780, top, 420, 66, finding_lines, kind="ok", size=12)
-        s.arrow([(700, top + 33), (778, top + 33)])
-        source_x = 260
-        s.arrow([(source_x, top + 33), (338, top + 33)])
-        if i:
-            s.arrow([(520, top - 18), (520, top - 2)])
-        top += 84
-
-    card(s, 340, top, 360, 56, ["lint_workspace", "sorts all findings by file, line and rule ID"], step=7, size=12)
-    s.arrow([(520, top - 18), (520, top - 2)])
-    top += 74
-    card(s, 340, top, 360, 66, ["main", "prints each finding as rule ID file:line", "message, then Findings: <count>"],
-         step=8, size=12)
-    s.arrow([(520, top - 18), (520, top - 2)])
-    top += 66
-
-    s.decision(520, top + 70, 200, 90, ["Any", "finding?"])
-    s.arrow([(520, top), (520, top + 23)])
-    card(s, 780, top + 37, 220, 66, ["Exit code 1", "the change fails the check"], kind="error", size=12)
-    s.arrow([(620, top + 70), (778, top + 70)], label="yes", label_at=(699, top + 64))
-    card(s, 40, top + 37, 220, 66, ["Exit code 0", "no finding: the change passes"], kind="ok", size=12)
-    s.arrow([(420, top + 70), (262, top + 70)], label="no", label_at=(341, top + 64))
-
-    finish(s, "02_linter_run.svg", [
-        "Numbers in dark circles = the execution order (the CHECKS list of lint_workspace). Dashed frame = one run "
-        "of the linter.",
-        "Steps 1 to 3 read fabric/, steps 4 to 6 read config/. Every check adds its findings; none stops the run."])
-
-
-# ---------------------------------------------------------------------------
-# 03 Review example: the column-map fix
-# ---------------------------------------------------------------------------
 
 def draw_review_example():
     s = Svg(WIDTH, 855, "Shared-code fix: tables registered only for intraday loads got no columns")
@@ -635,7 +589,6 @@ def draw_rule_checks():
 
 if __name__ == "__main__":
     draw_at_a_glance()
-    draw_governance_loop()
     draw_linter_run()
     draw_review_example()
     draw_data_model()

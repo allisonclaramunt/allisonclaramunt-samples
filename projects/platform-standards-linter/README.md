@@ -25,14 +25,11 @@ Client code and data are confidential, so every name, number and row here is inv
 
 ## 3 How a run works
 
-![The full loop, step by step](diagrams/01_governance_loop.svg)
-
-- **The full loop:** the rule book (1) feeds the tool (2) and the review (3); their findings (4) block or release the change; a problem in shared code gets an additive fix (5) and a sharper rule (6). The same loop as a Mermaid chart: [diagram.md](diagram.md).
-
-![Linter run](diagrams/02_linter_run.svg)
+![What the tool does on every change](diagrams/02_linter_run.svg)
 
 - **Six checks in order**, one function per automated rule, run by `lint_workspace`. Every check adds its findings; none stops the run.
 - **Output:** one line per finding, `rule ID file:line message`, sorted by file, line and rule ID, then `Findings: <count>`. Exit code 1 when there is any finding.
+
 Run it from this folder (exit code 1 when there are findings):
 
 ```
@@ -74,7 +71,7 @@ LAY-04 fabric/sm_sales.SemanticModel/definition/tables/fact_sales_order.tmdl:22 
 
 ![Folder map](diagrams/05_folder_map.svg)
 
-- **Steps 1 and 6** live in `standards/`, **step 2** in `tools/` and `fixtures/`, **steps 3 and 4** in `reviews/`, **step 5** in `sql/`.
+- **The rule book** lives in `standards/`, **the tool** in `tools/` with its test exports in `fixtures/`, **the review** in `reviews/` and **the shared-code fix** in `sql/`. The same loop as a Mermaid chart: [diagram.md](diagram.md).
 - **[reviews/example_review.md](reviews/example_review.md)** is a fictitious review written with the checklist: a calendar overwritten nightly by two pipelines, with evidence, impact and the fix asked per finding.
 - **`fixtures/workspace_clean/`** is a tiny export with no findings (two notebooks, a pipeline, a semantic model, three control-table CSVs); **`fixtures/workspace_bad/`** is the same export with one or two planted violations of each automated rule.
 
