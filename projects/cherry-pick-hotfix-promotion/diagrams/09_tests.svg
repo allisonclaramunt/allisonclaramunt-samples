@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="423" viewBox="0 0 1240 423"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="423" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Tests: each module and what it proves</text>
+<rect x="110.0" y="60" width="260" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Test module</text>
+<rect x="370.0" y="60" width="470" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="378.0" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">What it proves</text>
+<rect x="840.0" y="60" width="290" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="848.0" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Data</text>
+<rect x="110.0" y="93" width="260" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_promote_branch.py</text>
+<rect x="370.0" y="93" width="470" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="378.0" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">only the hotfix travels; scope, merge, duplicate, unknown and</text>
+<text x="378.0" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">stray commits refused; a conflict leaves nothing behind;</text>
+<text x="378.0" y="145" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">push to a bare remote</text>
+<rect x="840.0" y="93" width="290" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="848.0" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a real git repository in a temp folder</text>
+<rect x="110.0" y="160" width="260" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_prerelease_check.py</text>
+<rect x="370.0" y="160" width="470" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="378.0" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the publish list; a folder pattern that matches nothing is</text>
+<text x="378.0" y="195" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">caught; hotfix files outside the scope; deletions; release files</text>
+<text x="378.0" y="212" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">missing on the production branch</text>
+<rect x="840.0" y="160" width="290" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="848.0" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">this project&#x27;s fabric/ and a temp repository</text>
+<rect x="110.0" y="227" width="260" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="245" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_release_scope_and_deploy.py</text>
+<rect x="370.0" y="227" width="470" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="378.0" y="245" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the scope becomes exactly these fabric-cicd calls; no deletion</text>
+<text x="378.0" y="262" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">unless asked; secrets never in a message</text>
+<rect x="840.0" y="227" width="290" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="848.0" y="245" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a fake fabric-cicd module</text>
+<rect x="110.0" y="277" width="260" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="295" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_compare_before_after.py</text>
+<rect x="370.0" y="277" width="470" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="378.0" y="295" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">clean data: 0 FAIL; each planted fault found by its own rule;</text>
+<text x="378.0" y="312" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">why the reference run matters</text>
+<rect x="840.0" y="277" width="290" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="848.0" y="295" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">data/*_totals.csv</text>
+<rect x="110.0" y="327" width="260" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="345" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_hotfix_notebook_and_files.py</text>
+<rect x="370.0" y="327" width="470" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="378.0" y="345" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the notebook finds SAP fields by code; the pipeline has its gates;</text>
+<text x="378.0" y="362" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">every diagram of the README exists</text>
+<rect x="840.0" y="327" width="290" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="848.0" y="345" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the notebook, yml, README</text>
+<text x="30" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">No Spark, no Fabric, no network: pure Python and the git command line.</text></svg>

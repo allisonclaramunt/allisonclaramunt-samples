@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="660" viewBox="0 0 1240 660"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="660" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Why I time the real query: it evaluates the visual&#x27;s filters at the lowest level first</text>
+<rect x="40" y="60" width="560" height="420" rx="10" fill="#f1f4f6" stroke="#b0bec5" stroke-width="1.2"/>
+<text x="54" y="80.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">A summary query (totals only)</text>
+<rect x="70" y="100" width="500" height="90" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="320.0" y="131.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">SUMMARIZECOLUMNS ( material_group,</text>
+<text x="320.0" y="148.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">    &quot;Stock value&quot;, [Stock Value EUR] )</text>
+<text x="320.0" y="166.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">the totals per material group only</text>
+<path d="M320,190 L320,228" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="70" y="230" width="500" height="80" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="320.0" y="256.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Skips the leaf level</text>
+<text x="320.0" y="273.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">the band filters and the price columns are</text>
+<text x="320.0" y="291.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">never asked for at material x plant level</text>
+<path d="M320,310 L320,348" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="70" y="350" width="500" height="100" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="320.0" y="386.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Not what users wait for</text>
+<text x="320.0" y="403.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">its time says little about the page,</text>
+<text x="320.0" y="421.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">so it is never used to quote a timing</text>
+<rect x="640" y="60" width="560" height="420" rx="10" fill="#f1f4f6" stroke="#b0bec5" stroke-width="1.2"/>
+<text x="654" y="80.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">The query the visual really sends (Performance Analyzer export)</text>
+<rect x="670" y="100" width="500" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="920.0" y="131.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">1. __ValueFilterDM0</text>
+<text x="920.0" y="148.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">filter measures for EVERY material group x</text>
+<text x="920.0" y="166.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">material x plant, then keep &quot;= 1&quot;</text>
+<path d="M920,190 L920,228" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="670" y="230" width="500" height="80" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="920.0" y="256.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">2. __DS0Core</text>
+<text x="920.0" y="273.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the visible columns, price columns included,</text>
+<text x="920.0" y="291.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">over the rows that passed the filter</text>
+<path d="M920,310 L920,348" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="670" y="350" width="500" height="100" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="920.0" y="386.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">3. The true cost</text>
+<text x="920.0" y="403.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">step 1 runs on every leaf combination:</text>
+<text x="920.0" y="421.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">that is where the slow measures show up</text>
+<text x="40" y="530.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Method: save the QueryText of the visual (perf_check --save-queries), run exactly that query on the old and new measures,</text>
+<text x="40" y="547.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">and time one column at a time at the lowest level to find the measure that costs the most.</text>
+<text x="40" y="565.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">This is how the price columns were found as the main cost of the inventory matrix in the real work.</text>
+<text x="40" y="582.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Timings are only quoted from the real query, before and after at the same moment.</text>
+<text x="30" y="640" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="627" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="640" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="627" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="283.29999999999995" y="640" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="440.19999999999993" y="627" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="462.19999999999993" y="640" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text></svg>

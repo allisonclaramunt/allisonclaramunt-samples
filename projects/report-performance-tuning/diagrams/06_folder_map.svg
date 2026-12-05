@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="640" viewBox="0 0 1240 640"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="640" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Folder map: every folder and file, and when it is used</text>
+<rect x="40" y="60" width="330" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Folder / file</text>
+<rect x="370" y="60" width="470" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="378" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">What it holds</text>
+<rect x="840" y="60" width="360" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Used when</text>
+<rect x="40" y="93" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">fabric/nb_build_change_bands.Notebook</text>
+<rect x="370" y="93" width="470" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="378" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">band definitions as rows; checks (no gap, no overlap,</text>
+<text x="378" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">one zero band); writes gold.dim_change_band</text>
+<rect x="840" y="93" width="360" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">after a band limit changes, then a model refresh</text>
+<rect x="40" y="143" width="330" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">fabric/sm_inventory.SemanticModel</text>
+<rect x="370" y="143" width="470" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="378" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">TMDL: 2 facts, 4 dimensions, 2 band tables;</text>
+<text x="378" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">7 slow measures beside their fast twins</text>
+<rect x="840" y="143" width="360" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">in Power BI: timing and comparing both versions</text>
+<rect x="40" y="193" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sql/01_gold_change_band_checks.sql</text>
+<rect x="370" y="193" width="470" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="378" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">read-only checks of the written band table</text>
+<text x="378" y="228" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">on the lakehouse SQL endpoint</text>
+<rect x="840" y="193" width="360" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">after each run of the notebook</text>
+<rect x="40" y="243" width="330" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="261" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">perf_check/performance_export.py</text>
+<rect x="370" y="243" width="470" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="378" y="261" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">reads a Performance Analyzer export: time per</text>
+<text x="378" y="278" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">visual, DAX time, the real query</text>
+<rect x="840" y="243" width="360" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="261" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">every tuning round</text>
+<rect x="40" y="293" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="311" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">perf_check/figure_guard.py</text>
+<rect x="370" y="293" width="470" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="378" y="311" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">compares result rows before and after:</text>
+<text x="378" y="328" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">keys, figures, blank vs 0</text>
+<rect x="840" y="293" width="360" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="311" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before any speed claim</text>
+<rect x="40" y="343" width="330" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="361" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">perf_check/compare_runs.py</text>
+<rect x="370" y="343" width="470" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="378" y="361" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">command line: ranges per visual, same-moment</text>
+<text x="378" y="378" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">warning, speed-up only after the guard</text>
+<rect x="840" y="343" width="360" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="361" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">to write the timing report</text>
+<rect x="40" y="393" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">data/performance_analyzer/</text>
+<rect x="370" y="393" width="470" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="378" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">fake exports (real structure) before and after,</text>
+<text x="378" y="428" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">and the script that writes them</text>
+<rect x="840" y="393" width="360" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">tests and a trial run</text>
+<rect x="40" y="443" width="330" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="461" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">data/results/</text>
+<rect x="370" y="443" width="470" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="378" y="461" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">rows of the matrix before, after, and after</text>
+<text x="378" y="478" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">with a planted regression</text>
+<rect x="840" y="443" width="360" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="461" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">tests of the figure guard</text>
+<rect x="40" y="493" width="330" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="511" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">data/stock_changes.csv</text>
+<rect x="370" y="493" width="470" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="378" y="511" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">fake stock and price changes, edges included</text>
+<text x="378" y="528" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(limits, 0, no price, float noise)</text>
+<rect x="840" y="493" width="360" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="511" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">band tests</text>
+<rect x="40" y="543" width="330" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="561" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">tests/</text>
+<rect x="370" y="543" width="470" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="378" y="561" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">4 pytest modules, plain Python, no Spark</text>
+<rect x="840" y="543" width="360" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="561" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">on every change</text>
+<rect x="40" y="576" width="330" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="594" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">diagrams/</text>
+<rect x="370" y="576" width="470" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="378" y="594" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">these pictures and diagrams/source/diagrams.py</text>
+<rect x="840" y="576" width="360" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="594" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">reading the README</text></svg>

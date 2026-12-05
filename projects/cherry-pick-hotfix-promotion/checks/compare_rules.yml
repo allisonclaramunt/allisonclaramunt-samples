@@ -1,0 +1,27 @@
+# Rules of the before / after comparison of a hotfix (read by checks/compare_before_after.py).
+#
+# The snapshots are totals per key, taken from the Gold table before the release and after the first
+# data run with the fix (sql/totals_snapshot.sql writes them).
+#
+# key_columns:          the columns that identify one row of the snapshot
+# period_column:        its newest value is the open period: new postings move it, so it is only shown
+# fixed_column:         the column the hotfix corrects
+# fixed_where:          the rows the hotfix corrects, as column=value (here: one of the two SAP source systems)
+# fixed_sign:           negative or positive: the sign the corrected value must have
+# follows_fixed:        columns built on the fixed one; they must move by exactly its change
+# unchanged_when_fixed: columns of the corrected rows that must not move at all
+#                       (every numeric column of the other rows must not move either)
+# value_tolerance:      what counts as equal for one total (rounding of the query and of float storage)
+# row_tolerance:        allowed gap per row for the columns that follow the fixed one (sums of rounded rows)
+# reference_tolerance:  relative gap allowed between the stage and the reference run (DEV), 0.001 = 0.1 %
+
+key_columns: [source_system, fiscal_year, currency_type]
+period_column: fiscal_year
+fixed_column: material_cost
+fixed_where: "source_system=SYS_B"
+fixed_sign: negative
+follows_fixed: [material_margin]
+unchanged_when_fixed: [row_count, net_sales, raw_material_cost]
+value_tolerance: "0.05"
+row_tolerance: "0.005"
+reference_tolerance: "0.001"

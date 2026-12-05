@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="884" viewBox="0 0 1240 884"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="884" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Schedules per stage: one switched-off file in git, a pair of values per stage</text>
+<rect x="30" y="120" width="300" height="150" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="180.0" y="155.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">pl_daily_load.DataPipeline/</text>
+<text x="180.0" y="172.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">.schedules in git</text>
+<text x="180.0" y="189.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">daily at 02:00</text>
+<text x="180.0" y="206.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">enabled: false</text>
+<text x="180.0" y="223.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">enabledControlType: UserDisabled</text>
+<text x="180.0" y="240.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">committed switched off</text>
+<circle cx="33" cy="123" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="33" y="127.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<path d="M180,120 L180,78 L1050,78 L1050,118" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="422.9" y="66" width="384.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="615" y="78.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">2. git sync of the DEV workspace: the committed pair, off</text>
+<rect x="370" y="100" width="480" height="390" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="384" y="120.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">deploy.py --environment &lt;stage&gt; (step 11 of every stage)</text>
+<rect x="395" y="140" width="430" height="140" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="610.0" y="178.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Rule 1 in deploy/parameter.yml</text>
+<text x="610.0" y="195.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">find &quot;enabled&quot;:\s*(true|false)</text>
+<text x="610.0" y="212.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">only for pl_daily_load, **/.schedules</text>
+<text x="610.0" y="229.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the capture group becomes:</text>
+<text x="610.0" y="246.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">DEV false, QA true, PROD false</text>
+<circle cx="398" cy="143" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="398" y="147.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<rect x="395" y="320" width="430" height="140" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="610.0" y="358.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Rule 2, the same filters</text>
+<text x="610.0" y="375.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">find &quot;enabledControlType&quot;:\s*&quot;(UserEnabled|UserDisabled)&quot;</text>
+<text x="610.0" y="392.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the capture group becomes:</text>
+<text x="610.0" y="409.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">DEV UserDisabled, QA UserEnabled,</text>
+<text x="610.0" y="426.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PROD UserDisabled</text>
+<circle cx="398" cy="323" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="398" y="327.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<path d="M330,195 L393,195" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="330.6" y="171" width="60.8" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="361" y="183.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">its file</text>
+<path d="M610,280 L610,318" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="890" y="120" width="320" height="100" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1050.0" y="147.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">pl_daily_load in DEV</text>
+<text x="1050.0" y="164.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">false + UserDisabled</text>
+<text x="1050.0" y="181.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">never runs; the release writes</text>
+<text x="1050.0" y="198.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the same pair</text>
+<path d="M825,390 L858,390 L858,170 L888,170" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="890" y="245" width="320" height="100" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1050.0" y="280.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">pl_daily_load in QA</text>
+<text x="1050.0" y="297.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">true + UserEnabled</text>
+<text x="1050.0" y="314.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">runs daily at 02:00</text>
+<path d="M825,390 L858,390 L858,295 L888,295" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="890" y="370" width="320" height="100" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1050.0" y="397.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">pl_daily_load in PROD</text>
+<text x="1050.0" y="414.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">false + UserDisabled</text>
+<text x="1050.0" y="431.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">until it goes live there:</text>
+<text x="1050.0" y="448.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">one value per rule</text>
+<path d="M825,390 L858,390 L858,420 L888,420" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="30" y="540" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">Why two rules: Fabric validates the two fields together</text>
+<rect x="30" y="560" width="360" height="120" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="210.0" y="605.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">The pair Fabric validates</text>
+<text x="210.0" y="622.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">enabled true goes with UserEnabled,</text>
+<text x="210.0" y="639.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">enabled false goes with UserDisabled</text>
+<rect x="440" y="560" width="360" height="120" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="605.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">git holds a valid pair</text>
+<text x="620.0" y="622.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">false + UserDisabled,</text>
+<text x="620.0" y="639.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">so the DEV git sync is always valid</text>
+<rect x="850" y="560" width="360" height="120" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1030.0" y="605.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Rule 2 goes with rule 1</text>
+<text x="1030.0" y="622.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">every stage gets the control type</text>
+<text x="1030.0" y="639.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">that matches its enabled value</text>
+<path d="M390,620 L438,620" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M800,620 L848,620" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="715" width="1180" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="737.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">tests/test_cicd_schedules.py with deploy/schedule_rules.py (PR 5, BUILD 1)</text>
+<text x="620.0" y="754.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">applies both rules per stage as fabric-cicd applies a regex rule, and asserts DEV off, QA on, PROD off, every pair valid;</text>
+<text x="620.0" y="771.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">a pair that does not match is reported with Fabric&#x27;s message, before any sync or release</text>
+<text x="30" y="814" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Numbers in dark circles = the execution order. Dashed frame = what deploy.py runs in each stage (DEV, then QA, then PROD).</text>
+<text x="30" y="832" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">A find_replace rule changes every schedule of the file; one schedule out of several needs a key_value_replace rule (JSONPath) instead.</text>
+<text x="30" y="864" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="851" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="864" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="851" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="283.29999999999995" y="864" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="440.19999999999993" y="851" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="462.19999999999993" y="864" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text></svg>

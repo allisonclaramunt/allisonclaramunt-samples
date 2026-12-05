@@ -32,10 +32,10 @@
 <text x="30" y="305.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Numbers = execution order.</text>
 <text x="30" y="350" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
 <rect x="95" y="337" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
-<text x="117" y="350" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this sample</text>
-<rect x="255.0" y="337" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
-<text x="277.0" y="350" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
-<rect x="433.9" y="337" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
-<text x="455.9" y="350" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
-<rect x="562.4" y="337" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
-<text x="584.4" y="350" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>
+<text x="117" y="350" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="337" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="283.29999999999995" y="350" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="440.19999999999993" y="337" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="462.19999999999993" y="350" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<rect x="568.6999999999999" y="337" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="590.6999999999999" y="350" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

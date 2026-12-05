@@ -1,0 +1,114 @@
+/// One row per sales order line (VBAP), with its order date, material, plant and sales unit (VBAP.VRKME).
+/// A customer tab opens year > material > month > sales order > line; "Expand all" asks the unit measures for every cell.
+table fact_sales_order_line
+
+	/// Ordered quantity. Quantities in different units cannot be added, so read it with [Order Unit].
+	measure 'Order Quantity' = SUM ( fact_sales_order_line[order_qty] )
+		formatString: #,0
+		displayFolder: Orders
+
+	/// Order value in EUR.
+	measure 'Order Value EUR' = SUM ( fact_sales_order_line[order_value_eur] )
+		formatString: #,0.00
+		displayFolder: Orders
+
+	/// BEFORE. The sales unit of the order lines in the cell, shown only when the cell holds one unit; blank when units are mixed.
+	/// Slow: it filters the unit dimension by the whole fact table in every cell (the fact and every table it reaches become a
+	/// filter), and a second filter of the same kind tests for the unknown member. At the finest level that costs minutes.
+	measure 'Order Unit (before)' =
+			VAR UnitsOfCell = CALCULATETABLE ( VALUES ( dim_unit_of_measure[unit_code] ), fact_sales_order_line )
+			VAR HasUnknownUnit =
+			    CALCULATE ( MIN ( dim_unit_of_measure[unit_key] ), fact_sales_order_line ) IN { "-1", "-2" }
+			RETURN
+			    IF ( COUNTROWS ( UnitsOfCell ) = 1 && NOT HasUnknownUnit, MAXX ( UnitsOfCell, dim_unit_of_measure[unit_code] ) )
+		displayFolder: Units\Before (slow)
+
+	/// BEFORE. Order value per unit: one unit in the cell = value per that unit; mixed units = value per piece (unit ST only).
+	/// Slow for the same reason: the units of the cell come from a filter by the whole fact table.
+	measure 'Order Value per Unit (before)' =
+			VAR UnitCount = COUNTROWS ( CALCULATETABLE ( VALUES ( dim_unit_of_measure[unit_code] ), fact_sales_order_line ) )
+			VAR PerUnitOfAllRows = DIVIDE ( [Order Value EUR], [Order Quantity] )
+			VAR PerPiece = CALCULATE ( DIVIDE ( [Order Value EUR], [Order Quantity] ), KEEPFILTERS ( dim_unit_of_measure[unit_code] = "ST" ) )
+			RETURN
+			    IF ( UnitCount = 1, PerUnitOfAllRows, PerPiece )
+		formatString: #,0.00
+		displayFolder: Units\Before (slow)
+
+	/// The sales unit of the order lines in the cell, shown only when the cell holds one unit; blank when units are mixed.
+	/// Fast: the units come from grouping the cell's own fact rows by unit code, one grouped scan the engine answers directly.
+	/// The unknown-member test is gone: rows without a unit have no unit_code and give blank anyway.
+	measure 'Order Unit' =
+			VAR UnitsOfCell = SUMMARIZE ( fact_sales_order_line, dim_unit_of_measure[unit_code] )
+			RETURN
+			    IF ( COUNTROWS ( UnitsOfCell ) = 1, MAXX ( UnitsOfCell, dim_unit_of_measure[unit_code] ) )
+		displayFolder: Units
+
+	/// Order value per unit: one unit in the cell = value per that unit; mixed units = value per piece (unit ST only).
+	/// Fast: the units of the cell come from the same grouped scan as [Order Unit].
+	measure 'Order Value per Unit' =
+			VAR UnitCount = COUNTROWS ( SUMMARIZE ( fact_sales_order_line, dim_unit_of_measure[unit_code] ) )
+			VAR PerUnitOfAllRows = DIVIDE ( [Order Value EUR], [Order Quantity] )
+			VAR PerPiece = CALCULATE ( DIVIDE ( [Order Value EUR], [Order Quantity] ), KEEPFILTERS ( dim_unit_of_measure[unit_code] = "ST" ) )
+			RETURN
+			    IF ( UnitCount = 1, PerUnitOfAllRows, PerPiece )
+		formatString: #,0.00
+		displayFolder: Units
+
+	/// Sales document number (VBAP.VBELN), leading zeros kept.
+	column sales_order
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sales_order
+
+	/// Line number (VBAP.POSNR).
+	column sales_order_item
+		dataType: string
+		summarizeBy: none
+		sourceColumn: sales_order_item
+
+	column order_date_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: order_date_key
+
+	column material_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: material_key
+
+	column plant_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: plant_key
+
+	/// Key of the sales unit; -1 (unknown) and -2 (not assigned) have no row in dim_unit_of_measure.
+	column unit_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: unit_key
+
+	column order_qty
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: order_qty
+
+	column order_value_eur
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: order_value_eur
+
+	partition fact_sales_order_line = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(GoldSqlEndpoint, GoldDatabase),
+				    Data = Source{[Schema="gold", Item="fact_sales_order_line"]}[Data]
+				in
+				    Data

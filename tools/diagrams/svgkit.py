@@ -28,7 +28,7 @@ STYLE = {  # kind: (fill, stroke, text)
 TAG_TEXT = {"new": "NEW", "changed": "CHANGED", "existing": "UNCHANGED"}
 
 # The one meaning of every colour, used by every legend. Order = the order in every legend.
-LEGEND_NAMES = {"new": "Built in this sample", "changed": "Changes on every run", "existing": "Source or platform item",
+LEGEND_NAMES = {"new": "Built in this project", "changed": "Changes on every run", "existing": "Source or platform item",
                 "error": "Failure path", "ok": "Result / output", "actor": "Person",
                 "decision": "Decision (yes / no)", "plain": "Note"}
 

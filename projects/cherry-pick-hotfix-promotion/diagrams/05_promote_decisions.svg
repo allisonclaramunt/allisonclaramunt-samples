@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="756" viewBox="0 0 1240 756"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="756" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">build_promote_branch.py: every commit is checked before any branch exists</text>
+<polygon points="140,70.0 235.0,115 140,160.0 45.0,115" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="140" y="110.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d4300">Is it a commit</text>
+<text x="140" y="126.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d4300">of this repository?</text>
+<path d="M235,115 L273,115" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="240.1" y="95" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="254" y="107.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<defs><marker id="arrow_red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker></defs>
+<path d="M140,160 L140,213" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="142" y="177" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="146" y="189.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">no</text>
+<rect x="45" y="215" width="190" height="55" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="140.0" y="236.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Refused</text>
+<text x="140.0" y="253.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">unknown id</text>
+<polygon points="370,70.0 465.0,115 370,160.0 275.0,115" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="370" y="110.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d4300">Is it on the</text>
+<text x="370" y="126.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d4300">source branch?</text>
+<path d="M465,115 L503,115" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="470.1" y="95" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="484" y="107.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<path d="M370,160 L370,213" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="372" y="177" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="376" y="189.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">no</text>
+<rect x="275" y="215" width="190" height="55" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="370.0" y="236.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Refused</text>
+<text x="370.0" y="253.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">written elsewhere</text>
+<polygon points="600,70.0 695.0,115 600,160.0 505.0,115" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="600" y="110.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d4300">A plain commit,</text>
+<text x="600" y="126.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d4300">not a merge?</text>
+<path d="M695,115 L733,115" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="700.1" y="95" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="714" y="107.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<path d="M600,160 L600,213" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="602" y="177" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="606" y="189.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">no</text>
+<rect x="505" y="215" width="190" height="55" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="600.0" y="236.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Refused</text>
+<text x="600.0" y="253.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">list its commits</text>
+<polygon points="830,70.0 925.0,115 830,160.0 735.0,115" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="830" y="110.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d4300">Not in the target</text>
+<text x="830" y="126.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d4300">yet, in any form?</text>
+<path d="M925,115 L963,115" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="930.1" y="95" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="944" y="107.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<path d="M830,160 L830,213" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="832" y="177" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="836" y="189.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">no</text>
+<rect x="735" y="215" width="190" height="55" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="830.0" y="236.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Refused</text>
+<text x="830.0" y="253.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">already promoted</text>
+<polygon points="1060,70.0 1155.0,115 1060,160.0 965.0,115" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="1060" y="110.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d4300">Every file inside</text>
+<text x="1060" y="126.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d4300">the allowed scope?</text>
+<path d="M1060,160 L1060,213" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="1062" y="177" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1066" y="189.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">no</text>
+<rect x="965" y="215" width="190" height="55" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1060.0" y="236.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Refused</text>
+<text x="1060.0" y="253.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">outside the scope</text>
+<text x="620" y="294.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">All commits are checked first and every reason is reported at once; nothing exists yet.</text>
+<rect x="60" y="340" width="300" height="95" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="210.0" y="372.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">Create the promote branch</text>
+<text x="210.0" y="390.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">promote/&lt;change&gt;-to-&lt;target&gt;</text>
+<text x="210.0" y="407.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">from the TARGET branch</text>
+<circle cx="63" cy="343" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="63" y="347.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<rect x="470" y="340" width="300" height="95" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="372.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">Cherry-pick -x</text>
+<text x="620.0" y="390.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">oldest first, as on dev;</text>
+<text x="620.0" y="407.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">each copy names its original</text>
+<circle cx="473" cy="343" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="473" y="347.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<rect x="880" y="340" width="300" height="95" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1030.0" y="372.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">Check the result</text>
+<text x="1030.0" y="390.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">exactly the listed commits;</text>
+<text x="1030.0" y="407.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">every changed file in scope</text>
+<circle cx="883" cy="343" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="883" y="347.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<path d="M1155,115 L1205,115 L1205,314 L210,314 L210,338" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1205" y="182" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1209" y="194.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<path d="M360,387 L468,387" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M770,387 L878,387" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="470" y="495" width="300" height="95" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="620.0" y="527.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8e1b1b">Roll back</text>
+<text x="620.0" y="545.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">abort the cherry-pick, delete the</text>
+<text x="620.0" y="562.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">branch, restore the checkout</text>
+<circle cx="473" cy="498" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="473" y="502.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<path d="M620,435 L620,493" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="624" y="450" width="60.8" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="628" y="462.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">conflict</text>
+<path d="M1030,435 L1030,542 L772,542" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="1034" y="472" width="67.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1038" y="484.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">not exact</text>
+<rect x="880" y="600" width="300" height="60" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1030.0" y="624.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Promote branch ready</text>
+<text x="1030.0" y="641.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">push and pull request text (optional)</text>
+<circle cx="883" cy="603" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="883" y="607.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">5</text>
+<path d="M1130,435 L1130,598" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1134" y="502" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1138" y="514.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">exact</text>
+<text x="30" y="640" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Execution order: the five questions per commit, then 1 to 3; 4 only on a failure; 5 at the end.</text>
+<text x="30" y="704" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">&quot;Not in the target in any form&quot; also catches a hotfix promoted earlier under another commit id (git cherry).</text>
+<text x="30" y="736" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="723" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="736" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="723" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="283.29999999999995" y="736" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="370.9" y="723" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="392.9" y="736" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<polygon points="507.4,722 516.4,731 507.4,740 498.4,731" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="521.4" y="736" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Decision (yes / no)</text></svg>

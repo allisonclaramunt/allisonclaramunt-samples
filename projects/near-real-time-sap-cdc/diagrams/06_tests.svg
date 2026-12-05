@@ -1,0 +1,193 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1310" viewBox="0 0 1240 1310"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1310" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Tests: each module, what it proves and the fake data it uses</text>
+<text x="30" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">Fake data it uses</text>
+<text x="400" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">Test module</text>
+<text x="690" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">What it proves</text>
+<rect x="30" y="90" width="330" height="179.5" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="148.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Fakes and markers</text>
+<text x="46" y="165.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="165.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Recorder: a fake refresh that counts</text>
+<text x="58" y="183.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">its calls and can fail on purpose</text>
+<text x="46" y="200.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="200.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">markers: Delta versions and times</text>
+<text x="46" y="218.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="218.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">fake _delta_log file listings</text>
+<rect x="400" y="90" width="250" height="179.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="165.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_nrt_change_gate.py</text>
+<text x="525.0" y="182.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">nb_refresh_gold_workcentre,</text>
+<text x="525.0" y="199.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">nb_read_bronze_versions</text>
+<rect x="690" y="90" width="520" height="179.5" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="113.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">The change gate skips, runs and says why</text>
+<text x="706" y="130.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="130.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">skips when the marker did not move; runs when it moved</text>
+<text x="706" y="148.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="148.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">runs on the first run; never on an unknown source state</text>
+<text x="706" y="165.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="165.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">Gold: a skip never calls the refresh; a refresh returns the exact row</text>
+<text x="706" y="183.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="183.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">an error becomes a failed row with the real reason</text>
+<text x="706" y="200.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="200.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">an unknown marker is a failed row (&quot;cannot tell&quot;), not a skip</text>
+<text x="706" y="218.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="218.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a blank parameter is no marker; an unknown status is refused</text>
+<text x="706" y="235.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="235.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the latest Delta version survives aged-out history (gives 12)</text>
+<text x="706" y="253.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="253.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">an unreadable Delta log gives -1, not &quot;no change&quot;</text>
+<path d="M360,179.75 L398,179.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,179.75 L688,179.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="287.5" width="330" height="144.5" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="328.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">run_log_sample.csv</text>
+<text x="46" y="345.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="345.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">12 cycles of log rows</text>
+<text x="46" y="363.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="363.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">run-07: sap.afvv failed</text>
+<text x="46" y="380.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="380.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">run-09: sap.crhd has no row</text>
+<text x="46" y="398.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="398.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">small inline rows</text>
+<rect x="400" y="287.5" width="250" height="144.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="353.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_nrt_cycle_health.py</text>
+<text x="525.0" y="370.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">nb_check_cycle_health</text>
+<rect x="690" y="287.5" width="520" height="144.5" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="310.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">One health gate turns the run red or green</text>
+<text x="706" y="328.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="328.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">expected objects = 6 Silver views + the Gold fact = 7</text>
+<text x="706" y="345.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="345.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">run-04, skips only: green, &quot;all 7 objects reported&quot;</text>
+<text x="706" y="363.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="363.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">run-07: red; the message names sap.afvv and its reason</text>
+<text x="706" y="380.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="380.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">run-09: red; sap.crhd never reported</text>
+<text x="706" y="398.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="398.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">several failures are all named, in the expected order</text>
+<text x="706" y="415.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="415.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a later retry that succeeded wins; other cycles&#x27; rows are ignored</text>
+<path d="M360,359.75 L398,359.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,359.75 L688,359.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="450.0" width="330" height="162.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="499.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">afru.csv, operations.csv, targets.csv</text>
+<text x="46" y="516.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="516.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">renamed like Silver with column_map.csv</text>
+<text x="46" y="534.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="534.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">inline rows: a same-day reversal pair,</text>
+<text x="58" y="551.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">an unknown time unit</text>
+<text x="46" y="569.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="569.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">an empty confirmations frame</text>
+<rect x="400" y="450.0" width="250" height="162.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="516.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_nrt_gold_workcentre.py</text>
+<text x="525.0" y="533.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">nb_refresh_gold_workcentre</text>
+<text x="525.0" y="550.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">(local Spark)</text>
+<rect x="690" y="450.0" width="520" height="162.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="473.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">The Gold fact is right</text>
+<text x="706" y="490.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="490.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the 5 rows of the fact, every value (see 08_gold_hours)</text>
+<text x="706" y="508.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="508.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a same-day reversal nets to zero</text>
+<text x="706" y="525.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="525.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a later-day reversal is negative on that day: 4.0 - 2.5 = 1.5</text>
+<text x="706" y="543.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="543.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a late posting counts on its posting date; a duplicate once: 5.5</text>
+<text x="706" y="560.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="560.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">no confirmations still gives the planned rows: 5 rows, 25.0 h</text>
+<text x="706" y="578.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="578.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the targets unpivot drops blank weekdays: 15 rows, Fri = 6.0</text>
+<text x="706" y="595.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="595.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">an unknown time unit is not summed</text>
+<path d="M360,531.0 L398,531.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,531.0 L688,531.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="630.0" width="330" height="127.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="679.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">run_log_sample.csv</text>
+<text x="46" y="696.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="696.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the Gold rows of 12 cycles,</text>
+<text x="58" y="714.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">3 of them skipped</text>
+<rect x="400" y="630.0" width="250" height="127.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="687.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_nrt_freshness.py</text>
+<text x="525.0" y="704.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">nb_check_cycle_health</text>
+<rect x="690" y="630.0" width="520" height="127.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="653.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">The freshness statistics are right</text>
+<text x="706" y="670.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="670.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">only real refreshes count: 9 of 12</text>
+<text x="706" y="688.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="688.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">8 windows: median 12.5, max 35.5 minutes</text>
+<text x="706" y="705.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="705.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">over 20 minutes: 06:26:30 to 06:50:30 (24.0) and 07:38:30 to 08:14:00 (35.5)</text>
+<text x="706" y="723.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="723.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a limit of 12 minutes finds 5 windows; no refresh gives no statistics</text>
+<text x="706" y="740.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="740.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">endpoint timestamps (with T and Z) are read too</text>
+<path d="M360,693.5 L398,693.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,693.5 L688,693.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="775.0" width="330" height="109.5" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="806.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">column_map.csv</text>
+<text x="46" y="824.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="824.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the 12 AFRU rows</text>
+<text x="46" y="841.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="841.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">inline rows out of order</text>
+<text x="46" y="859.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="859.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">an empty column map</text>
+<rect x="400" y="775.0" width="250" height="109.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="823.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_nrt_silver_definition.py</text>
+<text x="525.0" y="840.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">nb_refresh_silver_view</text>
+<rect x="690" y="775.0" width="520" height="109.5" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="798.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Silver views only rename</text>
+<text x="706" y="815.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="815.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the generated view text equals sql/04_silver_mlv.sql</text>
+<text x="706" y="833.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="833.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">every source column lands, renamed: RUECK first, STZHL last</text>
+<text x="706" y="850.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="850.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the column order follows column_order, not the input order</text>
+<text x="706" y="868.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="868.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">an empty column map is refused</text>
+<path d="M360,829.75 L398,829.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,829.75 L688,829.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="902.5" width="330" height="162.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="934.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">run_log_sla.csv, cycle_run_sla.csv</text>
+<text x="46" y="951.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="951.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">52 Gold rows: evening, a night with</text>
+<text x="58" y="969.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">no postings, morning</text>
+<text x="46" y="986.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="986.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">run-005 takes 23 minutes</text>
+<text x="46" y="1004.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="1004.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">run-007: same content</text>
+<text x="46" y="1021.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="1021.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">54 runs: run-008 failed,</text>
+<text x="58" y="1039.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">run-009 never finished</text>
+<rect x="400" y="902.5" width="250" height="162.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="969.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_nrt_sla_measures.py</text>
+<text x="525.0" y="986.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">sla/sla_measures.py</text>
+<text x="525.0" y="1003.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">(pure Python, no Spark)</text>
+<rect x="690" y="902.5" width="520" height="162.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="925.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">The SLA is measured on latency only</text>
+<text x="706" y="943.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="943.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">only the 10 cycles where the data moved have a latency</text>
+<text x="706" y="960.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="960.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">run-005 at 23.0 minutes counts as the one breach</text>
+<text x="706" y="978.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="978.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the quiet night is no breach: data age 482 minutes, no latency</text>
+<text x="706" y="995.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="995.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">data age as the SLA would give 41 alarms; latency gives 1</text>
+<text x="706" y="1013.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="1013.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">cadence: the night is one window of 492.35 minutes</text>
+<text x="706" y="1030.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="1030.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">failed cycles come from the cycle log: run-008, run-009</text>
+<text x="706" y="1048.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="1048.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the stamp moves only when the content changes; views match</text>
+<path d="M360,983.5 L398,983.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,983.5 L688,983.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="1086.5" width="1180" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="1109.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">tests/conftest.py, with the conftest.py of the repository root</text>
+<text x="620.0" y="1126.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">loads each notebook with load_notebook (the # fabric-only cells are skipped); reads the CSV files as text,</text>
+<text x="620.0" y="1143.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">so a blank stays &quot;&quot; as in SAP, and renames them like Silver; one local SparkSession (local[1], UTC)</text>
+<rect x="30" y="1178.5" width="1180" height="56" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="620.0" y="1200.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Run from the repository root (Python 3.8 venv with pyspark, pandas, openpyxl, pytest)</text>
+<text x="620.0" y="1218.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">.venv\Scripts\python -m pytest projects/near-real-time-sap-cdc/tests</text>
+<text x="30" y="1258" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Arrows: the fake data feeds the module; the module proves the results on the right. The T-SQL and the pipeline are not run by the tests.</text>
+<text x="30" y="1290" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1277" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1290" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="1277" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="283.29999999999995" y="1290" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="440.19999999999993" y="1277" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="462.19999999999993" y="1290" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<rect x="568.6999999999999" y="1277" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="590.6999999999999" y="1290" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

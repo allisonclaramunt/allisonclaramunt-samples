@@ -1,0 +1,301 @@
+/// Daily inventory snapshot: one row per snapshot day, material and plant (from MARD / MBEW, built in Gold).
+/// The inventory matrix shows material group x material x plant: every material of a group shows, with or without stock.
+/// Each slow measure has two versions side by side: "<name> (before)" in a "Before (slow)" folder and "<name>" (the fast one).
+/// Both versions return the same figures; the report uses the fast one. Keeping both lets the same query be timed and compared
+/// against the same data at the same moment.
+table fact_inventory_position
+
+	/// Last snapshot day of the picked dates. One snapshot holds every material and plant, so this day is the same on every row
+	/// of a visual: the material and plant filters are removed, and the engine answers the same small query from its cache.
+	measure 'Last Snapshot Day' =
+			CALCULATE (
+			    MAX ( fact_inventory_position[snapshot_date_key] ),
+			    REMOVEFILTERS ( dim_material ),
+			    REMOVEFILTERS ( dim_plant )
+			)
+		formatString: 0
+		isHidden
+		displayFolder: Inventory
+
+	/// First snapshot day of the picked dates: the mirror of [Last Snapshot Day].
+	measure 'First Snapshot Day' =
+			CALCULATE (
+			    MIN ( fact_inventory_position[snapshot_date_key] ),
+			    REMOVEFILTERS ( dim_material ),
+			    REMOVEFILTERS ( dim_plant )
+			)
+		formatString: 0
+		isHidden
+		displayFolder: Inventory
+
+	/// Stock value in EUR on the last snapshot day of the picked dates.
+	measure 'Stock Value EUR' =
+			VAR LastDay = [Last Snapshot Day]
+			RETURN
+			    CALCULATE ( SUM ( fact_inventory_position[stock_value_eur] ), fact_inventory_position[snapshot_date_key] = LastDay )
+		formatString: #,0.00
+		displayFolder: Inventory
+
+	/// Stock value in EUR on the first snapshot day of the picked dates.
+	measure 'Stock Value EUR Start' =
+			VAR FirstDay = [First Snapshot Day]
+			RETURN
+			    CALCULATE ( SUM ( fact_inventory_position[stock_value_eur] ), fact_inventory_position[snapshot_date_key] = FirstDay )
+		formatString: #,0.00
+		displayFolder: Inventory
+
+	/// Last day minus first day, in EUR. Never blank where inventory rows exist: a day without value counts as 0.
+	measure 'Stock Value Change EUR' =
+			VAR Change = [Stock Value EUR] - [Stock Value EUR Start]
+			RETURN
+			    IF ( NOT ISEMPTY ( fact_inventory_position ), Change + 0 )
+		formatString: #,0.00
+		displayFolder: Inventory
+
+	/// TRUE for one material in one plant: a unit price has a meaning only there (each plant has its own price and currency).
+	/// This is the expensive check: it counts the plants of the row's inventory rows.
+	measure 'One Material In One Plant' =
+			HASONEVALUE ( dim_material[material_key] )
+			    && CALCULATE ( DISTINCTCOUNT ( fact_inventory_position[plant_key] ) ) = 1
+		isHidden
+		displayFolder: Inventory
+
+	/// BEFORE. Moving price per unit, local currency, on the last day that has a price. A price of 0 is no price.
+	/// Slow: the expensive check runs first, on every row, also where there is no price; the last day is searched per row.
+	measure 'Moving Price Local (before)' =
+			VAR IsOneMaterialInOnePlant = [One Material In One Plant]
+			VAR PriceOnLastPricedDay =
+			    CALCULATE (
+			        MAX ( fact_inventory_position[moving_price_local] ),
+			        LASTNONBLANK ( dim_date[date_key], CALCULATE ( SUM ( fact_inventory_position[moving_price_local] ) ) )
+			    )
+			RETURN
+			    IF ( IsOneMaterialInOnePlant && PriceOnLastPricedDay > 0, PriceOnLastPricedDay )
+		formatString: #,0.00
+		displayFolder: Inventory\Before (slow)
+
+	/// BEFORE. Moving price on the first snapshot day. Same slow order: the check first, then the price.
+	measure 'Moving Price Local Start (before)' =
+			VAR IsOneMaterialInOnePlant = [One Material In One Plant]
+			VAR FirstDay = [First Snapshot Day]
+			VAR PriceOnFirstDay =
+			    CALCULATE ( MAX ( fact_inventory_position[moving_price_local] ), fact_inventory_position[snapshot_date_key] = FirstDay )
+			RETURN
+			    IF ( IsOneMaterialInOnePlant && PriceOnFirstDay > 0, PriceOnFirstDay )
+		formatString: #,0.00
+		displayFolder: Inventory\Before (slow)
+
+	/// BEFORE. Price change in % of the first day's price. Calls both price measures, so the expensive check runs twice per row.
+	measure 'Moving Price Change % (before)' =
+			VAR PriceStart = [Moving Price Local Start (before)]
+			VAR PriceEnd = [Moving Price Local (before)]
+			RETURN
+			    IF ( NOT ISBLANK ( PriceStart ) && NOT ISBLANK ( PriceEnd ), DIVIDE ( PriceEnd - PriceStart, PriceStart ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Inventory\Before (slow)
+
+	/// Moving price per unit, local currency, on the last snapshot day. A price of 0 is no price.
+	/// Fast: the day comes from [Last Snapshot Day] (the same for every row); the cheap test (a price above 0) runs first,
+	/// and the expensive check only where a price exists.
+	/// Meaning kept, with one edge case: a material missing on the last snapshot day shows no price here, where the old
+	/// version showed its last earlier price. The figure check proves whether that case exists in the data.
+	measure 'Moving Price Local' =
+			VAR LastDay = [Last Snapshot Day]
+			VAR PriceOnLastDay =
+			    CALCULATE ( MAX ( fact_inventory_position[moving_price_local] ), fact_inventory_position[snapshot_date_key] = LastDay )
+			RETURN
+			    IF ( PriceOnLastDay > 0, IF ( [One Material In One Plant], PriceOnLastDay ) )
+		formatString: #,0.00
+		displayFolder: Inventory
+
+	/// Moving price on the first snapshot day: the mirror of [Moving Price Local], same order of tests.
+	measure 'Moving Price Local Start' =
+			VAR FirstDay = [First Snapshot Day]
+			VAR PriceOnFirstDay =
+			    CALCULATE ( MAX ( fact_inventory_position[moving_price_local] ), fact_inventory_position[snapshot_date_key] = FirstDay )
+			RETURN
+			    IF ( PriceOnFirstDay > 0, IF ( [One Material In One Plant], PriceOnFirstDay ) )
+		formatString: #,0.00
+		displayFolder: Inventory
+
+	/// Price change in % of the first day's price, so plants with different currencies compare. Empty when one day has no price.
+	/// Fast: both prices are read directly, and the expensive check runs once, only where both days have a price.
+	measure 'Moving Price Change %' =
+			VAR FirstDay = [First Snapshot Day]
+			VAR LastDay = [Last Snapshot Day]
+			VAR PriceStart =
+			    CALCULATE ( MAX ( fact_inventory_position[moving_price_local] ), fact_inventory_position[snapshot_date_key] = FirstDay )
+			VAR PriceEnd =
+			    CALCULATE ( MAX ( fact_inventory_position[moving_price_local] ), fact_inventory_position[snapshot_date_key] = LastDay )
+			RETURN
+			    IF ( PriceStart > 0 && PriceEnd > 0, IF ( [One Material In One Plant], DIVIDE ( PriceEnd - PriceStart, PriceStart ) ) )
+		formatString: 0.0%;-0.0%;0.0%
+		displayFolder: Inventory
+
+	/// BEFORE. 1 when the row's stock value change lies in a band picked in 'value_change_band'; 1 on every row when none is picked.
+	/// Slow: it returns 1 also on combinations of material group, material and plant that have no inventory row at all, so the
+	/// visual evaluates the full cross-join of the three; and it works out the change on every row, picked band or not.
+	measure 'Value Change In Selected Bands (before)' =
+			VAR NothingPicked = NOT ISFILTERED ( value_change_band )
+			VAR Change = [Stock Value Change EUR]
+			VAR PickedBandsWithChange =
+			    FILTER (
+			        value_change_band,
+			        SWITCH (
+			            value_change_band[band_kind],
+			            "blank", ISBLANK ( Change ),
+			            "zero", NOT ISBLANK ( Change ) && Change = 0,
+			            "range",
+			                NOT ISBLANK ( Change ) && Change <> 0
+			                    && ( ISBLANK ( value_change_band[lower_value] ) || Change >= value_change_band[lower_value] )
+			                    && ( ISBLANK ( value_change_band[upper_value] ) || Change < value_change_band[upper_value] ),
+			            FALSE ()
+			        )
+			    )
+			RETURN
+			    IF ( NothingPicked || COUNTROWS ( PickedBandsWithChange ) > 0, 1 )
+		formatString: 0
+		displayFolder: Bands\Before (slow)
+
+	/// BEFORE. 1 when the row's moving price change lies in a band picked in 'price_change_band'. Same slow shape.
+	measure 'Price Change In Selected Bands (before)' =
+			VAR NothingPicked = NOT ISFILTERED ( price_change_band )
+			VAR Change = [Moving Price Change % (before)]
+			VAR PickedBandsWithChange =
+			    FILTER (
+			        price_change_band,
+			        SWITCH (
+			            price_change_band[band_kind],
+			            "blank", ISBLANK ( Change ),
+			            "zero", NOT ISBLANK ( Change ) && Change = 0,
+			            "range",
+			                NOT ISBLANK ( Change ) && Change <> 0
+			                    && ( ISBLANK ( price_change_band[lower_value] ) || Change >= price_change_band[lower_value] )
+			                    && ( ISBLANK ( price_change_band[upper_value] ) || Change < price_change_band[upper_value] ),
+			            FALSE ()
+			        )
+			    )
+			RETURN
+			    IF ( NothingPicked || COUNTROWS ( PickedBandsWithChange ) > 0, 1 )
+		formatString: 0
+		displayFolder: Bands\Before (slow)
+
+	/// 1 when the row's stock value change lies in a band picked in 'value_change_band'; 1 on every row when none is picked.
+	/// Fast, in three steps:
+	/// 1. a combination with no inventory row gets nothing, so the visual never evaluates the empty cross-join;
+	/// 2. with no band picked the answer is 1 at once, without working out any change;
+	/// 3. a row that never had stock changes by 0, so its change is not calculated.
+	/// In DAX a blank equals 0, so the blank test comes before the zero test.
+	measure 'Value Change In Selected Bands' =
+			IF (
+			    NOT ISEMPTY ( fact_inventory_position ),
+			    IF (
+			        NOT ISFILTERED ( value_change_band ),
+			        1,
+			        VAR HadStock =
+			            NOT ISEMPTY ( CALCULATETABLE ( fact_inventory_position, KEEPFILTERS ( fact_inventory_position[has_stock] = TRUE () ) ) )
+			        VAR Change = IF ( HadStock, [Stock Value Change EUR], 0 )
+			        VAR PickedBlank = NOT ISEMPTY ( FILTER ( value_change_band, value_change_band[band_kind] = "blank" ) )
+			        VAR PickedZero = NOT ISEMPTY ( FILTER ( value_change_band, value_change_band[band_kind] = "zero" ) )
+			        VAR InPickedRange =
+			            NOT ISEMPTY (
+			                FILTER (
+			                    value_change_band,
+			                    value_change_band[band_kind] = "range"
+			                        && ( ISBLANK ( value_change_band[lower_value] ) || Change >= value_change_band[lower_value] )
+			                        && ( ISBLANK ( value_change_band[upper_value] ) || Change < value_change_band[upper_value] )
+			                )
+			            )
+			        VAR IsInPickedBand =
+			            IF ( ISBLANK ( Change ), PickedBlank, IF ( Change = 0, PickedZero, InPickedRange ) )
+			        RETURN
+			            IF ( IsInPickedBand, 1 )
+			    )
+			)
+		formatString: 0
+		displayFolder: Bands
+
+	/// 1 when the row's moving price change lies in a band picked in 'price_change_band'; 1 on every row when none is picked.
+	/// Fast: the same three steps; the price change is worked out only when a price band is picked.
+	measure 'Price Change In Selected Bands' =
+			IF (
+			    NOT ISEMPTY ( fact_inventory_position ),
+			    IF (
+			        NOT ISFILTERED ( price_change_band ),
+			        1,
+			        VAR Change = [Moving Price Change %]
+			        VAR PickedBlank = NOT ISEMPTY ( FILTER ( price_change_band, price_change_band[band_kind] = "blank" ) )
+			        VAR PickedZero = NOT ISEMPTY ( FILTER ( price_change_band, price_change_band[band_kind] = "zero" ) )
+			        VAR InPickedRange =
+			            NOT ISEMPTY (
+			                FILTER (
+			                    price_change_band,
+			                    price_change_band[band_kind] = "range"
+			                        && ( ISBLANK ( price_change_band[lower_value] ) || Change >= price_change_band[lower_value] )
+			                        && ( ISBLANK ( price_change_band[upper_value] ) || Change < price_change_band[upper_value] )
+			                )
+			            )
+			        VAR IsInPickedBand =
+			            IF ( ISBLANK ( Change ), PickedBlank, IF ( Change = 0, PickedZero, InPickedRange ) )
+			        RETURN
+			            IF ( IsInPickedBand, 1 )
+			    )
+			)
+		formatString: 0
+		displayFolder: Bands
+
+	column snapshot_date_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: snapshot_date_key
+
+	column material_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: material_key
+
+	column plant_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: plant_key
+
+	/// Unrestricted stock in the base unit (MARD.LABST).
+	column stock_qty
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: stock_qty
+
+	/// Stock x moving price, converted to EUR in Gold.
+	column stock_value_eur
+		dataType: double
+		isHidden
+		summarizeBy: sum
+		sourceColumn: stock_value_eur
+
+	/// Moving average price per base unit in the plant's currency (MBEW.VERPR / MBEW.PEINH). 0 on positions without stock.
+	column moving_price_local
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: moving_price_local
+
+	/// TRUE when the position holds stock on that day. Built in Gold, so the measures need no calculated column.
+	column has_stock
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: has_stock
+
+	partition fact_inventory_position = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(GoldSqlEndpoint, GoldDatabase),
+				    Data = Source{[Schema="gold", Item="fact_inventory_position"]}[Data]
+				in
+				    Data

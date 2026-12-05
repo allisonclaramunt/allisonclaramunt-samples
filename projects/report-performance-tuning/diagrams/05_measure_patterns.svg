@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="560" viewBox="0 0 1240 560"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="560" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Three slow patterns and their fast rewrite (both versions live side by side in sm_inventory)</text>
+<rect x="40" y="70" width="190" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="88" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Pattern</text>
+<rect x="230" y="70" width="330" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="238" y="88" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Before (slow)</text>
+<rect x="560" y="70" width="330" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="568" y="88" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">After (fast)</text>
+<rect x="890" y="70" width="310" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="898" y="88" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Why it is faster</text>
+<rect x="40" y="103" width="190" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="121" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">1. Unit of a cell</text>
+<text x="48" y="138" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Order Unit,</text>
+<text x="48" y="155" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Order Value per Unit</text>
+<rect x="230" y="103" width="330" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="238" y="121" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">CALCULATETABLE ( VALUES ( unit_code ),</text>
+<text x="238" y="138" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">    fact_sales_order_line )</text>
+<text x="238" y="155" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">plus a second fact filter for</text>
+<text x="238" y="172" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the unknown member</text>
+<rect x="560" y="103" width="330" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="568" y="121" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">SUMMARIZE ( fact_sales_order_line,</text>
+<text x="568" y="138" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">    dim_unit_of_measure[unit_code] )</text>
+<text x="568" y="155" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">unknown-member test dropped</text>
+<text x="568" y="172" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(it found no row)</text>
+<rect x="890" y="103" width="310" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="898" y="121" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">The old one filters the unit list by the</text>
+<text x="898" y="138" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">whole fact table in every cell; the new</text>
+<text x="898" y="155" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">one groups only the cell&#x27;s fact rows.</text>
+<text x="898" y="172" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">&quot;Expand all&quot; at line level stops crawling.</text>
+<rect x="40" y="187" width="190" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="205" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">2. Band filter</text>
+<text x="48" y="222" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Value / Price Change</text>
+<text x="48" y="239" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">In Selected Bands</text>
+<rect x="230" y="187" width="330" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="238" y="205" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">returns 1 on every combination of</text>
+<text x="238" y="222" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material group x material x plant,</text>
+<text x="238" y="239" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">also with no inventory row;</text>
+<text x="238" y="256" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">works out the change on every row</text>
+<rect x="560" y="187" width="330" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="568" y="205" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">nothing where no inventory row exists;</text>
+<text x="568" y="222" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">1 at once when no band is picked;</text>
+<text x="568" y="239" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">change only when a band is picked;</text>
+<text x="568" y="256" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">no stock on any day = change 0</text>
+<rect x="890" y="187" width="310" height="84" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="898" y="205" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">The visual evaluated the full cross-join</text>
+<text x="898" y="222" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">of three dimensions; now only the</text>
+<text x="898" y="239" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">combinations that exist, and the</text>
+<text x="898" y="256" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">change only where it can matter.</text>
+<rect x="40" y="271" width="190" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="289" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">3. Moving price</text>
+<text x="48" y="306" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Local, Local Start,</text>
+<text x="48" y="323" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Change %</text>
+<rect x="230" y="271" width="330" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="238" y="289" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">&quot;one material in one plant&quot; first,</text>
+<text x="238" y="306" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">on every row; last day searched</text>
+<text x="238" y="323" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">per row (LASTNONBLANK); Change %</text>
+<text x="238" y="340" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">runs the check twice</text>
+<rect x="560" y="271" width="330" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="568" y="289" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">last / first snapshot day without</text>
+<text x="568" y="306" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material and plant filters (the</text>
+<text x="568" y="323" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">same answer for every row); price &gt; 0</text>
+<text x="568" y="340" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">first, then the check, once</text>
+<rect x="890" y="271" width="310" height="84" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="898" y="289" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">The expensive DISTINCTCOUNT runs only</text>
+<text x="898" y="306" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">where a price exists; the day lookup is</text>
+<text x="898" y="323" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the same small query for every row,</text>
+<text x="898" y="340" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">answered from the engine&#x27;s cache.</text>
+<text x="40" y="400.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Same meaning, with one edge case: a material missing on the last snapshot day now shows no price, where the old measure</text>
+<text x="40" y="417.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">showed its last earlier price. The figure guard runs on real rows to prove whether that case exists before any claim.</text>
+<text x="40" y="435.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Measure names and meanings are kept: only the inside of a measure changes, so every report on the model stays valid.</text>
+<rect x="40" y="466" width="1160" height="30" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="620.0" y="484.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Rule: every row the business asked for stays; the speed comes from cheaper measures, never from hiding rows.</text>
+<text x="30" y="540" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="527" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="117" y="540" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text></svg>

@@ -1,0 +1,47 @@
+/// One row per calendar day.
+table dim_date
+	dataCategory: Time
+
+	/// Day as yyyymmdd; the key the facts use.
+	column date_key
+		dataType: int64
+		formatString: 0
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: date_key
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: date
+
+	column year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: year
+
+	column month_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+	column month_number
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: month_number
+
+	partition dim_date = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(GoldSqlEndpoint, GoldDatabase),
+				    Data = Source{[Schema="gold", Item="dim_date"]}[Data]
+				in
+				    Data
+

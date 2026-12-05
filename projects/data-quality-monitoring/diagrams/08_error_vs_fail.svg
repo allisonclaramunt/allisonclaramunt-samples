@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1055" viewBox="0 0 1240 1055"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1055" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Error is not fail: every check ends with one result, and the gate counts every problem</text>
+<rect x="30" y="60" width="760" height="920" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="80.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">run_one_check, for each active control row of the group</text>
+<rect x="70" y="100" width="300" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="220.0" y="120.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">build_check</text>
+<text x="220.0" y="138.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">looks up the builder of check_type</text>
+<text x="220.0" y="155.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">in CHECK_BUILDERS</text>
+<circle cx="70" cy="100" r="12" fill="#37474f"/>
+<text x="70" y="104.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">1</text>
+<polygon points="220,215.0 350.0,270 220,325.0 90.0,270" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="220" y="265.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">Is check_type one</text>
+<text x="220" y="281.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">of the 7 types?</text>
+<path d="M220,168.5 L220,213" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="70" y="365" width="300" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="220.0" y="385.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">check_function(read_table, run_at)</text>
+<text x="220.0" y="403.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">reads its table or tables, checks the</text>
+<text x="220.0" y="420.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">configured columns, applies the rule</text>
+<circle cx="70" cy="365" r="12" fill="#37474f"/>
+<text x="70" y="369.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">2</text>
+<path d="M220,325 L220,363" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="224" y="330" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="228" y="342.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<polygon points="220,485.0 340.0,535 220,585.0 100.0,535" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="220" y="530.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">Did it raise</text>
+<text x="220" y="546.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">an error?</text>
+<path d="M220,433.5 L220,483" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polygon points="220,645.0 340.0,695 220,745.0 100.0,695" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="220" y="690.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">failed_row_count</text>
+<text x="220" y="706.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">&gt; 0?</text>
+<path d="M220,585 L220,643" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="224" y="592" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="228" y="604.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<rect x="95" y="790" width="250" height="51.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="220.0" y="810.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">outcome_result: pass</text>
+<text x="220.0" y="828.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">failed_row_count 0</text>
+<rect x="470" y="225" width="300" height="355" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="620.0" y="353.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8e1b1b">error_result: error</text>
+<text x="620.0" y="371.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">status error</text>
+<text x="620.0" y="388.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">failed_row_count NULL, never 0</text>
+<text x="620.0" y="406.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">sample_keys empty</text>
+<text x="620.0" y="423.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">error_message: the error type and</text>
+<text x="620.0" y="441.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">its first line, up to 500 characters</text>
+<text x="620.0" y="458.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">the next check still runs</text>
+<path d="M350,270 L468,270" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="399.4" y="252" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="410" y="264.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<path d="M340,535 L468,535" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="391.1" y="517" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="405" y="529.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<rect x="470" y="650" width="300" height="90" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="620.0" y="672.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8e1b1b">outcome_result: fail</text>
+<text x="620.0" y="690.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">failed_row_count = rows or groups</text>
+<text x="620.0" y="707.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">found; up to 5 sample keys and</text>
+<text x="620.0" y="725.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">the measured_value</text>
+<path d="M340,695 L468,695" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="391.1" y="677" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="405" y="689.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<path d="M220,745 L220,788" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="224" y="752" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="228" y="764.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<rect x="70" y="880" width="690" height="68.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="415.0" y="900.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">summarise_results (once, after the last check, from the rows read back)</text>
+<text x="415.0" y="918.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">problem_count = failed + errors + unrecorded (registered checks with no result row)</text>
+<text x="415.0" y="935.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the gate fails the run when problem_count &gt; 0 in either check group</text>
+<circle cx="70" cy="880" r="12" fill="#37474f"/>
+<text x="70" y="884.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">3</text>
+<path d="M220,841.0 L220,878" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M620,740 L620,878" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M770,440 L780,440 L780,914.25 L762,914.25" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="820" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Example from test_dq_runner.py: three</text>
+<text x="820" y="96" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">broken checks between two good ones</text>
+<rect x="820" y="110" width="66" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="828" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">check_id</text>
+<rect x="886" y="110" width="144" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="894" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">check_name</text>
+<rect x="1030" y="110" width="180" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="1038" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">status</text>
+<rect x="820" y="143" width="66" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="828" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">1</text>
+<rect x="886" y="143" width="144" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="894" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">Customer number</text>
+<text x="894" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">filled</text>
+<rect x="1030" y="143" width="180" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="1038" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">fail, 1 row</text>
+<rect x="820" y="193" width="66" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="828" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">21</text>
+<rect x="886" y="193" width="144" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="894" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">Table that does</text>
+<text x="894" y="228" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">not exist</text>
+<rect x="1030" y="193" width="180" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="1038" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">error: KeyError,</text>
+<text x="1038" y="228" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">table not found</text>
+<rect x="820" y="243" width="66" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="828" y="261" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">22</text>
+<rect x="886" y="243" width="144" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="894" y="261" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">Misspelt type</text>
+<text x="894" y="278" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">not_nul</text>
+<rect x="1030" y="243" width="180" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="1038" y="261" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">error: ValueError,</text>
+<text x="1038" y="278" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">unknown check type</text>
+<rect x="820" y="293" width="66" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="828" y="311" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">23</text>
+<rect x="886" y="293" width="144" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="894" y="311" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">Column AUART that</text>
+<text x="894" y="328" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">does not exist</text>
+<rect x="1030" y="293" width="180" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="1038" y="311" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">error: ValueError,</text>
+<text x="1038" y="328" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">column not found</text>
+<rect x="820" y="343" width="66" height="50" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="828" y="361" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">4</text>
+<rect x="886" y="343" width="144" height="50" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="894" y="361" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">One row per</text>
+<text x="894" y="378" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">billing item</text>
+<rect x="1030" y="343" width="180" height="50" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="1038" y="361" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">pass, 0 rows</text>
+<rect x="820" y="413" width="390" height="68.5" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1015.0" y="433.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">summarise_results on these five</text>
+<text x="1015.0" y="451.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">checks 5, passed 1, failed 1, errors 3</text>
+<text x="1015.0" y="468.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">problem_count = 1 + 3 + 0 = 4</text>
+<rect x="820" y="501.5" width="390" height="86.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1015.0" y="522.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">The fake data, all 11 checks</text>
+<text x="1015.0" y="539.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">4 pass, 7 fail, 0 error: problem_count 7</text>
+<text x="1015.0" y="557.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">result of check 9 not written: 8</text>
+<text x="1015.0" y="574.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">either way the run turns red</text>
+<rect x="820" y="607.5" width="390" height="86.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1015.0" y="628.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">sm_monitoring</text>
+<text x="1015.0" y="645.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">Checks Failed counts fail and error,</text>
+<text x="1015.0" y="663.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">so a broken check never looks passed;</text>
+<text x="1015.0" y="680.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">Pass Rate % = Checks Passed / Checks Run</text>
+<rect x="820" y="713.5" width="390" height="121.0" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1015.0" y="734.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8e1b1b">Fail when any check found a problem</text>
+<text x="1015.0" y="751.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">the gate of pl_orchestrate_monitoring:</text>
+<text x="1015.0" y="769.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">problem_count &gt; 0 in the quality run or</text>
+<text x="1015.0" y="786.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">the freshness run; the model is already</text>
+<text x="1015.0" y="804.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">refreshed, then Log run failed and</text>
+<text x="1015.0" y="821.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">Fail the run turn the run red</text>
+<text x="30" y="1000" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Numbers = execution order: steps 1 and 2 run for every check, in control-row order; step 3 runs once at the end of the notebook run.</text>
+<text x="30" y="1035" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1022" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1035" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="1022" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="283.29999999999995" y="1035" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="370.9" y="1022" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="392.9" y="1035" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<polygon points="507.4,1021 516.4,1030 507.4,1039 498.4,1030" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="521.4" y="1035" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Decision (yes / no)</text></svg>

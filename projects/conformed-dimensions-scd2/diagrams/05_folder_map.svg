@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="830" viewBox="0 0 1240 830"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="830" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Folder map: what each folder and file is, and which step it serves</text>
+<rect x="30" y="60" width="1180" height="30" fill="#37474f"/>
+<text x="40" y="80" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Folder or file</text>
+<text x="440" y="80" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">What it is</text>
+<text x="960" y="80" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#ffffff">Serves</text>
+<rect x="30" y="90" width="1180" height="30" fill="#eceff1" stroke="#cfd8dc" stroke-width="0.8"/>
+<path d="M42,100.0 h5 l2,2 h7 v9 h-14 z" fill="#b0bec5" stroke="#546e7a" stroke-width="1"/>
+<text x="62" y="109.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">projects/conformed-dimensions-scd2/</text>
+<text x="440" y="109.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">the project; it runs on its own</text>
+<text x="960" y="109.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20"></text>
+<rect x="30" y="120" width="1180" height="30" fill="#ffffff" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="65" y="129.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="84" y="139.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">README.md</text>
+<text x="440" y="139.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">what the project shows, its diagrams, how it is tested</text>
+<text x="960" y="139.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">reading</text>
+<path d="M49,112.0 V135.0 H62" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="150" width="1180" height="30" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="65" y="159.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="84" y="169.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">diagram.md</text>
+<text x="440" y="169.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">the framework as one Mermaid flowchart</text>
+<text x="960" y="169.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">reading</text>
+<path d="M49,112.0 V165.0 H62" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="180" width="1180" height="30" fill="#eceff1" stroke="#cfd8dc" stroke-width="0.8"/>
+<path d="M64,190.0 h5 l2,2 h7 v9 h-14 z" fill="#b0bec5" stroke="#546e7a" stroke-width="1"/>
+<text x="84" y="199.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">diagrams/</text>
+<text x="440" y="199.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">the eight pictures of the README (01 to 08)</text>
+<text x="960" y="199.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">reading</text>
+<path d="M49,112.0 V195.0 H62" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="210" width="1180" height="30" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="219.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="229.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">source/diagrams.py</text>
+<text x="440" y="229.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">draws every picture with tools/diagrams/svgkit.py</text>
+<text x="960" y="229.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20"></text>
+<path d="M71,202.0 V225.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="240" width="1180" height="30" fill="#eceff1" stroke="#cfd8dc" stroke-width="0.8"/>
+<path d="M64,250.0 h5 l2,2 h7 v9 h-14 z" fill="#b0bec5" stroke="#546e7a" stroke-width="1"/>
+<text x="84" y="259.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">fabric/</text>
+<text x="440" y="259.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">the Fabric items, in Fabric git format</text>
+<text x="960" y="259.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20"></text>
+<path d="M49,112.0 V255.0 H62" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="270" width="1180" height="30" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="279.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="289.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">nb_lib_dimensions.Notebook</text>
+<text x="440" y="289.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">shared functions: keys, SCD2, harmonise, texts, -1 / -2, checks</text>
+<text x="960" y="289.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">every step, via %run</text>
+<path d="M71,262.0 V285.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="300" width="1180" height="30" fill="#ffffff" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="309.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="319.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">nb_template_dimension.Notebook</text>
+<text x="440" y="319.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">the template: FILL IN blocks, optional blocks, guard, guidance</text>
+<text x="960" y="319.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">copied once per dimension</text>
+<path d="M71,262.0 V315.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="330" width="1180" height="30" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="339.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="349.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">nb_dim_country.Notebook</text>
+<text x="440" y="349.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">country dimension from T005 + T005T, text history on</text>
+<text x="960" y="349.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">runs 1st: steps 1 to 9</text>
+<path d="M71,262.0 V345.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="360" width="1180" height="30" fill="#ffffff" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="369.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="379.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">nb_dim_customer.Notebook</text>
+<text x="440" y="379.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">customer dimension from KNA1, linked to the country</text>
+<text x="960" y="379.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">runs 2nd: steps 1 to 9</text>
+<path d="M71,262.0 V375.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="390" width="1180" height="30" fill="#eceff1" stroke="#cfd8dc" stroke-width="0.8"/>
+<path d="M64,400.0 h5 l2,2 h7 v9 h-14 z" fill="#b0bec5" stroke="#546e7a" stroke-width="1"/>
+<text x="84" y="409.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">sql/</text>
+<text x="440" y="409.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">T-SQL for sqldb_meta: the table first, then the seed rows</text>
+<text x="960" y="409.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20"></text>
+<path d="M49,112.0 V405.0 H62" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="420" width="1180" height="30" fill="#ffffff" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="429.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="439.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">01_meta_column_map.sql</text>
+<text x="440" y="439.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">meta.column_map and the key flags of KNA1, T005, T005T</text>
+<text x="960" y="439.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">step 2</text>
+<path d="M71,412.0 V435.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="450" width="1180" height="30" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="459.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="469.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">02_meta_dq_check.sql</text>
+<text x="440" y="469.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">meta.dq_check and the three stop rules for each dimension</text>
+<text x="960" y="469.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">after the load</text>
+<path d="M71,412.0 V465.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="480" width="1180" height="30" fill="#eceff1" stroke="#cfd8dc" stroke-width="0.8"/>
+<path d="M64,490.0 h5 l2,2 h7 v9 h-14 z" fill="#b0bec5" stroke="#546e7a" stroke-width="1"/>
+<text x="84" y="499.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">data/</text>
+<text x="440" y="499.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">fake SAP-shaped Silver tables, as CSV files</text>
+<text x="960" y="499.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">local tests</text>
+<path d="M49,112.0 V495.0 H62" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="510" width="1180" height="30" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="519.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="529.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">meta_column_map.csv</text>
+<text x="440" y="529.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">the same 18 rows as the SQL seed</text>
+<text x="960" y="529.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">step 2</text>
+<path d="M71,502.0 V525.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="540" width="1180" height="30" fill="#ffffff" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="549.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="559.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">t005_sys_a.csv, t005_sys_b.csv</text>
+<text x="440" y="559.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">countries of both systems</text>
+<text x="960" y="559.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">steps 3 and 4</text>
+<path d="M71,502.0 V555.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="570" width="1180" height="30" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="579.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="589.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">t005t.csv</text>
+<text x="440" y="589.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">country names of both systems, in E, D, ES and FR</text>
+<text x="960" y="589.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">step 5</text>
+<path d="M71,502.0 V585.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="600" width="1180" height="30" fill="#ffffff" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="609.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="619.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">kna1_sys_a.csv, kna1_sys_b.csv</text>
+<text x="440" y="619.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">customers of both systems</text>
+<text x="960" y="619.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">steps 3 and 4</text>
+<path d="M71,502.0 V615.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="630" width="1180" height="30" fill="#eceff1" stroke="#cfd8dc" stroke-width="0.8"/>
+<path d="M64,640.0 h5 l2,2 h7 v9 h-14 z" fill="#b0bec5" stroke="#546e7a" stroke-width="1"/>
+<text x="84" y="649.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">tests/</text>
+<text x="440" y="649.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">pytest on a local Spark session</text>
+<text x="960" y="649.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">local tests</text>
+<path d="M49,112.0 V645.0 H62" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="660" width="1180" height="30" fill="#ffffff" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="669.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="679.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">dims_sample_data.py</text>
+<text x="440" y="679.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">reads the CSV files, loads the notebooks, builds both dimensions once</text>
+<text x="960" y="679.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20">all tests</text>
+<path d="M71,652.0 V675.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<rect x="30" y="690" width="1180" height="30" fill="#f7f9fa" stroke="#cfd8dc" stroke-width="0.8"/>
+<rect x="87" y="699.0" width="12" height="12" rx="2" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.2"/>
+<text x="106" y="709.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#263238">test_dims_&lt;topic&gt;.py</text>
+<text x="440" y="709.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">six test modules: what each proves is in diagram 06</text>
+<text x="960" y="709.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1b5e20"></text>
+<path d="M71,652.0 V705.0 H84" fill="none" stroke="#90a4ae" stroke-width="1.2"/>
+<text x="30" y="748" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Step numbers = the steps one dimension notebook runs, in execution order (diagram 02). The country notebook runs first; the customer notebook links to its result.</text>
+<text x="30" y="765" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Grey rows are folders. &quot;After the load&quot; = the platform&#x27;s DQ engine runs the registered checks once both dimensions are written.</text>
+<text x="30" y="810" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="797" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="810" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text></svg>

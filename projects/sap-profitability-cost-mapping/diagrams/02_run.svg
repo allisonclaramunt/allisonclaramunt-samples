@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1060" viewBox="0 0 1240 1060"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1060" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">One run of pl_refresh_profitability: snapshot, transform per SAP system, reconcile</text>
+<rect x="30" y="52" width="1180" height="900" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="72.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">pl_refresh_profitability: one run at a time</text>
+<rect x="420" y="90" width="400" height="64" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="117.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">1. lkp_source_systems</text>
+<text x="620.0" y="134.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the SAP systems and Silver tables of the load group</text>
+<path d="M620.0,154 L620.0,180" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="420" y="182" width="400" height="64" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="209.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">2. lkp_kpi_fields</text>
+<text x="620.0" y="226.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">every control row of meta.kpi_field</text>
+<path d="M620.0,246 L620.0,272" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="420" y="274" width="400" height="64" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="301.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">3. nb_snapshot_before</text>
+<text x="620.0" y="318.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the Gold fact as it is, saved before any change</text>
+<rect x="60" y="370" width="1120" height="230" rx="10" fill="#f1f4f6" stroke="#b0bec5" stroke-width="1.2"/>
+<text x="74" y="390" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#455a64">4. fe_source_systems (for each SAP source system, both at a time)</text>
+<path d="M620.0,338 L620.0,418" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="110" y="420" width="480" height="150" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="350.0" y="463.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">4a. nb_transform_profitability (SYS_A)</text>
+<text x="350.0" y="481.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">Silver CE1OC01 -&gt; KPIs by SAP field code</text>
+<text x="350.0" y="498.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">-&gt; margins -&gt; replaces the SYS_A rows</text>
+<text x="350.0" y="516.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">of gold.fact_profitability</text>
+<text x="350.0" y="533.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">returns its warnings</text>
+<rect x="650" y="420" width="480" height="150" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="890.0" y="463.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">4a. nb_transform_profitability (SYS_B)</text>
+<text x="890.0" y="481.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">Silver CE1OC02 -&gt; KPIs by SAP field code</text>
+<text x="890.0" y="498.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">-&gt; margins -&gt; replaces the SYS_B rows</text>
+<text x="890.0" y="516.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">of gold.fact_profitability</text>
+<text x="890.0" y="533.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">returns its warnings</text>
+<path d="M620.0,600 L620.0,646" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="626.0" y="608" width="212.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="630.0" y="620.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">when both SAP systems succeeded</text>
+<rect x="420" y="648" width="400" height="100" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="675.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">5. nb_reconcile_after</text>
+<text x="620.0" y="693.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">snapshot after; self-test: five planted</text>
+<text x="620.0" y="710.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">faults must all be found; then before vs</text>
+<text x="620.0" y="728.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">after, column by column and row by row</text>
+<rect x="820" y="812" width="340" height="76" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="990.0" y="836.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">6. fail_reconcile</text>
+<text x="990.0" y="853.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">the run ends red with the</text>
+<text x="990.0" y="870.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">first failed check in the message</text>
+<path d="M760,748 L760,850 L818,850" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="766" y="782" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="770" y="794.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">failed</text>
+<rect x="240" y="812" width="300" height="76" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="390.0" y="836.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">Run succeeded</text>
+<text x="390.0" y="853.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">self-test passed and 0 FAIL:</text>
+<text x="390.0" y="870.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the change is exactly the fix</text>
+<path d="M480,748 L480,780 L390,780 L390,810" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="396" y="758" width="67.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="400" y="770.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">succeeded</text>
+<text x="30" y="978.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Numbers 1 to 6 are the execution order. Step 6 runs only when step 5 fails.</text>
+<text x="30" y="995.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">A missing SAP field does not stop step 4a: it is skipped, logged and returned as a warning; two columns for one field stop it.</text>
+<text x="30" y="1040" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1027" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1040" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="1027" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="283.29999999999995" y="1040" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="370.9" y="1027" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="392.9" y="1040" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text></svg>

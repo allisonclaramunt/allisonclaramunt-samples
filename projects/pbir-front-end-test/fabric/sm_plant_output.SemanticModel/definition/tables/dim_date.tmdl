@@ -1,0 +1,57 @@
+/// One row per calendar day. The Calendar hierarchy opens year, month and ISO week in a matrix.
+table dim_date
+
+	column date
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isKey
+		summarizeBy: none
+		sourceColumn: date
+
+	column year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: year
+
+	column month_number
+		dataType: int64
+		isHidden
+		summarizeBy: none
+		sourceColumn: month_number
+
+	column month_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: month_name
+		sortByColumn: month_number
+
+	/// ISO week as text, for example 2026-W05.
+	column iso_week
+		dataType: string
+		summarizeBy: none
+		sourceColumn: iso_week
+
+	/// Year and month as text, for example 2026-03.
+	column year_month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: year_month
+
+	hierarchy Calendar
+
+		level Year
+			column: year
+
+		level Month
+			column: month_name
+
+		level Week
+			column: iso_week
+
+	partition dim_date = entity
+		mode: directLake
+		source
+			entityName: dim_date
+			schemaName: gold
+			expressionSource: DatabaseQuery

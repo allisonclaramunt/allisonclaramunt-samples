@@ -1,7 +1,7 @@
 """Run the code cells of a Fabric notebook (git format) locally, so tests can call its functions.
 
 Example:
-    nb = load_notebook("samples/metadata-driven-file-ingestion/fabric/nb_load_file.Notebook")
+    nb = load_notebook("projects/metadata-driven-file-ingestion/fabric/nb_load_file.Notebook")
     rows = nb.read_registered_files(config_df)
 
 What it does:

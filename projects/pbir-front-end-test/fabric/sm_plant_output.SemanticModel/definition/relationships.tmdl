@@ -1,0 +1,15 @@
+relationship fact_production_to_dim_date
+	fromColumn: fact_production.production_day
+	toColumn: dim_date.date
+
+relationship fact_production_to_dim_plant
+	fromColumn: fact_production.plant_key
+	toColumn: dim_plant.plant_key
+
+relationship fact_production_to_dim_work_centre
+	fromColumn: fact_production.work_centre_key
+	toColumn: dim_work_centre.work_centre_key
+
+relationship fact_production_to_dim_material
+	fromColumn: fact_production.material_key
+	toColumn: dim_material.material_key

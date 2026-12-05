@@ -1,0 +1,187 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1328" viewBox="0 0 1240 1328"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1328" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Tests: each module, what it proves and the fake data it uses</text>
+<text x="30" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">Fake data it uses</text>
+<text x="400" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">Test module</text>
+<text x="690" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">What it proves</text>
+<rect x="30" y="90" width="330" height="127.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="130.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">A fake repository in a temp folder</text>
+<text x="46" y="148.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="148.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">nb_a, and pl_a that calls it by logicalId</text>
+<text x="46" y="165.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="165.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a parameter.yml with one entry</text>
+<text x="46" y="183.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="183.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a planted all-zero GUID ending in 00ff</text>
+<rect x="400" y="90" width="250" height="127.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="147.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_cicd_hardcoded_ids.py</text>
+<text x="525.0" y="164.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">find_hardcoded_ids.py</text>
+<rect x="690" y="90" width="520" height="127.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="113.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Hard-coded IDs are caught</text>
+<text x="706" y="130.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="130.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">parameterised IDs and logicalIds pass</text>
+<text x="706" y="148.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="148.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a planted GUID is flagged with its file and line number</text>
+<text x="706" y="165.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="165.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">an upper-case GUID still matches its parameter</text>
+<text x="706" y="183.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="183.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">main returns exit code 1 on a finding; every GUID of a line is found</text>
+<text x="706" y="200.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="200.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the sample&#x27;s own items hold no hard-coded ID</text>
+<path d="M360,153.5 L398,153.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,153.5 L688,153.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="235.0" width="330" height="127.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="275.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Parameter files as text</text>
+<text x="46" y="293.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="293.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">one complete, one without PROD</text>
+<text x="46" y="310.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="310.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">entries as small dicts</text>
+<text x="46" y="328.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="328.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the sample&#x27;s deploy/parameter.yml</text>
+<rect x="400" y="235.0" width="250" height="127.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="284.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_cicd_parameter_coverage.py</text>
+<text x="525.0" y="301.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">check_parameter_coverage.py,</text>
+<text x="525.0" y="318.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">fabric_repo.py</text>
+<rect x="690" y="235.0" width="520" height="127.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="258.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Every stage has a value</text>
+<text x="706" y="275.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="275.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the reader reads the entries, the stage values and item_type</text>
+<text x="706" y="293.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="293.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a complete file passes; a missing PROD fails and names the entry</text>
+<text x="706" y="310.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="310.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">an empty stage value, a find_value listed twice (any case) and an</text>
+<text x="718" y="328.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">  empty file fail; main returns 1 when PROD is missing</text>
+<text x="706" y="345.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="345.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the sample&#x27;s parameter.yml has 7 complete entries</text>
+<path d="M360,298.5 L398,298.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,298.5 L688,298.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="380.0" width="330" height="144.5" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="420.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Names and fake item folders</text>
+<text x="46" y="438.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="438.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">lists of valid and invalid names</text>
+<text x="46" y="455.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="455.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">item folders in a temp folder with a</text>
+<text x="58" y="473.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">  wrong displayName, broken JSON, no</text>
+<text x="58" y="490.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">  notebook header, a shared logicalId</text>
+<rect x="400" y="380.0" width="250" height="144.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="437.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_cicd_item_names.py</text>
+<text x="525.0" y="454.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">check_item_names.py,</text>
+<text x="525.0" y="471.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">check_item_definitions.py</text>
+<rect x="690" y="380.0" width="520" height="144.5" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="403.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Names follow the rules and items parse</text>
+<text x="706" y="420.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="420.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">valid names pass; invalid ones fail: upper case, hyphens, a double</text>
+<text x="718" y="438.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">  or trailing underscore, no prefix, another type&#x27;s prefix, an unknown type</text>
+<text x="706" y="455.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="455.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the wrong-prefix message names the expected prefix</text>
+<text x="706" y="473.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="473.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">displayName must equal the folder name</text>
+<text x="706" y="490.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="490.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">broken pipeline JSON, a notebook without the Fabric header and</text>
+<text x="718" y="508.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">  a shared logicalId are reported; the sample&#x27;s items pass</text>
+<path d="M360,452.25 L398,452.25" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,452.25 L688,452.25" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="542.5" width="330" height="162.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="583.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Mocks of the release tools</text>
+<text x="46" y="600.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="600.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a fake fabric_cicd that records every call</text>
+<text x="46" y="618.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="618.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a fake azure.identity credential</text>
+<text x="46" y="635.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="635.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">SP_ variables with test values</text>
+<text x="46" y="653.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="653.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a temp environments.yml</text>
+<text x="46" y="670.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="670.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">fake pages of the Fabric API</text>
+<rect x="400" y="542.5" width="250" height="162.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="600.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_cicd_deploy.py</text>
+<text x="525.0" y="617.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">deploy.py,</text>
+<text x="525.0" y="634.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">fabric_release_config.py,</text>
+<text x="525.0" y="651.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">post_deploy_check.py</text>
+<rect x="690" y="542.5" width="520" height="162.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="565.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">The release script calls fabric-cicd right</text>
+<text x="706" y="583.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="583.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">per stage: workspace, stage name, item folder, item types, credential</text>
+<text x="706" y="600.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="600.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">publish, then orphan cleanup, on one workspace, both with ^$</text>
+<text x="706" y="618.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="618.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">imports without fabric-cicd; an unknown stage is rejected</text>
+<text x="706" y="635.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="635.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a missing secret stops before publishing; the message names the</text>
+<text x="718" y="653.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">  variable, never its value; exclusions match exact names only</text>
+<text x="706" y="670.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="670.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the post-deployment check follows continuation pages and reports</text>
+<text x="718" y="688.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">  a missing item; an excluded item is not expected</text>
+<path d="M360,623.5 L398,623.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,623.5 L688,623.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="722.5" width="330" height="197.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="806.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">No fake data</text>
+<text x="46" y="824.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="824.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the sample&#x27;s own pipeline YAML,</text>
+<text x="58" y="841.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">  SQL and XML files, read as text</text>
+<rect x="400" y="722.5" width="250" height="197.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="806.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_cicd_pipeline_files.py</text>
+<text x="525.0" y="823.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">pipelines/, sql/release/,</text>
+<text x="525.0" y="840.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">deploy/*.yml</text>
+<rect x="690" y="722.5" width="520" height="197.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="745.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">The pipeline files have the right shape</text>
+<text x="706" y="763.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="763.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">YAML: no tabs, even indentation</text>
+<text x="706" y="780.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="780.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">stages BUILD, DEV, QA, PROD in order, each with its own environment</text>
+<text x="718" y="798.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">  and variable group; one artifact, only from main</text>
+<text x="706" y="815.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="815.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">stage steps in order: backup, preview, publish, merge, items, checks</text>
+<text x="706" y="833.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="833.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">secrets mapped from the variable group; CI needs no secret</text>
+<text x="706" y="850.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="850.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">weekly export: Monday cron, UTF-8, commit only after a change</text>
+<text x="706" y="868.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="868.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">publish profile: DropIndexesNotInSource False, BlockOnPossibleDataLoss True</text>
+<text x="706" y="885.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="885.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">MERGE never deletes and never touches last_load_utc; the backup</text>
+<text x="718" y="903.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">  checks the release id and keeps an existing backup</text>
+<path d="M360,821.0 L398,821.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,821.0 L688,821.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="937.5" width="330" height="144.5" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="978.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Schedule files as text</text>
+<text x="46" y="995.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="995.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the project&#x27;s .schedules and parameter.yml</text>
+<text x="46" y="1013.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="1013.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">small .schedules texts: on, off,</text>
+<text x="58" y="1030.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">  a mismatched pair, three schedules</text>
+<text x="46" y="1048.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="1048.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the two rules as dicts</text>
+<rect x="400" y="937.5" width="250" height="144.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="1003.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_cicd_schedules.py</text>
+<text x="525.0" y="1020.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">schedule_rules.py</text>
+<rect x="690" y="937.5" width="520" height="144.5" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="960.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Each stage gets a schedule Fabric accepts</text>
+<text x="706" y="978.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="978.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">git holds the schedule off, as a valid pair</text>
+<text x="706" y="995.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="995.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">release per stage: DEV off, QA on, PROD off; pair valid; time kept</text>
+<text x="706" y="1013.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="1013.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a file committed switched on still gets each stage&#x27;s value</text>
+<text x="706" y="1030.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="1030.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a pair that does not match is reported, with Fabric&#x27;s message</text>
+<text x="706" y="1048.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="1048.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a rule for another pipeline, or another file, changes nothing</text>
+<text x="706" y="1065.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="1065.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a rule changes every schedule of the file</text>
+<path d="M360,1009.75 L398,1009.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,1009.75 L688,1009.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="1104.0" width="1180" height="74" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="1126.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">tests/conftest.py</text>
+<text x="620.0" y="1143.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">load_sample_module loads a module of the sample by its path, under a name no other sample uses;</text>
+<text x="620.0" y="1160.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">item_writer writes a fake item folder (.platform + content files). No Spark, no Fabric, no network, no YAML library.</text>
+<rect x="30" y="1196.0" width="1180" height="56" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="620.0" y="1218.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Run from the repository root</text>
+<text x="620.0" y="1235.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">.venv\Scripts\python -m pytest projects/cicd-azure-devops-fabric/tests</text>
+<text x="30" y="1276" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Arrows: the fake data feeds the module; the module proves the results on the right. The same tests run as PR check 5 and in BUILD step 1.</text>
+<text x="30" y="1308" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1295" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1308" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="1295" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="283.29999999999995" y="1308" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="440.19999999999993" y="1295" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="462.19999999999993" y="1308" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<rect x="568.6999999999999" y="1295" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="590.6999999999999" y="1308" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

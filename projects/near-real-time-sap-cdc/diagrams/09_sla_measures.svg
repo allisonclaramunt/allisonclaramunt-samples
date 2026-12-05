@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="846" viewBox="0 0 1240 846"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="846" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Measuring the 20-minute SLA: three measures, one verdict, failed cycles on their own</text>
+<path d="M30,70 A280.0,10 0 0,1 590,70 L590,160 A280.0,10 0 0,1 30,160 Z" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<path d="M30,70 A280.0,10 0 0,0 590,70" fill="none" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="310.0" y="97.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8a3c00">meta.run_log, the Gold rows</text>
+<text x="310.0" y="114.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">one row per cycle: status, logged_at (= available in Gold),</text>
+<text x="310.0" y="131.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">data_as_of = start of the cycle that brought the newest data,</text>
+<text x="310.0" y="148.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">content_value = checksum of the fact (total hours)</text>
+<path d="M650,70 A280.0,10 0 0,1 1210,70 L1210,160 A280.0,10 0 0,1 650,160 Z" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<path d="M650,70 A280.0,10 0 0,0 1210,70" fill="none" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="930.0" y="97.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8a3c00">meta.cycle_run</text>
+<text x="930.0" y="114.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">one row per run of pl_cycle_intraday: opened at the start,</text>
+<text x="930.0" y="131.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">closed at the end as succeeded or failed;</text>
+<text x="930.0" y="148.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">a run that stops early stays &#x27;running&#x27;</text>
+<rect x="30" y="200" width="1180" height="330" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="220.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">T-SQL views in sqldb_meta (sql/05_sla_measures.sql): log rows only, no Spark, Gold data never read</text>
+<rect x="45" y="250" width="280" height="190" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="185.0" y="296.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">1. Pipeline latency = THE SLA</text>
+<text x="185.0" y="313.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">data_as_of to available in Gold,</text>
+<text x="185.0" y="330.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">only cycles where the data moved</text>
+<text x="185.0" y="347.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">(data_as_of or content_value changed)</text>
+<text x="185.0" y="364.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">v_sla_pipeline_latency</text>
+<text x="185.0" y="381.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">here: 10 moved cycles,</text>
+<text x="185.0" y="398.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">9 in 11.3 to 12.0 minutes, 1 at 23.0</text>
+<rect x="335" y="250" width="280" height="190" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="475.0" y="296.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">2. Data age</text>
+<text x="475.0" y="313.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the same subtraction on every cycle:</text>
+<text x="475.0" y="330.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">how old the newest record is</text>
+<text x="475.0" y="347.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">grows on a quiet night by design</text>
+<text x="475.0" y="364.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">v_sla_data_age</text>
+<text x="475.0" y="381.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">here: up to 482 minutes overnight,</text>
+<text x="475.0" y="398.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">nothing was posted: not a breach</text>
+<rect x="625" y="250" width="280" height="190" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="765.0" y="296.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">3. Delivery cadence</text>
+<text x="765.0" y="313.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the window between two Gold refreshes,</text>
+<text x="765.0" y="330.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">last 24 hours</text>
+<text x="765.0" y="347.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">a rhythm, not a latency</text>
+<text x="765.0" y="364.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">v_freshness_summary (sql/03)</text>
+<text x="765.0" y="381.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">here: the quiet night is one</text>
+<text x="765.0" y="398.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">window of 492 minutes</text>
+<rect x="915" y="250" width="280" height="190" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1055.0" y="296.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Failed cycles</text>
+<text x="1055.0" y="313.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">failed at the end, or started and</text>
+<text x="1055.0" y="330.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">never finished (after 30 minutes)</text>
+<text x="1055.0" y="347.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">no Gold row exists to show them</text>
+<text x="1055.0" y="364.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">v_sla_failed_cycles</text>
+<text x="1055.0" y="381.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">here: 2 cycles, both listed</text>
+<text x="1055.0" y="398.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">with their message</text>
+<path d="M310,170 L310,228 L185,228 L185,248" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310,228 L475,228 L475,248" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M310,228 L765,228 L765,248" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M930,170 L930,228 L1055,228 L1055,248" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="45" y="470" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Measures 1 and 2 read the stamped Gold rows (v_sla_gold_cycles: each row with its predecessor). Measure 3 reads the Gold refreshes.</text>
+<text x="45" y="487" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">The failed cycles come from meta.cycle_run, because a cycle that stops before Gold writes no Gold row.</text>
+<rect x="330" y="580" width="580" height="110" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="620.0" y="611.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">meta.v_sla_day_summary: one line per load group and day</text>
+<text x="620.0" y="629.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">verdict on measure 1 only: within SLA, or SLA breached</text>
+<text x="620.0" y="646.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">next to it: moved cycles, min / max latency, max data age,</text>
+<text x="620.0" y="664.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">failed cycles</text>
+<path d="M185,440 L185,635 L328,635" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="196" y="607" width="80.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="200" y="619.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">the verdict</text>
+<path d="M475,440 L475,578" fill="none" stroke="#455a64" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="479" y="542" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="483" y="554.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">shown</text>
+<path d="M1055,440 L1055,635 L912,635" fill="none" stroke="#455a64" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="1003.0" y="607" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1040" y="619.0" text-anchor="end" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">shown</text>
+<text x="30" y="730.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Taking data age as the SLA would report 41 breaches on this fake evening, night and morning; latency reports the 1 real one.</text>
+<text x="30" y="747.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Cadence is still useful: it shows the cycle keeps its rhythm. It is never quoted as the SLA.</text>
+<text x="30" y="794" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Solid arrows = the rows each view reads and the verdict; dashed = shown next to the verdict, never part of it. Times are UTC.</text>
+<text x="30" y="826" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="813" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="826" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="813" width="16" height="16" rx="3" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="283.29999999999995" y="826" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Changes on every run</text>
+<rect x="421.29999999999995" y="813" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="443.29999999999995" y="826" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="530.9" y="813" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="552.9" y="826" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text></svg>

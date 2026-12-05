@@ -1,0 +1,225 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1190" viewBox="0 0 1240 1190"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1190" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Data model: the check control table, the logs, the result tables and the monitoring model&#x27;s star</text>
+<rect x="30" y="60" width="1180" height="610" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="80.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">sqldb_meta (schema meta)</text>
+<rect x="45" y="95" width="530" height="160" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="57" y="116" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#8a3c00">meta.permission_snapshot</text>
+<text x="57" y="133" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">the latest permission scan; replaced on each scan</text>
+<line x1="53" y1="143" x2="567" y2="143" stroke="#ef6c00" stroke-width="0.8" opacity="0.6"/>
+<text x="57" y="157" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">item_type</text>
+<text x="291" y="157" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">workspace or dataset</text>
+<text x="57" y="174" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">item_id, item_name</text>
+<text x="291" y="174" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the workspace or dataset</text>
+<text x="57" y="191" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">principal_id, principal_name</text>
+<text x="291" y="191" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">who has the access</text>
+<text x="57" y="208" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">principal_type</text>
+<text x="291" y="208" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">user, group or service_principal</text>
+<text x="57" y="225" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">access_right</text>
+<text x="291" y="225" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">for example Admin, Member, Viewer, Read</text>
+<text x="57" y="242" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">scanned_at</text>
+<text x="291" y="242" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">time of the scan</text>
+<rect x="640" y="95" width="555" height="193" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="652" y="116" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#8a3c00">meta.permission_history</text>
+<text x="652" y="133" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">records who could see what, and since when (SCD2);</text>
+<text x="652" y="149" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">v_permission_changes lists every grant, change and revoke</text>
+<line x1="648" y1="159" x2="1187" y2="159" stroke="#ef6c00" stroke-width="0.8" opacity="0.6"/>
+<text x="652" y="173" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">permission_version_id</text>
+<text x="892" y="173" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">PK</text>
+<text x="926" y="173" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">identity</text>
+<text x="652" y="190" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">item_type, item_id, principal_id</text>
+<text x="892" y="190" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">BK</text>
+<text x="926" y="190" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">one permission</text>
+<text x="652" y="207" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">item_name, principal_name</text>
+<text x="926" y="207" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">as in the scan</text>
+<text x="652" y="224" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">principal_type, access_right</text>
+<text x="926" y="224" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the right in this version</text>
+<text x="652" y="241" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">valid_from</text>
+<text x="926" y="241" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">scan time the version started</text>
+<text x="652" y="258" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">valid_to</text>
+<text x="926" y="258" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">scan time it ended; 9999-12-31 if open</text>
+<text x="652" y="275" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">is_current</text>
+<text x="926" y="275" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">1 on the open version; one per key</text>
+<path d="M575,175.0 L638,175.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="588.8" y="157.0" width="34.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="606" y="169.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">load</text>
+<rect x="45" y="325" width="380" height="329" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="57" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b5e20">meta.dq_check</text>
+<text x="57" y="363" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">one row per check (11 seed rows); a CHECK</text>
+<text x="57" y="379" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">constraint per type requires its fields</text>
+<line x1="53" y1="389" x2="417" y2="389" stroke="#2e7d32" stroke-width="0.8" opacity="0.6"/>
+<text x="57" y="403" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">check_id</text>
+<text x="175" y="403" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2e7d32">PK</text>
+<text x="205" y="403" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">carried by every result</text>
+<text x="57" y="420" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">check_name</text>
+<text x="205" y="420" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the check in plain words</text>
+<text x="57" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">check_type</text>
+<text x="205" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">one of the 7 check types</text>
+<text x="57" y="454" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">target_*</text>
+<text x="205" y="454" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">workspace, lakehouse, table</text>
+<text x="57" y="471" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">column_name</text>
+<text x="205" y="471" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the column checked</text>
+<text x="57" y="488" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">key_columns</text>
+<text x="205" y="488" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">sample keys, the key or groups</text>
+<text x="57" y="505" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">row_filter</text>
+<text x="205" y="505" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">optional: is_current = &#x27;1&#x27;</text>
+<text x="57" y="522" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">ref_*</text>
+<text x="205" y="522" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">2nd table: dimension or source</text>
+<text x="57" y="539" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">allowed_values</text>
+<text x="205" y="539" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">list for allowed_values</text>
+<text x="57" y="556" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">max_age_hours</text>
+<text x="205" y="556" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">limit for freshness</text>
+<text x="57" y="573" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">min_rows</text>
+<text x="205" y="573" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">limit for row_count_min</text>
+<text x="57" y="590" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">tolerance_pct</text>
+<text x="205" y="590" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">limit for reconciliation</text>
+<text x="57" y="607" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">severity</text>
+<text x="205" y="607" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">high, medium or low</text>
+<text x="57" y="624" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">is_active</text>
+<text x="205" y="624" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">1 = the runner picks it up</text>
+<text x="57" y="641" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">created_at</text>
+<text x="205" y="641" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">when the row was added</text>
+<rect x="440" y="325" width="370" height="193" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="452" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#8a3c00">meta.run_log</text>
+<text x="452" y="363" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">records each pipeline run: when it</text>
+<text x="452" y="379" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">started, when it ended, and how</text>
+<line x1="448" y1="389" x2="802" y2="389" stroke="#ef6c00" stroke-width="0.8" opacity="0.6"/>
+<text x="452" y="403" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">run_log_id</text>
+<text x="562" y="403" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">PK</text>
+<text x="592" y="403" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">identity</text>
+<text x="452" y="420" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">run_id</text>
+<text x="562" y="420" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">UQ</text>
+<text x="592" y="420" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the pipeline run id</text>
+<text x="452" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">pipeline_name</text>
+<text x="562" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">UQ</text>
+<text x="592" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">unique together with run_id</text>
+<text x="452" y="454" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">started_at</text>
+<text x="592" y="454" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">set by usp_run_log_start</text>
+<text x="452" y="471" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">ended_at</text>
+<text x="592" y="471" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">NULL while Running</text>
+<text x="452" y="488" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">status</text>
+<text x="592" y="488" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Running, then OK or Failed</text>
+<text x="452" y="505" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">message</text>
+<text x="592" y="505" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">why, in plain words</text>
+<rect x="825" y="325" width="370" height="193" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="837" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#8a3c00">meta.table_lineage</text>
+<text x="837" y="363" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">records which tables each target read,</text>
+<text x="837" y="379" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">per run and role</text>
+<line x1="833" y1="389" x2="1187" y2="389" stroke="#ef6c00" stroke-width="0.8" opacity="0.6"/>
+<text x="837" y="403" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">lineage_id</text>
+<text x="947" y="403" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">PK</text>
+<text x="977" y="403" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">identity</text>
+<text x="837" y="420" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">run_id</text>
+<text x="947" y="420" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">UQ</text>
+<text x="977" y="420" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the run that read the source</text>
+<text x="837" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">target_table</text>
+<text x="947" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">UQ</text>
+<text x="977" y="437" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">lakehouse.table that was built</text>
+<text x="837" y="454" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">source_table</text>
+<text x="947" y="454" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">UQ</text>
+<text x="977" y="454" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">table read; never the target</text>
+<text x="837" y="471" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">source_role</text>
+<text x="947" y="471" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">UQ</text>
+<text x="977" y="471" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">grain, text, master_data,</text>
+<text x="977" y="488" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">lookup or fact_source</text>
+<text x="837" y="505" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">recorded_at</text>
+<text x="977" y="505" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">when the row was written</text>
+<rect x="440" y="553" width="755" height="86.0" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="817.5" y="573.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Procedures and views of the logs</text>
+<text x="817.5" y="591.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">usp_run_log_start opens a run as Running; usp_run_log_end closes it as OK or Failed and stops</text>
+<text x="817.5" y="608.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">when no run is open. v_run_log_open: runs still Running after 12 hours. v_table_lineage_latest:</text>
+<text x="817.5" y="626.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">the sources of each target in its latest run. usp_load_permission_history: scan to history.</text>
+<rect x="30" y="720" width="1180" height="345" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="800" y="740.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">lh_gold: the monitoring tables, read by sm_monitoring</text>
+<rect x="45" y="760" width="300" height="159" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="57" y="781" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#8a3c00">dim_check</text>
+<text x="57" y="798" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">one row per check_id, rebuilt</text>
+<text x="57" y="814" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">each run; a repeated id stops it</text>
+<line x1="53" y1="824" x2="337" y2="824" stroke="#ef6c00" stroke-width="0.8" opacity="0.6"/>
+<text x="57" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">check_id</text>
+<text x="157" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">PK</text>
+<text x="187" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">from meta.dq_check</text>
+<text x="57" y="855" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">check_name</text>
+<text x="187" y="855" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the check</text>
+<text x="57" y="872" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">check_type</text>
+<text x="187" y="872" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">one of the 7 types</text>
+<text x="57" y="889" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">target_table</text>
+<text x="187" y="889" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">lakehouse.table</text>
+<text x="57" y="906" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">severity</text>
+<text x="187" y="906" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">high, medium, low</text>
+<rect x="445" y="760" width="400" height="278" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="457" y="781" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#8a3c00">dq_result</text>
+<text x="457" y="798" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">records one row per check and run;</text>
+<text x="457" y="814" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">appended by nb_run_dq_checks</text>
+<line x1="453" y1="824" x2="837" y2="824" stroke="#ef6c00" stroke-width="0.8" opacity="0.6"/>
+<text x="457" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">check_id</text>
+<text x="585" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">FK</text>
+<text x="615" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">to dim_check</text>
+<text x="457" y="855" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">check_name</text>
+<text x="615" y="855" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the check in plain words</text>
+<text x="457" y="872" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">check_type</text>
+<text x="615" y="872" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">one of the 7 types</text>
+<text x="457" y="889" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">target_table</text>
+<text x="615" y="889" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">lakehouse.table checked</text>
+<text x="457" y="906" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">status</text>
+<text x="615" y="906" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">pass, fail or error</text>
+<text x="457" y="923" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">failed_row_count</text>
+<text x="615" y="923" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">rows found; NULL on error</text>
+<text x="457" y="940" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">measured_value</text>
+<text x="615" y="940" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">age in hours, rows, sum of gaps</text>
+<text x="457" y="957" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">sample_keys</text>
+<text x="615" y="957" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">up to 5 keys of failing rows</text>
+<text x="457" y="974" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">error_message</text>
+<text x="615" y="974" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">why the check could not run</text>
+<text x="457" y="991" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">run_id</text>
+<text x="615" y="991" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the pipeline run</text>
+<text x="457" y="1008" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">run_at</text>
+<text x="615" y="1008" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">run time (UTC)</text>
+<text x="457" y="1025" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">run_date</text>
+<text x="585" y="1025" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#ef6c00">FK</text>
+<text x="615" y="1025" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">to dim_date</text>
+<rect x="945" y="760" width="260" height="142" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="957" y="781" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">dim_date</text>
+<text x="957" y="798" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">calendar for the run date;</text>
+<text x="957" y="814" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not built by this project</text>
+<line x1="953" y1="824" x2="1197" y2="824" stroke="#546e7a" stroke-width="0.8" opacity="0.6"/>
+<text x="957" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">date</text>
+<text x="1057" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#546e7a">PK</text>
+<text x="1087" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the day</text>
+<text x="957" y="855" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">year</text>
+<text x="1087" y="855" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f"></text>
+<text x="957" y="872" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">month</text>
+<text x="1087" y="872" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">1 to 12</text>
+<text x="957" y="889" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">month_name</text>
+<text x="1087" y="889" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">sorted by month</text>
+<rect x="45" y="945" width="300" height="103.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="195.0" y="965.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">sm_monitoring measures</text>
+<text x="195.0" y="983.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">Checks Run: rows of dq_result</text>
+<text x="195.0" y="1000.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">Checks Passed: status pass</text>
+<text x="195.0" y="1018.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">Checks Failed: fail or error</text>
+<text x="195.0" y="1035.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">Pass Rate %: passed / run</text>
+<rect x="945" y="930" width="260" height="68.5" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="1075.0" y="950.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">sm_monitoring source</text>
+<text x="1075.0" y="968.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">Direct Lake on the SQL</text>
+<text x="1075.0" y="985.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">endpoint of lh_gold</text>
+<path d="M445,834 L347,834" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="355.7" y="816" width="80.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="396" y="828.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">many to one</text>
+<path d="M845,1021 L895,1021 L895,834 L943,834" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="854.7" y="912" width="80.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="895" y="924.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">many to one</text>
+<path d="M195,654 L195,758" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="199" y="682" width="120.19999999999999" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="203" y="694.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">one row per check</text>
+<path d="M400,654 L400,695 L560,695 L560,758" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="564" y="694" width="192.79999999999998" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="568" y="706.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">one result per check and run</text>
+<text x="30" y="1092" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Key markers: PK primary key, BK the key of one permission, UQ part of a unique key, FK points to another table. The dashed frames show where each table lives.</text>
+<text x="30" y="1109" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">The permission tables are filled by their own scan; the daily pipeline writes run_log, dq_result and dim_check. The model relates dq_result to dim_check and dim_date.</text>
+<text x="30" y="1170" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1157" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1170" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="1157" width="16" height="16" rx="3" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="283.29999999999995" y="1170" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Changes on every run</text>
+<rect x="421.29999999999995" y="1157" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="443.29999999999995" y="1170" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="600.1999999999999" y="1157" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="622.1999999999999" y="1170" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

@@ -1,0 +1,5 @@
+/// Import source: the SQL analytics endpoint of lh_gold. A placeholder, filled per environment at release.
+expression GoldSqlEndpoint = "<lh-gold-sql-endpoint>" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+
+/// The lakehouse behind the endpoint.
+expression GoldDatabase = "lh_gold" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]

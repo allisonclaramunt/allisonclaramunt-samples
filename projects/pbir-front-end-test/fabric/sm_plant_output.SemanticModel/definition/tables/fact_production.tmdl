@@ -1,0 +1,89 @@
+/// One row per production day, plant, work centre, material and order, from lh_gold.gold.fact_production.
+/// Quantities come from order confirmations (AFRU) and planned operations (AFVV), in pieces.
+table fact_production
+
+	/// Good quantity confirmed on the shop floor.
+	measure 'Confirmed Quantity' = SUM ( fact_production[confirmed_qty] )
+		formatString: #,0
+		displayFolder: Output
+
+	/// Quantity confirmed as scrap.
+	measure 'Scrap Quantity' = SUM ( fact_production[scrap_qty] )
+		formatString: #,0
+		displayFolder: Output
+
+	/// Quantity the operations planned for the day.
+	measure 'Planned Quantity' = SUM ( fact_production[planned_qty] )
+		formatString: #,0
+		displayFolder: Plan
+
+	/// Scrap as a share of everything produced (good + scrap).
+	measure 'Scrap %' = DIVIDE ( [Scrap Quantity], [Confirmed Quantity] + [Scrap Quantity] )
+		formatString: 0.0 %
+		displayFolder: Output
+
+	/// Good quantity as a share of everything produced.
+	measure 'Yield %' = DIVIDE ( [Confirmed Quantity], [Confirmed Quantity] + [Scrap Quantity] )
+		formatString: 0.0 %
+		displayFolder: Output
+
+	/// Confirmed against planned; blank when nothing was planned.
+	measure 'Plan Attainment %' = DIVIDE ( [Confirmed Quantity], [Planned Quantity] )
+		formatString: 0.0 %
+		displayFolder: Plan
+
+	column production_day
+		dataType: dateTime
+		formatString: yyyy-mm-dd
+		isHidden
+		summarizeBy: none
+		sourceColumn: production_day
+
+	column plant_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: plant_key
+
+	column work_centre_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: work_centre_key
+
+	column material_key
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: material_key
+
+	/// Production order number (AFKO.AUFNR), with its leading zeros.
+	column order_number
+		dataType: string
+		summarizeBy: none
+		sourceColumn: order_number
+
+	column confirmed_qty
+		dataType: decimal
+		isHidden
+		summarizeBy: sum
+		sourceColumn: confirmed_qty
+
+	column scrap_qty
+		dataType: decimal
+		isHidden
+		summarizeBy: sum
+		sourceColumn: scrap_qty
+
+	column planned_qty
+		dataType: decimal
+		isHidden
+		summarizeBy: sum
+		sourceColumn: planned_qty
+
+	partition fact_production = entity
+		mode: directLake
+		source
+			entityName: fact_production
+			schemaName: gold
+			expressionSource: DatabaseQuery

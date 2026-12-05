@@ -1,0 +1,188 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1100" viewBox="0 0 1240 1100"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1100" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">How one KPI field is found: by the SAP field code at the end of the Silver name</text>
+<rect x="70" y="70" width="300" height="76" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="220.0" y="103.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">Control row of meta.kpi_field</text>
+<text x="220.0" y="120.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">material_costs, SYS_B, VV216, sign -1</text>
+<path d="M220,146 L220,186" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polygon points="220,190.0 385.0,260 220,330.0 55.0,260" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="220" y="255.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">How many Silver columns</text>
+<text x="220" y="271.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">end with _VV216?</text>
+<rect x="470" y="90" width="330" height="76" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="635.0" y="114.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">0 columns: warning</text>
+<text x="635.0" y="131.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">logged and returned; the field</text>
+<text x="635.0" y="148.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">is not added, the others are</text>
+<rect x="470" y="222" width="330" height="76" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="635.0" y="246.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">1 column: added</text>
+<text x="635.0" y="263.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">coalesce(not_set_VV216, 0) x -1</text>
+<text x="635.0" y="280.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">an empty value counts as 0</text>
+<rect x="470" y="354" width="330" height="76" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="635.0" y="378.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">2 or more: error</text>
+<text x="635.0" y="395.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">the run stops: adding both</text>
+<text x="635.0" y="412.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">would count the cost twice</text>
+<path d="M385,260 L425,260 L425,128 L468,128" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="436.7" y="110" width="14.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="444" y="122.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">0</text>
+<path d="M425,260 L468,260" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="438.7" y="242" width="14.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="446" y="254.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">1</text>
+<path d="M425,260 L425,392 L468,392" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="435.4" y="374" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="446" y="386.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">2+</text>
+<rect x="880" y="222" width="320" height="76" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1040.0" y="246.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">Material costs (SYS_B)</text>
+<text x="1040.0" y="263.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">sum of sign x value over</text>
+<text x="1040.0" y="280.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the 11 fields of the KPI</text>
+<path d="M800,260 L878,260" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="70" y="490.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#37474f">The rename, field by field (SYS_B, CE1OC02): what each version finds</text>
+<rect x="70" y="504" width="110" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="522" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">SAP field</text>
+<rect x="180" y="504" width="230" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="522" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Silver name before</text>
+<rect x="410" y="504" width="260" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="522" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Silver name after</text>
+<rect x="670" y="504" width="260" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="522" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Old: starts with material_costs_</text>
+<rect x="930" y="504" width="240" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="522" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">New: code in meta.kpi_field</text>
+<rect x="70" y="537" width="110" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="555" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV210</text>
+<rect x="180" y="537" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="555" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_costs_VV210</text>
+<rect x="410" y="537" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="555" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">raw_material_other_VV210</text>
+<rect x="670" y="537" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="555" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before: yes; after: no</text>
+<rect x="930" y="537" width="240" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="555" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">found and added</text>
+<rect x="70" y="570" width="110" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="588" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV211</text>
+<rect x="180" y="570" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="588" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_costs_VV211</text>
+<rect x="410" y="570" width="260" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="588" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not_set_VV211</text>
+<rect x="670" y="570" width="260" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="588" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before: yes; after: no</text>
+<rect x="930" y="570" width="240" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="588" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">found and added</text>
+<rect x="70" y="603" width="110" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="621" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV212</text>
+<rect x="180" y="603" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="621" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_costs_VV212</text>
+<rect x="410" y="603" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="621" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not_set_VV212</text>
+<rect x="670" y="603" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="621" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before: yes; after: no</text>
+<rect x="930" y="603" width="240" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="621" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">found and added</text>
+<rect x="70" y="636" width="110" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="654" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV213</text>
+<rect x="180" y="636" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="654" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_costs_VV213</text>
+<rect x="410" y="636" width="260" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="654" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not_set_VV213</text>
+<rect x="670" y="636" width="260" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="654" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before: yes; after: no</text>
+<rect x="930" y="636" width="240" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="654" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">found and added</text>
+<rect x="70" y="669" width="110" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="687" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV214</text>
+<rect x="180" y="669" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="687" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_costs_VV214</text>
+<rect x="410" y="669" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="687" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not_set_VV214</text>
+<rect x="670" y="669" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="687" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before: yes; after: no</text>
+<rect x="930" y="669" width="240" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="687" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">found and added</text>
+<rect x="70" y="702" width="110" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="720" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV215</text>
+<rect x="180" y="702" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="720" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_costs_VV215</text>
+<rect x="410" y="702" width="260" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="720" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">packaging_material_VV215</text>
+<rect x="670" y="702" width="260" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="720" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before: yes; after: no</text>
+<rect x="930" y="702" width="240" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="720" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">found and added</text>
+<rect x="70" y="735" width="110" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="753" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV216</text>
+<rect x="180" y="735" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="753" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_costs_VV216</text>
+<rect x="410" y="735" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="753" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not_set_VV216</text>
+<rect x="670" y="735" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="753" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before: yes; after: no</text>
+<rect x="930" y="735" width="240" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="753" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">found and added</text>
+<rect x="70" y="768" width="110" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="786" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV217</text>
+<rect x="180" y="768" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="786" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_costs_VV217</text>
+<rect x="410" y="768" width="260" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="786" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not_set_VV217</text>
+<rect x="670" y="768" width="260" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="786" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before: yes; after: no</text>
+<rect x="930" y="768" width="240" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="786" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">found and added</text>
+<rect x="70" y="801" width="110" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="819" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV218</text>
+<rect x="180" y="801" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="819" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_costs_VV218</text>
+<rect x="410" y="801" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="819" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not_set_VV218</text>
+<rect x="670" y="801" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="819" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before: yes; after: no</text>
+<rect x="930" y="801" width="240" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="819" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">found and added</text>
+<rect x="70" y="834" width="110" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="852" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV219</text>
+<rect x="180" y="834" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="852" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_costs_VV219</text>
+<rect x="410" y="834" width="260" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="852" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not_set_VV219</text>
+<rect x="670" y="834" width="260" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="852" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before: yes; after: no</text>
+<rect x="930" y="834" width="240" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="852" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">found and added</text>
+<rect x="70" y="867" width="110" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="885" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV220</text>
+<rect x="180" y="867" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="885" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_costs_VV220</text>
+<rect x="410" y="867" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="885" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_semi_finished_VV220</text>
+<rect x="670" y="867" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="885" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before: yes; after: no</text>
+<rect x="930" y="867" width="240" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="885" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">found and added</text>
+<rect x="70" y="900" width="110" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="918" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV221</text>
+<rect x="180" y="900" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="918" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">trade_goods_VV221</text>
+<rect x="410" y="900" width="260" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="918" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not_set_VV221</text>
+<rect x="670" y="900" width="260" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="918" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">no</text>
+<rect x="930" y="900" width="240" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="918" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not a material field</text>
+<rect x="70" y="933" width="110" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="78" y="951" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">VV270</text>
+<rect x="180" y="933" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="188" y="951" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_overhead_VV270</text>
+<rect x="410" y="933" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="951" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not_set_VV270</text>
+<rect x="670" y="933" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="678" y="951" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">no</text>
+<rect x="930" y="933" width="240" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="938" y="951" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">not a material field</text>
+<text x="70" y="1000.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">VV221 (trade goods) and VV270 (material overhead) are in the data but not in the KPI&#x27;s control rows: never added.</text>
+<text x="70" y="1017.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Before the rename the old filter found VV210 ... VV220 by name; after it, none. The new lookup finds them under both names.</text>
+<text x="30" y="1080" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1067" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1080" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="1067" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="283.29999999999995" y="1080" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="370.9" y="1067" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="392.9" y="1080" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<polygon points="507.4,1066 516.4,1075 507.4,1084 498.4,1075" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="521.4" y="1080" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Decision (yes / no)</text>
+<rect x="653.0999999999999" y="1067" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="675.0999999999999" y="1080" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

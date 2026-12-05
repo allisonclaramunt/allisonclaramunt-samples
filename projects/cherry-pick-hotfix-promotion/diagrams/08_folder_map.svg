@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="616" viewBox="0 0 1240 616"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="616" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Folder map: every file, and the step of the run that uses it</text>
+<rect x="110.0" y="60" width="270" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Folder / file</text>
+<rect x="380.0" y="60" width="520" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">What it holds</text>
+<rect x="900.0" y="60" width="230" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Used in</text>
+<rect x="110.0" y="93" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">promote/build_promote_branch.py</text>
+<rect x="380.0" y="93" width="520" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">promote branch from the target + cherry-pick -x of the listed commits</text>
+<rect x="900.0" y="93" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">PREPARE, step 2</text>
+<rect x="110.0" y="126" width="270" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="144" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">promote/hotfix_request.yml</text>
+<rect x="380.0" y="126" width="520" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="144" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">change, source branch, commits, allowed paths</text>
+<rect x="900.0" y="126" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="144" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">PREPARE, step 2</text>
+<rect x="110.0" y="159" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="177" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">release/release_scope.yml</text>
+<rect x="380.0" y="159" width="520" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="177" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">per stage: the one workspace folder and the fabric-cicd filters</text>
+<rect x="900.0" y="159" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="177" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">steps 3, 6, 7, 9</text>
+<rect x="110.0" y="192" width="270" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">release/release_scope.py</text>
+<rect x="380.0" y="192" width="520" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">reads the scope; turns it into fabric-cicd arguments</text>
+<rect x="900.0" y="192" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">steps 3, 6, 7, 9</text>
+<rect x="110.0" y="225" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="243" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">release/prerelease_check.py</text>
+<rect x="380.0" y="225" width="520" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="243" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">what would be published / left out / deleted; FAIL rules</text>
+<rect x="900.0" y="225" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="243" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">steps 3 and 7</text>
+<rect x="110.0" y="258" width="270" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="276" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">release/deploy_scoped.py</text>
+<rect x="380.0" y="258" width="520" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="276" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">FabricWorkspace + publish_all_items for one folder</text>
+<rect x="900.0" y="258" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="276" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">RELEASE, step 9</text>
+<rect x="110.0" y="291" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="309" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">checks/compare_before_after.py</text>
+<rect x="380.0" y="291" width="520" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="309" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before / after rules, --self-test with planted faults</text>
+<rect x="900.0" y="291" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="309" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">VERIFY, steps 10-11</text>
+<rect x="110.0" y="324" width="270" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="342" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">checks/compare_rules.yml</text>
+<rect x="380.0" y="324" width="520" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="342" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">which column the hotfix corrects, and where</text>
+<rect x="900.0" y="324" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="342" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">VERIFY</text>
+<rect x="110.0" y="357" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="375" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">shared/</text>
+<rect x="380.0" y="357" width="520" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="375" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">simple_yaml.py (settings reader), git_tools.py (git wrappers)</text>
+<rect x="900.0" y="357" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="375" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">all scripts</text>
+<rect x="110.0" y="390" width="270" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="408" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">fabric/process/</text>
+<rect x="380.0" y="390" width="520" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="408" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">two notebooks, InDevelopment/ drafts, parameter.yml</text>
+<rect x="900.0" y="390" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="408" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the released folder</text>
+<rect x="110.0" y="423" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="441" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">fabric/orchestrate/</text>
+<rect x="380.0" y="423" width="520" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="441" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the pipeline that runs the notebooks, parameter.yml</text>
+<rect x="900.0" y="423" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="441" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">never in a hotfix release</text>
+<rect x="110.0" y="456" width="270" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="474" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">pipelines/promote-hotfix.yml</text>
+<rect x="380.0" y="456" width="520" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="474" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">PREPARE, RELEASE, VERIFY with two approvals</text>
+<rect x="900.0" y="456" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="474" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Azure DevOps</text>
+<rect x="110.0" y="489" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="507" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sql/totals_snapshot.sql</text>
+<rect x="380.0" y="489" width="520" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="507" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Gold totals per SAP system, year and currency</text>
+<rect x="900.0" y="489" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="507" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">steps 8 and 11</text>
+<rect x="110.0" y="522" width="270" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="540" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">data/</text>
+<rect x="380.0" y="522" width="520" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="540" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">fictitious totals before / after / reference, a workspace item list</text>
+<rect x="900.0" y="522" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="540" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">tests, self-test</text>
+<rect x="110.0" y="555" width="270" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="118.0" y="573" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">tests/</text>
+<rect x="380.0" y="555" width="520" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="388.0" y="573" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pytest with real git in a temp folder</text>
+<rect x="900.0" y="555" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="908.0" y="573" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">locally</text></svg>

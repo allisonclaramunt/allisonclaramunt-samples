@@ -1,0 +1,296 @@
+{
+  "properties": {
+    "description": "Profitability refresh: snapshot before, the shared transformation per SAP source system, reconciliation after.",
+    "concurrency": 1,
+    "parameters": {
+      "load_group": {
+        "type": "string",
+        "defaultValue": "profitability"
+      },
+      "reconcile_rule": {
+        "type": "string",
+        "defaultValue": "{\"key_columns\":[\"source_system\",\"document_number_BELNR\",\"item_POSNR\",\"currency_type_PALEDGER\"],\"group_columns\":[\"source_system\",\"fiscal_year\",\"currency_type_PALEDGER\"],\"fixed_systems\":[\"SYS_B\"],\"fixed_kpi\":\"material_costs\",\"raw_kpi\":\"raw_material_costs\",\"margin_columns\":[\"material_margin\",\"net_contribution\",\"gross_margin\"],\"open_year\":2026,\"row_tolerance\":0.005,\"total_tolerance\":0.05}"
+      }
+    },
+    "activities": [
+      {
+        "name": "lkp_source_systems",
+        "type": "Lookup",
+        "dependsOn": [],
+        "description": "1. The SAP source systems of the load group and their Silver tables, from the control table.",
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {
+              "value": "SELECT source_system, sap_table, silver_table FROM meta.load_table WHERE load_group = '@{pipeline().parameters.load_group}' AND is_active = 1",
+              "type": "Expression"
+            },
+            "queryTimeout": "00:05:00"
+          },
+          "datasetSettings": {
+            "type": "AzureSqlTable",
+            "typeProperties": {
+              "database": "sqldb_meta"
+            },
+            "externalReferences": {
+              "connection": "<connection-id>"
+            }
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "lkp_kpi_fields",
+        "type": "Lookup",
+        "dependsOn": [
+          {
+            "activity": "lkp_source_systems",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "description": "2. Which SAP value fields make each KPI, per system, with their sign.",
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {
+              "value": "SELECT kpi_name, source_system, sap_table, sap_field, sign FROM meta.kpi_field WHERE is_active = 1",
+              "type": "Expression"
+            },
+            "queryTimeout": "00:05:00"
+          },
+          "datasetSettings": {
+            "type": "AzureSqlTable",
+            "typeProperties": {
+              "database": "sqldb_meta"
+            },
+            "externalReferences": {
+              "connection": "<connection-id>"
+            }
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "nb_snapshot_before",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "lkp_kpi_fields",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "description": "3. Snapshot of the Gold fact before anything changes.",
+        "policy": {
+          "timeout": "0.00:30:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000023002",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "action": {
+              "value": {
+                "value": "snapshot",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "label": {
+              "value": {
+                "value": "before",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "rule_json": {
+              "value": {
+                "value": "@pipeline().parameters.reconcile_rule",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "kpi_fields_json": {
+              "value": {
+                "value": "@string(activity('lkp_kpi_fields').output.value)",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "fe_source_systems",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "nb_snapshot_before",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "description": "4. The same shared transformation once per SAP source system, both at a time.",
+        "typeProperties": {
+          "items": {
+            "value": "@activity('lkp_source_systems').output.value",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 2,
+          "activities": [
+            {
+              "name": "nb_transform_profitability",
+              "type": "TridentNotebook",
+              "dependsOn": [],
+              "description": "4a. KPIs picked by SAP field code, margins, rows of this system replaced in Gold.",
+              "policy": {
+                "timeout": "0.01:00:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "notebookId": "00000000-0000-0000-0000-000000023001",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "source_system": {
+                    "value": {
+                      "value": "@item().source_system",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "silver_table": {
+                    "value": {
+                      "value": "@item().silver_table",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "kpi_fields_json": {
+                    "value": {
+                      "value": "@string(activity('lkp_kpi_fields').output.value)",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "nb_reconcile_after",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "fe_source_systems",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "description": "5. Snapshot after, self-test with planted faults, then before vs after column by column and row by row.",
+        "policy": {
+          "timeout": "0.00:30:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000023002",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "action": {
+              "value": {
+                "value": "compare",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "label": {
+              "value": {
+                "value": "after",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "run_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "rule_json": {
+              "value": {
+                "value": "@pipeline().parameters.reconcile_rule",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "kpi_fields_json": {
+              "value": {
+                "value": "@string(activity('lkp_kpi_fields').output.value)",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "fail_reconcile",
+        "type": "Fail",
+        "dependsOn": [
+          {
+            "activity": "nb_reconcile_after",
+            "dependencyConditions": [
+              "Failed"
+            ]
+          }
+        ],
+        "description": "6. The run ends red when the reconciliation or its self-test failed.",
+        "typeProperties": {
+          "message": {
+            "value": "@concat('Reconciliation failed: ', activity('nb_reconcile_after').error.message)",
+            "type": "Expression"
+          },
+          "errorCode": "RECONCILE_FAILED"
+        }
+      }
+    ]
+  }
+}

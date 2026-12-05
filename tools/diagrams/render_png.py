@@ -4,8 +4,8 @@
 The PNG files go to a preview folder in the system temp folder, never next to the documents.
 The size of each picture is read from the width and height of the SVG itself.
 
-    python tools/diagrams/render_png.py samples/metadata-driven-file-ingestion/diagrams/01_overview.svg
-    python tools/diagrams/render_png.py samples/*/diagrams/*.svg
+    python tools/diagrams/render_png.py projects/metadata-driven-file-ingestion/diagrams/01_overview.svg
+    python tools/diagrams/render_png.py projects/*/diagrams/*.svg
 """
 import glob
 import re

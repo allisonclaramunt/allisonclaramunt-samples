@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="800" viewBox="0 0 1240 800"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="800" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Where each part sits: Gold, the band notebook, the model, the page and the measuring tool</text>
+<path d="M40,90 A165.0,10 0 0,1 370,90 L370,180 A165.0,10 0 0,1 40,180 Z" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<path d="M40,90 A165.0,10 0 0,0 370,90" fill="none" stroke="#546e7a" stroke-width="1.6"/>
+<text x="205.0" y="117.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">lh_gold (Gold)</text>
+<text x="205.0" y="134.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">fact_inventory_position (daily snapshot)</text>
+<text x="205.0" y="151.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">fact_sales_order_line</text>
+<text x="205.0" y="168.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">dim_date, dim_material, dim_plant, dim_unit</text>
+<rect x="40" y="240" width="330" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="205.0" y="271.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">nb_build_change_bands</text>
+<text x="205.0" y="288.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">checks the band definitions (no gap,</text>
+<text x="205.0" y="306.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">no overlap) and writes them</text>
+<path d="M40,390 A165.0,10 0 0,1 370,390 L370,460 A165.0,10 0 0,1 40,460 Z" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<path d="M40,390 A165.0,10 0 0,0 370,390" fill="none" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="205.0" y="415.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">gold.dim_change_band</text>
+<text x="205.0" y="432.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">13 bands in two groups:</text>
+<text x="205.0" y="449.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">value change and price change</text>
+<path d="M205,330 L205,378" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="211" y="339" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="215" y="351.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">writes</text>
+<rect x="460" y="120" width="330" height="300" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="625.0" y="195.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">sm_inventory (import mode)</text>
+<text x="625.0" y="212.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">facts and dimensions from Gold</text>
+<text x="625.0" y="230.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">two band tables, no relationship</text>
+<text x="625.0" y="247.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20"></text>
+<text x="625.0" y="265.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">each slow measure with its fast twin:</text>
+<text x="625.0" y="282.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">&#x27;Order Unit (before)&#x27; and &#x27;Order Unit&#x27;</text>
+<text x="625.0" y="300.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">&#x27;Moving Price Local (before)&#x27; and ...</text>
+<text x="625.0" y="317.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20"></text>
+<text x="625.0" y="335.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the report uses the fast ones;</text>
+<text x="625.0" y="352.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">both stay to be timed and compared</text>
+<path d="M370,135 L458,175" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="354.8" y="114" width="100.39999999999999" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="405" y="126.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">import refresh</text>
+<path d="M370,425 L458,370" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="354.8" y="407" width="100.39999999999999" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="405" y="419.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">import refresh</text>
+<rect x="880" y="120" width="320" height="150" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1040.0" y="163.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Inventory page (report)</text>
+<text x="1040.0" y="181.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">matrix: material group &gt; material</text>
+<text x="1040.0" y="198.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">&gt; plant; two band slicers;</text>
+<text x="1040.0" y="216.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">visual filters &quot;is 1&quot; on the</text>
+<text x="1040.0" y="233.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">two band measures</text>
+<path d="M790,195 L878,195" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="806.9" y="170" width="54.199999999999996" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="834" y="182.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">queries</text>
+<rect x="880" y="320" width="320" height="100" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.6"/>
+<text x="1040.0" y="356.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#4a148c">Analyst in Power BI Desktop</text>
+<text x="1040.0" y="373.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4a148c">Performance Analyzer: start</text>
+<text x="1040.0" y="391.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4a148c">recording, refresh, export</text>
+<path d="M1040,320 L1040,272" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1046" y="282" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1050" y="294.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">times</text>
+<rect x="460" y="520" width="330" height="140" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="625.0" y="558.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">perf_check (Python, local)</text>
+<text x="625.0" y="576.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">reads the JSON exports: time per</text>
+<text x="625.0" y="593.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">visual, the real DAX query;</text>
+<text x="625.0" y="611.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">runs the figure guard; reports a</text>
+<text x="625.0" y="628.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">speed-up only when figures match</text>
+<rect x="880" y="520" width="320" height="70" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="1040.0" y="550.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8a3c00">Exports, before and after</text>
+<text x="1040.0" y="567.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8a3c00">JSON + result rows as CSV</text>
+<path d="M1040,420 L1040,518" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1046" y="452" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1050" y="464.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">export</text>
+<path d="M878,555 L792,555" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="814.5" y="530" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="835" y="542.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">reads</text>
+<rect x="880" y="620" width="320" height="56" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1040.0" y="643.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Timing report</text>
+<text x="1040.0" y="660.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">or &quot;no speed-up reported&quot;</text>
+<path d="M790,640 L878,640" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="40" y="720.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Solid arrows: data or requests.  The model is import mode over the lakehouse SQL endpoint; the same measure patterns apply to Direct Lake.</text>
+<text x="30" y="780" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="767" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="780" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="767" width="16" height="16" rx="3" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="283.29999999999995" y="780" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Changes on every run</text>
+<rect x="421.29999999999995" y="767" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="443.29999999999995" y="780" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="600.1999999999999" y="767" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="622.1999999999999" y="780" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<rect x="728.6999999999999" y="767" width="16" height="16" rx="3" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.6"/>
+<text x="750.6999999999999" y="780" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Person</text></svg>

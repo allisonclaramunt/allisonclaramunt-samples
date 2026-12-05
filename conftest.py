@@ -22,7 +22,7 @@ def spark():
 
     session = (
         SparkSession.builder.master("local[1]")
-        .appName("fabric-samples")
+        .appName("fabric-portfolio")
         .config("spark.sql.shuffle.partitions", "2")
         .config("spark.sql.session.timeZone", "UTC")
         .config("spark.ui.enabled", "false")

@@ -1,0 +1,482 @@
+﻿{
+  "version": "1.1.0",
+  "events": [
+    {
+      "name": "User Action",
+      "component": "Report Canvas",
+      "start": "2026-03-03T09:15:04.250Z",
+      "id": "00000000-0000-0000-0000-000000500001",
+      "metrics": {
+        "sourceLabel": "UserAction_StartedMonitoring"
+      }
+    },
+    {
+      "name": "User Action",
+      "component": "Report Canvas",
+      "start": "2026-03-03T09:15:06.940Z",
+      "id": "00000000-0000-0000-0000-000000500002",
+      "metrics": {
+        "sourceLabel": "UserAction_Refresh"
+      }
+    },
+    {
+      "name": "Visual Container Lifecycle",
+      "start": "2026-03-03T09:15:06.960Z",
+      "end": "2026-03-03T09:15:07.055Z",
+      "id": "a1f0c2d3e4b5a6970001-00000000000000000102",
+      "metrics": {
+        "status": 1,
+        "visualTitle": "",
+        "visualId": "a1f0c2d3e4b5a6970001",
+        "visualType": "textbox",
+        "initialLoad": false
+      }
+    },
+    {
+      "name": "Render",
+      "start": "2026-03-03T09:15:06.965Z",
+      "end": "2026-03-03T09:15:07.055Z",
+      "id": "00000000-0000-0000-0000-000000500003",
+      "parentId": "a1f0c2d3e4b5a6970001-00000000000000000102"
+    },
+    {
+      "name": "Data View Transform",
+      "start": "2026-03-03T09:15:06.966Z",
+      "end": "2026-03-03T09:15:06.967Z",
+      "id": "00000000-0000-0000-0000-000000500004",
+      "parentId": "00000000-0000-0000-0000-000000500003"
+    },
+    {
+      "name": "Visual Update",
+      "start": "2026-03-03T09:15:06.967Z",
+      "end": "2026-03-03T09:15:07.055Z",
+      "id": "00000000-0000-0000-0000-000000500005",
+      "parentId": "00000000-0000-0000-0000-000000500003"
+    },
+    {
+      "name": "Visual Container Lifecycle",
+      "start": "2026-03-03T09:15:06.963Z",
+      "end": "2026-03-03T09:15:07.285Z",
+      "id": "a1f0c2d3e4b5a6970002-00000000000000000106",
+      "metrics": {
+        "status": 1,
+        "visualTitle": "Stock value change band",
+        "visualId": "a1f0c2d3e4b5a6970002",
+        "visualType": "slicer",
+        "initialLoad": false
+      }
+    },
+    {
+      "name": "Query",
+      "start": "2026-03-03T09:15:06.965Z",
+      "end": "2026-03-03T09:15:07.245Z",
+      "id": "00000000-0000-0000-0000-000000500006",
+      "parentId": "a1f0c2d3e4b5a6970002-00000000000000000106"
+    },
+    {
+      "name": "Query Generation",
+      "start": "2026-03-03T09:15:06.965Z",
+      "end": "2026-03-03T09:15:06.969Z",
+      "id": "00000000-0000-0000-0000-000000500007",
+      "parentId": "00000000-0000-0000-0000-000000500006"
+    },
+    {
+      "name": "Query Pending",
+      "start": "2026-03-03T09:15:06.969Z",
+      "end": "2026-03-03T09:15:06.972Z",
+      "id": "00000000-0000-0000-0000-000000500008",
+      "parentId": "00000000-0000-0000-0000-000000500006"
+    },
+    {
+      "name": "Execute Semantic Query",
+      "component": "DSE",
+      "start": "2026-03-03T09:15:06.972Z",
+      "end": "2026-03-03T09:15:07.215Z",
+      "id": "00000000-0000-0000-0000-000000500009",
+      "parentId": "00000000-0000-0000-0000-000000500006"
+    },
+    {
+      "name": "Open Connection",
+      "component": "DSE",
+      "start": "2026-03-03T09:15:06.972Z",
+      "end": "2026-03-03T09:15:06.974Z",
+      "id": "00000000-0000-0000-0000-000000500010",
+      "parentId": "00000000-0000-0000-0000-000000500009"
+    },
+    {
+      "name": "Execute DAX Query",
+      "component": "DSE",
+      "start": "2026-03-03T09:15:06.974Z",
+      "end": "2026-03-03T09:15:07.214Z",
+      "id": "00000000-0000-0000-0000-000000500011",
+      "parentId": "00000000-0000-0000-0000-000000500009",
+      "metrics": {
+        "QueryText": "DEFINE\n\tVAR __DS0Core =\n\t\tVALUES('value_change_band'[band_name])\n\n\tVAR __DS0PrimaryWindowed =\n\t\tTOPN(101, __DS0Core, 'value_change_band'[band_name], 1)\n\nEVALUATE\n\t__DS0PrimaryWindowed\n\nORDER BY\n\t'value_change_band'[band_name]\n",
+        "RowCount": 6
+      }
+    },
+    {
+      "name": "Execute Query",
+      "component": "AS",
+      "start": "2026-03-03T09:15:06.975Z",
+      "end": "2026-03-03T09:15:07.213Z",
+      "id": "00000000-0000-0000-0000-000000500012",
+      "parentId": "00000000-0000-0000-0000-000000500011"
+    },
+    {
+      "name": "Serialize Rowset",
+      "component": "AS",
+      "start": "2026-03-03T09:15:07.211Z",
+      "end": "2026-03-03T09:15:07.213Z",
+      "id": "00000000-0000-0000-0000-000000500013",
+      "parentId": "00000000-0000-0000-0000-000000500012"
+    },
+    {
+      "name": "Parse Query Result",
+      "start": "2026-03-03T09:15:07.215Z",
+      "end": "2026-03-03T09:15:07.217Z",
+      "id": "00000000-0000-0000-0000-000000500014",
+      "parentId": "00000000-0000-0000-0000-000000500006"
+    },
+    {
+      "name": "Render",
+      "start": "2026-03-03T09:15:07.245Z",
+      "end": "2026-03-03T09:15:07.285Z",
+      "id": "00000000-0000-0000-0000-000000500015",
+      "parentId": "a1f0c2d3e4b5a6970002-00000000000000000106"
+    },
+    {
+      "name": "Data View Transform",
+      "start": "2026-03-03T09:15:07.246Z",
+      "end": "2026-03-03T09:15:07.247Z",
+      "id": "00000000-0000-0000-0000-000000500016",
+      "parentId": "00000000-0000-0000-0000-000000500015"
+    },
+    {
+      "name": "Visual Update",
+      "start": "2026-03-03T09:15:07.247Z",
+      "end": "2026-03-03T09:15:07.285Z",
+      "id": "00000000-0000-0000-0000-000000500017",
+      "parentId": "00000000-0000-0000-0000-000000500015"
+    },
+    {
+      "name": "Visual Container Lifecycle",
+      "start": "2026-03-03T09:15:06.966Z",
+      "end": "2026-03-03T09:15:07.273Z",
+      "id": "a1f0c2d3e4b5a6970003-00000000000000000119",
+      "metrics": {
+        "status": 1,
+        "visualTitle": "Moving price change band",
+        "visualId": "a1f0c2d3e4b5a6970003",
+        "visualType": "slicer",
+        "initialLoad": false
+      }
+    },
+    {
+      "name": "Query",
+      "start": "2026-03-03T09:15:06.968Z",
+      "end": "2026-03-03T09:15:07.235Z",
+      "id": "00000000-0000-0000-0000-000000500018",
+      "parentId": "a1f0c2d3e4b5a6970003-00000000000000000119"
+    },
+    {
+      "name": "Query Generation",
+      "start": "2026-03-03T09:15:06.968Z",
+      "end": "2026-03-03T09:15:06.972Z",
+      "id": "00000000-0000-0000-0000-000000500019",
+      "parentId": "00000000-0000-0000-0000-000000500018"
+    },
+    {
+      "name": "Query Pending",
+      "start": "2026-03-03T09:15:06.972Z",
+      "end": "2026-03-03T09:15:06.975Z",
+      "id": "00000000-0000-0000-0000-000000500020",
+      "parentId": "00000000-0000-0000-0000-000000500018"
+    },
+    {
+      "name": "Execute Semantic Query",
+      "component": "DSE",
+      "start": "2026-03-03T09:15:06.975Z",
+      "end": "2026-03-03T09:15:07.209Z",
+      "id": "00000000-0000-0000-0000-000000500021",
+      "parentId": "00000000-0000-0000-0000-000000500018"
+    },
+    {
+      "name": "Open Connection",
+      "component": "DSE",
+      "start": "2026-03-03T09:15:06.975Z",
+      "end": "2026-03-03T09:15:06.977Z",
+      "id": "00000000-0000-0000-0000-000000500022",
+      "parentId": "00000000-0000-0000-0000-000000500021"
+    },
+    {
+      "name": "Execute DAX Query",
+      "component": "DSE",
+      "start": "2026-03-03T09:15:06.977Z",
+      "end": "2026-03-03T09:15:07.208Z",
+      "id": "00000000-0000-0000-0000-000000500023",
+      "parentId": "00000000-0000-0000-0000-000000500021",
+      "metrics": {
+        "QueryText": "DEFINE\n\tVAR __DS0Core =\n\t\tVALUES('price_change_band'[band_name])\n\n\tVAR __DS0PrimaryWindowed =\n\t\tTOPN(101, __DS0Core, 'price_change_band'[band_name], 1)\n\nEVALUATE\n\t__DS0PrimaryWindowed\n\nORDER BY\n\t'price_change_band'[band_name]\n",
+        "RowCount": 7
+      }
+    },
+    {
+      "name": "Execute Query",
+      "component": "AS",
+      "start": "2026-03-03T09:15:06.978Z",
+      "end": "2026-03-03T09:15:07.207Z",
+      "id": "00000000-0000-0000-0000-000000500024",
+      "parentId": "00000000-0000-0000-0000-000000500023"
+    },
+    {
+      "name": "Serialize Rowset",
+      "component": "AS",
+      "start": "2026-03-03T09:15:07.205Z",
+      "end": "2026-03-03T09:15:07.207Z",
+      "id": "00000000-0000-0000-0000-000000500025",
+      "parentId": "00000000-0000-0000-0000-000000500024"
+    },
+    {
+      "name": "Parse Query Result",
+      "start": "2026-03-03T09:15:07.209Z",
+      "end": "2026-03-03T09:15:07.211Z",
+      "id": "00000000-0000-0000-0000-000000500026",
+      "parentId": "00000000-0000-0000-0000-000000500018"
+    },
+    {
+      "name": "Render",
+      "start": "2026-03-03T09:15:07.235Z",
+      "end": "2026-03-03T09:15:07.273Z",
+      "id": "00000000-0000-0000-0000-000000500027",
+      "parentId": "a1f0c2d3e4b5a6970003-00000000000000000119"
+    },
+    {
+      "name": "Data View Transform",
+      "start": "2026-03-03T09:15:07.236Z",
+      "end": "2026-03-03T09:15:07.237Z",
+      "id": "00000000-0000-0000-0000-000000500028",
+      "parentId": "00000000-0000-0000-0000-000000500027"
+    },
+    {
+      "name": "Visual Update",
+      "start": "2026-03-03T09:15:07.237Z",
+      "end": "2026-03-03T09:15:07.273Z",
+      "id": "00000000-0000-0000-0000-000000500029",
+      "parentId": "00000000-0000-0000-0000-000000500027"
+    },
+    {
+      "name": "Visual Container Lifecycle",
+      "start": "2026-03-03T09:15:06.969Z",
+      "end": "2026-03-03T09:15:08.149Z",
+      "id": "a1f0c2d3e4b5a6970004-00000000000000000132",
+      "metrics": {
+        "status": 1,
+        "visualTitle": "Stock value (EUR)",
+        "visualId": "a1f0c2d3e4b5a6970004",
+        "visualType": "card",
+        "initialLoad": false
+      }
+    },
+    {
+      "name": "Query",
+      "start": "2026-03-03T09:15:06.971Z",
+      "end": "2026-03-03T09:15:08.079Z",
+      "id": "00000000-0000-0000-0000-000000500030",
+      "parentId": "a1f0c2d3e4b5a6970004-00000000000000000132"
+    },
+    {
+      "name": "Query Generation",
+      "start": "2026-03-03T09:15:06.971Z",
+      "end": "2026-03-03T09:15:06.975Z",
+      "id": "00000000-0000-0000-0000-000000500031",
+      "parentId": "00000000-0000-0000-0000-000000500030"
+    },
+    {
+      "name": "Query Pending",
+      "start": "2026-03-03T09:15:06.975Z",
+      "end": "2026-03-03T09:15:06.978Z",
+      "id": "00000000-0000-0000-0000-000000500032",
+      "parentId": "00000000-0000-0000-0000-000000500030"
+    },
+    {
+      "name": "Execute Semantic Query",
+      "component": "DSE",
+      "start": "2026-03-03T09:15:06.978Z",
+      "end": "2026-03-03T09:15:08.041Z",
+      "id": "00000000-0000-0000-0000-000000500033",
+      "parentId": "00000000-0000-0000-0000-000000500030"
+    },
+    {
+      "name": "Open Connection",
+      "component": "DSE",
+      "start": "2026-03-03T09:15:06.978Z",
+      "end": "2026-03-03T09:15:06.980Z",
+      "id": "00000000-0000-0000-0000-000000500034",
+      "parentId": "00000000-0000-0000-0000-000000500033"
+    },
+    {
+      "name": "Execute DAX Query",
+      "component": "DSE",
+      "start": "2026-03-03T09:15:06.980Z",
+      "end": "2026-03-03T09:15:08.040Z",
+      "id": "00000000-0000-0000-0000-000000500035",
+      "parentId": "00000000-0000-0000-0000-000000500033",
+      "metrics": {
+        "QueryText": "EVALUATE\n\tROW(\"Stock_Value_EUR\", 'fact_inventory_position'[Stock Value EUR])\n",
+        "RowCount": 1
+      }
+    },
+    {
+      "name": "Execute Query",
+      "component": "AS",
+      "start": "2026-03-03T09:15:06.981Z",
+      "end": "2026-03-03T09:15:08.039Z",
+      "id": "00000000-0000-0000-0000-000000500036",
+      "parentId": "00000000-0000-0000-0000-000000500035"
+    },
+    {
+      "name": "Serialize Rowset",
+      "component": "AS",
+      "start": "2026-03-03T09:15:08.037Z",
+      "end": "2026-03-03T09:15:08.039Z",
+      "id": "00000000-0000-0000-0000-000000500037",
+      "parentId": "00000000-0000-0000-0000-000000500036"
+    },
+    {
+      "name": "Parse Query Result",
+      "start": "2026-03-03T09:15:08.041Z",
+      "end": "2026-03-03T09:15:08.043Z",
+      "id": "00000000-0000-0000-0000-000000500038",
+      "parentId": "00000000-0000-0000-0000-000000500030"
+    },
+    {
+      "name": "Render",
+      "start": "2026-03-03T09:15:08.079Z",
+      "end": "2026-03-03T09:15:08.149Z",
+      "id": "00000000-0000-0000-0000-000000500039",
+      "parentId": "a1f0c2d3e4b5a6970004-00000000000000000132"
+    },
+    {
+      "name": "Data View Transform",
+      "start": "2026-03-03T09:15:08.080Z",
+      "end": "2026-03-03T09:15:08.081Z",
+      "id": "00000000-0000-0000-0000-000000500040",
+      "parentId": "00000000-0000-0000-0000-000000500039"
+    },
+    {
+      "name": "Visual Update",
+      "start": "2026-03-03T09:15:08.081Z",
+      "end": "2026-03-03T09:15:08.149Z",
+      "id": "00000000-0000-0000-0000-000000500041",
+      "parentId": "00000000-0000-0000-0000-000000500039"
+    },
+    {
+      "name": "Visual Container Lifecycle",
+      "start": "2026-03-03T09:15:06.972Z",
+      "end": "2026-03-03T09:15:15.132Z",
+      "id": "a1f0c2d3e4b5a6970005-00000000000000000145",
+      "metrics": {
+        "status": 1,
+        "visualTitle": "Inventory by material group",
+        "visualId": "a1f0c2d3e4b5a6970005",
+        "visualType": "pivotTable",
+        "initialLoad": false
+      }
+    },
+    {
+      "name": "Query",
+      "start": "2026-03-03T09:15:06.974Z",
+      "end": "2026-03-03T09:15:14.722Z",
+      "id": "00000000-0000-0000-0000-000000500042",
+      "parentId": "a1f0c2d3e4b5a6970005-00000000000000000145"
+    },
+    {
+      "name": "Query Generation",
+      "start": "2026-03-03T09:15:06.974Z",
+      "end": "2026-03-03T09:15:06.978Z",
+      "id": "00000000-0000-0000-0000-000000500043",
+      "parentId": "00000000-0000-0000-0000-000000500042"
+    },
+    {
+      "name": "Query Pending",
+      "start": "2026-03-03T09:15:06.978Z",
+      "end": "2026-03-03T09:15:06.981Z",
+      "id": "00000000-0000-0000-0000-000000500044",
+      "parentId": "00000000-0000-0000-0000-000000500042"
+    },
+    {
+      "name": "Execute Semantic Query",
+      "component": "DSE",
+      "start": "2026-03-03T09:15:06.981Z",
+      "end": "2026-03-03T09:15:14.504Z",
+      "id": "00000000-0000-0000-0000-000000500045",
+      "parentId": "00000000-0000-0000-0000-000000500042"
+    },
+    {
+      "name": "Open Connection",
+      "component": "DSE",
+      "start": "2026-03-03T09:15:06.981Z",
+      "end": "2026-03-03T09:15:06.983Z",
+      "id": "00000000-0000-0000-0000-000000500046",
+      "parentId": "00000000-0000-0000-0000-000000500045"
+    },
+    {
+      "name": "Execute DAX Query",
+      "component": "DSE",
+      "start": "2026-03-03T09:15:06.983Z",
+      "end": "2026-03-03T09:15:14.503Z",
+      "id": "00000000-0000-0000-0000-000000500047",
+      "parentId": "00000000-0000-0000-0000-000000500045",
+      "metrics": {
+        "QueryText": "DEFINE\n\tVAR __DS0FilterTable =\n\t\tTREATAS({\"Increase 2,500 EUR or more\", \"Decrease 2,500 EUR or more\"}, 'value_change_band'[band_name])\n\n\tVAR __DS0FilterTable2 =\n\t\tTREATAS({\"Up 20 % or more\", \"Down 20 % or more\"}, 'price_change_band'[band_name])\n\n\tVAR __ValueFilterDM0 =\n\t\tFILTER(\n\t\t\tKEEPFILTERS(\n\t\t\t\tSUMMARIZECOLUMNS(\n\t\t\t\t\t'dim_material'[material_group],\n\t\t\t\t\t'dim_material'[material],\n\t\t\t\t\t'dim_plant'[plant],\n\t\t\t\t\t__DS0FilterTable,\n\t\t\t\t\t__DS0FilterTable2,\n\t\t\t\t\t\"Value_Change_In_Selected_Bands\", 'fact_inventory_position'[Value Change In Selected Bands],\n\t\t\t\t\t\"Price_Change_In_Selected_Bands\", 'fact_inventory_position'[Price Change In Selected Bands]\n\t\t\t\t)\n\t\t\t),\n\t\t\t[Value_Change_In_Selected_Bands] = 1 && [Price_Change_In_Selected_Bands] = 1\n\t\t)\n\n\tVAR __DS0Core =\n\t\tSUMMARIZECOLUMNS(\n\t\t\tROLLUPADDISSUBTOTAL('dim_material'[material_group], \"IsGrandTotalRowTotal\"),\n\t\t\t__DS0FilterTable,\n\t\t\t__DS0FilterTable2,\n\t\t\t__ValueFilterDM0,\n\t\t\t\"Stock_Value_EUR\", 'fact_inventory_position'[Stock Value EUR],\n\t\t\t\"Stock_Value_Change_EUR\", 'fact_inventory_position'[Stock Value Change EUR],\n\t\t\t\"Moving_Price_Local\", 'fact_inventory_position'[Moving Price Local],\n\t\t\t\"Moving_Price_Change__\", 'fact_inventory_position'[Moving Price Change %]\n\t\t)\n\n\tVAR __DS0PrimaryWindowed =\n\t\tTOPN(502, __DS0Core, [IsGrandTotalRowTotal], 0, 'dim_material'[material_group], 1)\n\nEVALUATE\n\t__DS0PrimaryWindowed\n\nORDER BY\n\t[IsGrandTotalRowTotal] DESC, 'dim_material'[material_group]\n",
+        "RowCount": 9
+      }
+    },
+    {
+      "name": "Execute Query",
+      "component": "AS",
+      "start": "2026-03-03T09:15:06.984Z",
+      "end": "2026-03-03T09:15:14.502Z",
+      "id": "00000000-0000-0000-0000-000000500048",
+      "parentId": "00000000-0000-0000-0000-000000500047"
+    },
+    {
+      "name": "Serialize Rowset",
+      "component": "AS",
+      "start": "2026-03-03T09:15:14.500Z",
+      "end": "2026-03-03T09:15:14.502Z",
+      "id": "00000000-0000-0000-0000-000000500049",
+      "parentId": "00000000-0000-0000-0000-000000500048"
+    },
+    {
+      "name": "Parse Query Result",
+      "start": "2026-03-03T09:15:14.504Z",
+      "end": "2026-03-03T09:15:14.506Z",
+      "id": "00000000-0000-0000-0000-000000500050",
+      "parentId": "00000000-0000-0000-0000-000000500042"
+    },
+    {
+      "name": "Render",
+      "start": "2026-03-03T09:15:14.722Z",
+      "end": "2026-03-03T09:15:15.132Z",
+      "id": "00000000-0000-0000-0000-000000500051",
+      "parentId": "a1f0c2d3e4b5a6970005-00000000000000000145"
+    },
+    {
+      "name": "Data View Transform",
+      "start": "2026-03-03T09:15:14.723Z",
+      "end": "2026-03-03T09:15:14.724Z",
+      "id": "00000000-0000-0000-0000-000000500052",
+      "parentId": "00000000-0000-0000-0000-000000500051"
+    },
+    {
+      "name": "Visual Update",
+      "start": "2026-03-03T09:15:14.724Z",
+      "end": "2026-03-03T09:15:15.132Z",
+      "id": "00000000-0000-0000-0000-000000500053",
+      "parentId": "00000000-0000-0000-0000-000000500051"
+    }
+  ],
+  "sessionId": "00000000-0000-0000-0000-000000000000"
+}

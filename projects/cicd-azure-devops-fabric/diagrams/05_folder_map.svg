@@ -1,0 +1,144 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1217" viewBox="0 0 1240 1217"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1217" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Folder map: every folder and file, and when a run uses it</text>
+<rect x="30" y="55" width="220" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="140.0" y="77.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Pull request</text>
+<text x="140.0" y="94.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">ci-validate.yml: PR 1 to PR 5</text>
+<rect x="270" y="55" width="220" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="380.0" y="77.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">BUILD stage</text>
+<text x="380.0" y="94.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">cd-release.yml: steps 1 to 4</text>
+<path d="M250,83 L268,83" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="510" y="55" width="220" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="77.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">DEV, then QA, then PROD</text>
+<text x="620.0" y="94.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">release-stage.yml: steps 5 to 13</text>
+<path d="M490,83 L508,83" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="750" y="55" width="220" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="860.0" y="77.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">In each workspace</text>
+<text x="860.0" y="94.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">pl_daily_load runs nb_hello_gold</text>
+<rect x="990" y="55" width="220" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1100.0" y="77.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Every Monday</text>
+<text x="1100.0" y="94.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">weekly-config-export.yml</text>
+<path d="M730,83 L748,83" fill="none" stroke="#455a64" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="46" y="150" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Folder / file</text>
+<text x="360" y="150" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">What it is</text>
+<text x="910" y="150" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">When it is used</text>
+<rect x="30" y="162" width="1180" height="103" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">fabric/</text>
+<text x="112.69999999999999" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the Fabric items, as the git-synced DEV workspace stores them (DEV IDs inside)</text>
+<line x1="38" y1="194" x2="1202" y2="194" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">nb_hello_gold.Notebook/</text>
+<text x="360" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">appends one release marker row per run to lh_gold</text>
+<text x="910" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PR 1-3, BUILD 1; published at step 11</text>
+<text x="46" y="231" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">pl_daily_load.DataPipeline/</text>
+<text x="360" y="231" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">reads meta.load_table, runs the notebook per table, counts markers</text>
+<text x="910" y="231" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PR 1-3, BUILD 1; published at step 11</text>
+<text x="46" y="252" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">pl_daily_load.DataPipeline/.schedules</text>
+<text x="360" y="252" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">daily at 02:00, committed switched off</text>
+<text x="910" y="252" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">git sync of DEV; step 11 per stage</text>
+<rect x="30" y="277" width="1180" height="166" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="299" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">deploy/</text>
+<text x="112.69999999999999" y="299" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the release scripts and the values per stage</text>
+<line x1="38" y1="309" x2="1202" y2="309" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="325" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">parameter.yml</text>
+<text x="360" y="325" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">find_replace: the QA and PROD value of each DEV value; the schedule pair</text>
+<text x="910" y="325" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PR 3-4, BUILD 1, step 11</text>
+<text x="46" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">environments.yml</text>
+<text x="360" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">target workspace and item exclusions per stage</text>
+<text x="910" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">steps 11 and 12</text>
+<text x="46" y="367" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">deploy.py</text>
+<text x="360" y="367" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">publishes the items with fabric-cicd, then removes orphans</text>
+<text x="910" y="367" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">step 11</text>
+<text x="46" y="388" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">post_deploy_check.py</text>
+<text x="360" y="388" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">every released item exists in the stage&#x27;s workspace (REST API)</text>
+<text x="910" y="388" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">step 12</text>
+<text x="46" y="409" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">fabric_release_config.py</text>
+<text x="360" y="409" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">reads the stage settings; builds the service principal credential</text>
+<text x="910" y="409" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">steps 11 and 12</text>
+<text x="46" y="430" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">schedule_rules.py</text>
+<text x="360" y="430" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">applies the schedule rules per stage; checks the pair Fabric checks</text>
+<text x="910" y="430" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PR 5, BUILD 1 (tests)</text>
+<rect x="30" y="455" width="1180" height="145" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="477" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">checks/</text>
+<text x="112.69999999999999" y="477" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the CI checks: standard library only, no secret needed</text>
+<line x1="38" y1="487" x2="1202" y2="487" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="503" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">check_item_definitions.py</text>
+<text x="360" y="503" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">.platform, notebook header and pipeline JSON parse; no shared logicalId</text>
+<text x="910" y="503" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PR 1, BUILD 1</text>
+<text x="46" y="524" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">check_item_names.py</text>
+<text x="360" y="524" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">nb_ / pl_ / sm_ prefix, lower-case snake case, displayName = folder</text>
+<text x="910" y="524" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PR 2</text>
+<text x="46" y="545" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">find_hardcoded_ids.py</text>
+<text x="360" y="545" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">every GUID in an item file is a find_value or a logicalId</text>
+<text x="910" y="545" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PR 3, BUILD 1</text>
+<text x="46" y="566" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">check_parameter_coverage.py</text>
+<text x="360" y="566" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">every entry has a DEV, QA and PROD value; no find_value twice</text>
+<text x="910" y="566" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PR 4, BUILD 1</text>
+<text x="46" y="587" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">fabric_repo.py</text>
+<text x="360" y="587" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">shared reader of the item folders and of parameter.yml</text>
+<text x="910" y="587" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PR 1-4, BUILD 1</text>
+<rect x="30" y="612" width="1180" height="124" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="634" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">pipelines/</text>
+<text x="137.0" y="634" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the Azure DevOps pipelines</text>
+<line x1="38" y1="644" x2="1202" y2="644" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="660" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">ci-validate.yml</text>
+<text x="360" y="660" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">pull-request validation, started by the branch policy of main</text>
+<text x="910" y="660" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PR 1-5</text>
+<text x="46" y="681" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">cd-release.yml</text>
+<text x="360" y="681" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">BUILD once, then DEV, QA, PROD with the same artifact</text>
+<text x="910" y="681" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">steps 1-4, then each stage</text>
+<text x="46" y="702" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">templates/release-stage.yml</text>
+<text x="360" y="702" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the steps every stage runs, as a deployment job</text>
+<text x="910" y="702" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">steps 5-13</text>
+<text x="46" y="723" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">weekly-config-export.yml</text>
+<text x="360" y="723" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">config rows to CSV files on the branch config-export</text>
+<text x="910" y="723" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">Mondays 04:00 UTC</text>
+<rect x="30" y="748" width="1180" height="166" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="770" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">sql/</text>
+<text x="88.4" y="770" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the database project of sqldb_meta and its release scripts</text>
+<line x1="38" y1="780" x2="1202" y2="780" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="796" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">sqldb_meta.sqlproj</text>
+<text x="360" y="796" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">dotnet build turns schema/ into sqldb_meta.dacpac</text>
+<text x="910" y="796" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">BUILD 2</text>
+<text x="46" y="817" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">schema/01_ to 03_*.sql</text>
+<text x="360" y="817" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">schema meta, meta.load_table, meta.column_map</text>
+<text x="910" y="817" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">BUILD 2; published at step 9</text>
+<text x="46" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">release/sqldb_meta.publish.xml</text>
+<text x="360" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">SqlPackage profile: never drops what the stage owns</text>
+<text x="910" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">steps 8 and 9</text>
+<text x="46" y="859" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">release/00_backup_config_rows.sql</text>
+<text x="360" y="859" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">copies each config table to meta_backup</text>
+<text x="910" y="859" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">step 7</text>
+<text x="46" y="880" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">release/10_config_rows_merge.sql</text>
+<text x="360" y="880" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">idempotent MERGE of the rows that travel</text>
+<text x="910" y="880" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">step 10</text>
+<text x="46" y="901" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">release/20_post_release_checks.sql</text>
+<text x="360" y="901" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">read-only checks of the config rows</text>
+<text x="910" y="901" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">step 13</text>
+<rect x="30" y="926" width="1180" height="82" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="948" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">tests/</text>
+<text x="104.6" y="948" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">pytest, pure Python (see 06_tests)</text>
+<line x1="38" y1="958" x2="1202" y2="958" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="974" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">conftest.py</text>
+<text x="360" y="974" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">loads each module under its own name; writes fake item folders</text>
+<text x="910" y="974" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PR 5, BUILD 1</text>
+<text x="46" y="995" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">test_cicd_*.py (6 modules)</text>
+<text x="360" y="995" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the checks, deploy.py, the post-deployment check, pipeline files, schedules</text>
+<text x="910" y="995" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">PR 5, BUILD 1</text>
+<rect x="30" y="1020" width="1180" height="103" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="46" y="1042" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#263238">documentation</text>
+<text x="161.3" y="1042" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">read by people, never by a run</text>
+<line x1="38" y1="1052" x2="1202" y2="1052" stroke="#90a4ae" stroke-width="1"/>
+<text x="46" y="1068" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">README.md</text>
+<text x="360" y="1068" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">this sample explained, diagram by diagram</text>
+<text x="910" y="1068" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<text x="46" y="1089" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">diagram.md</text>
+<text x="360" y="1089" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the release flow as a Mermaid chart</text>
+<text x="910" y="1089" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<text x="46" y="1110" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">diagrams/</text>
+<text x="360" y="1110" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">these pictures; source/diagrams.py draws them</text>
+<text x="910" y="1110" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<text x="30" y="1147" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Step numbers = the execution order of 02_pipeline_stages (BUILD 1 to 4, then 5 to 13 in each stage). PR 1 to PR 5 = the order of the</text>
+<text x="30" y="1165" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">pull-request checks in ci-validate.yml. Dashed arrow: the pipeline runs on its own, after a release. White = documentation, never used by a run.</text>
+<text x="30" y="1197" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1184" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1197" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="1184" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="283.29999999999995" y="1197" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

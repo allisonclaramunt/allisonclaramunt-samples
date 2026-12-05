@@ -1,0 +1,10 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/pagesMetadata/1.1.0/schema.json",
+  "pageOrder": [
+    "home",
+    "output_overview",
+    "scrap_analysis",
+    "plan_vs_actual"
+  ],
+  "activePageName": "home"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/bookmark/1.4.0/schema.json",
+  "displayName": "Current year",
+  "name": "bm_plan_current_year",
+  "options": {
+    "applyOnlyToTargetVisuals": false
+  },
+  "explorationState": {
+    "version": "1.3",
+    "activeSection": "plan_vs_actual",
+    "sections": {
+      "plan_vs_actual": {
+        "visualContainers": {}
+      }
+    }
+  }
+}

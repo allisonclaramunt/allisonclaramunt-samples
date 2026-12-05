@@ -1,0 +1,53 @@
+cycle_id,object_name,status,reason,logged_at,data_as_of,content_value
+run-001,gold.fact_workcentre_day,refreshed,,2026-11-05 20:11:30,2026-11-05 20:00:00,1003.25
+run-002,gold.fact_workcentre_day,refreshed,,2026-11-05 20:24:12,2026-11-05 20:12:30,1005.75
+run-003,gold.fact_workcentre_day,refreshed,,2026-11-05 20:36:27,2026-11-05 20:25:12,1009.75
+run-004,gold.fact_workcentre_day,refreshed,,2026-11-05 20:49:18,2026-11-05 20:37:27,1011.50
+run-005,gold.fact_workcentre_day,refreshed,,2026-11-05 21:13:18,2026-11-05 20:50:18,1013.50
+run-006,gold.fact_workcentre_day,refreshed,,2026-11-05 21:25:42,2026-11-05 21:14:18,1017.00
+run-007,gold.fact_workcentre_day,refreshed,,2026-11-05 21:38:18,2026-11-05 21:14:18,1017.00
+run-010,gold.fact_workcentre_day,refreshed,,2026-11-05 22:15:03,2026-11-05 22:03:18,1019.25
+run-011,gold.fact_workcentre_day,skipped,no Silver change,2026-11-05 22:17:18,2026-11-05 22:03:18,1019.25
+run-012,gold.fact_workcentre_day,skipped,no Silver change,2026-11-05 22:29:18,2026-11-05 22:03:18,1019.25
+run-013,gold.fact_workcentre_day,skipped,no Silver change,2026-11-05 22:41:18,2026-11-05 22:03:18,1019.25
+run-014,gold.fact_workcentre_day,skipped,no Silver change,2026-11-05 22:53:18,2026-11-05 22:03:18,1019.25
+run-015,gold.fact_workcentre_day,skipped,no Silver change,2026-11-05 23:05:18,2026-11-05 22:03:18,1019.25
+run-016,gold.fact_workcentre_day,skipped,no Silver change,2026-11-05 23:17:18,2026-11-05 22:03:18,1019.25
+run-017,gold.fact_workcentre_day,skipped,no Silver change,2026-11-05 23:29:18,2026-11-05 22:03:18,1019.25
+run-018,gold.fact_workcentre_day,skipped,no Silver change,2026-11-05 23:41:18,2026-11-05 22:03:18,1019.25
+run-019,gold.fact_workcentre_day,skipped,no Silver change,2026-11-05 23:53:18,2026-11-05 22:03:18,1019.25
+run-020,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 00:05:18,2026-11-05 22:03:18,1019.25
+run-021,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 00:17:18,2026-11-05 22:03:18,1019.25
+run-022,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 00:29:18,2026-11-05 22:03:18,1019.25
+run-023,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 00:41:18,2026-11-05 22:03:18,1019.25
+run-024,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 00:53:18,2026-11-05 22:03:18,1019.25
+run-025,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 01:05:18,2026-11-05 22:03:18,1019.25
+run-026,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 01:17:18,2026-11-05 22:03:18,1019.25
+run-027,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 01:29:18,2026-11-05 22:03:18,1019.25
+run-028,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 01:41:18,2026-11-05 22:03:18,1019.25
+run-029,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 01:53:18,2026-11-05 22:03:18,1019.25
+run-030,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 02:05:18,2026-11-05 22:03:18,1019.25
+run-031,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 02:17:18,2026-11-05 22:03:18,1019.25
+run-032,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 02:29:18,2026-11-05 22:03:18,1019.25
+run-033,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 02:41:18,2026-11-05 22:03:18,1019.25
+run-034,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 02:53:18,2026-11-05 22:03:18,1019.25
+run-035,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 03:05:18,2026-11-05 22:03:18,1019.25
+run-036,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 03:17:18,2026-11-05 22:03:18,1019.25
+run-037,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 03:29:18,2026-11-05 22:03:18,1019.25
+run-038,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 03:41:18,2026-11-05 22:03:18,1019.25
+run-039,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 03:53:18,2026-11-05 22:03:18,1019.25
+run-040,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 04:05:18,2026-11-05 22:03:18,1019.25
+run-041,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 04:17:18,2026-11-05 22:03:18,1019.25
+run-042,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 04:29:18,2026-11-05 22:03:18,1019.25
+run-043,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 04:41:18,2026-11-05 22:03:18,1019.25
+run-044,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 04:53:18,2026-11-05 22:03:18,1019.25
+run-045,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 05:05:18,2026-11-05 22:03:18,1019.25
+run-046,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 05:17:18,2026-11-05 22:03:18,1019.25
+run-047,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 05:29:18,2026-11-05 22:03:18,1019.25
+run-048,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 05:41:18,2026-11-05 22:03:18,1019.25
+run-049,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 05:53:18,2026-11-05 22:03:18,1019.25
+run-050,gold.fact_workcentre_day,skipped,no Silver change,2026-11-06 06:05:18,2026-11-05 22:03:18,1019.25
+run-051,gold.fact_workcentre_day,refreshed,,2026-11-06 06:27:24,2026-11-06 06:16:03,1024.75
+run-052,gold.fact_workcentre_day,refreshed,,2026-11-06 06:39:57,2026-11-06 06:28:24,1029.00
+run-053,gold.fact_workcentre_day,refreshed,,2026-11-06 06:52:57,2026-11-06 06:40:57,1032.00
+run-054,gold.fact_workcentre_day,refreshed,,2026-11-06 07:05:36,2026-11-06 06:53:57,1034.75

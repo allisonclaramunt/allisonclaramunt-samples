@@ -1,0 +1,9 @@
+# fabric-cicd find/replace for this project.
+# Same-workspace references use logicalIds and an all-zero workspace id, which git sync resolves.
+# The gold lakehouse is not an item of this project, so its id is a placeholder bound per environment here.
+find_replace:
+  - find_value: "00000000-0000-0000-0000-0000000040a1"   # lh_gold lakehouse id (placeholder)
+    replace_value:
+      DEV: "<lh_gold id in DEV>"
+      QA: "<lh_gold id in QA>"
+      PROD: "<lh_gold id in PROD>"

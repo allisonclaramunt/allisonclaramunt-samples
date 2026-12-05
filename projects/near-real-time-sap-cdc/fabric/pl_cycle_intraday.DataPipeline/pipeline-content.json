@@ -1,0 +1,912 @@
+{
+  "properties": {
+    "description": "Intraday production hours cycle, scheduled every 12 minutes: Bronze check, Silver gate, Gold gate, cycle health.",
+    "concurrency": 1,
+    "parameters": {
+      "load_group": {
+        "type": "string",
+        "defaultValue": "production_hours_intraday"
+      }
+    },
+    "activities": [
+      {
+        "name": "sp_cycle_started",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [],
+        "description": "Opens this run's row in meta.cycle_run. A run that stops early keeps it 'running', so the SLA reading still sees it.",
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[meta].[usp_cycle_started]",
+          "storedProcedureParameters": {
+            "cycle_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "load_group": {
+              "value": {
+                "value": "@pipeline().parameters.load_group",
+                "type": "Expression"
+              },
+              "type": "String"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "<connection-id>"
+        }
+      },
+      {
+        "name": "lkp_cycle_tables",
+        "type": "Lookup",
+        "dependsOn": [
+          {
+            "activity": "sp_cycle_started",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {
+              "value": "SELECT sap_table, silver_view, silver_version_consumed FROM meta.v_cycle_tables WHERE load_group = '@{pipeline().parameters.load_group}'",
+              "type": "Expression"
+            },
+            "queryTimeout": "00:05:00"
+          },
+          "datasetSettings": {
+            "type": "AzureSqlTable",
+            "typeProperties": {
+              "database": "sqldb_meta"
+            },
+            "externalReferences": {
+              "connection": "<connection-id>"
+            }
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "nb_read_bronze_versions",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "lkp_cycle_tables",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:10:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000003002",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "tables_json": {
+              "value": {
+                "value": "@string(activity('lkp_cycle_tables').output.value)",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "fe_silver_views",
+        "type": "ForEach",
+        "dependsOn": [
+          {
+            "activity": "nb_read_bronze_versions",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "typeProperties": {
+          "items": {
+            "value": "@json(activity('nb_read_bronze_versions').output.result.exitValue)",
+            "type": "Expression"
+          },
+          "isSequential": false,
+          "batchCount": 4,
+          "activities": [
+            {
+              "name": "if_bronze_changed",
+              "type": "IfCondition",
+              "dependsOn": [],
+              "description": "Silver gate: refresh the view only when its Bronze Delta version moved.",
+              "typeProperties": {
+                "expression": {
+                  "value": "@greater(item().bronze_version, item().silver_version_consumed)",
+                  "type": "Expression"
+                },
+                "ifTrueActivities": [
+                  {
+                    "name": "lkp_column_map",
+                    "type": "Lookup",
+                    "dependsOn": [],
+                    "policy": {
+                      "timeout": "0.00:05:00",
+                      "retry": 2,
+                      "retryIntervalInSeconds": 30,
+                      "secureOutput": false,
+                      "secureInput": false
+                    },
+                    "typeProperties": {
+                      "source": {
+                        "type": "AzureSqlSource",
+                        "sqlReaderQuery": {
+                          "value": "SELECT column_order, source_column, silver_column FROM meta.column_map WHERE sap_table = '@{item().sap_table}'",
+                          "type": "Expression"
+                        },
+                        "queryTimeout": "00:05:00"
+                      },
+                      "datasetSettings": {
+                        "type": "AzureSqlTable",
+                        "typeProperties": {
+                          "database": "sqldb_meta"
+                        },
+                        "externalReferences": {
+                          "connection": "<connection-id>"
+                        }
+                      },
+                      "firstRowOnly": false
+                    }
+                  },
+                  {
+                    "name": "nb_refresh_silver_view",
+                    "type": "TridentNotebook",
+                    "dependsOn": [
+                      {
+                        "activity": "lkp_column_map",
+                        "dependencyConditions": [
+                          "Succeeded"
+                        ]
+                      }
+                    ],
+                    "policy": {
+                      "timeout": "0.00:20:00",
+                      "retry": 0,
+                      "retryIntervalInSeconds": 30,
+                      "secureOutput": false,
+                      "secureInput": false
+                    },
+                    "typeProperties": {
+                      "notebookId": "00000000-0000-0000-0000-000000003003",
+                      "workspaceId": "00000000-0000-0000-0000-000000000000",
+                      "parameters": {
+                        "silver_view": {
+                          "value": {
+                            "value": "@concat('lh_silver.', item().silver_view)",
+                            "type": "Expression"
+                          },
+                          "type": "string"
+                        },
+                        "bronze_source": {
+                          "value": {
+                            "value": "@concat('lh_silver.mirror.', item().sap_table)",
+                            "type": "Expression"
+                          },
+                          "type": "string"
+                        },
+                        "column_map_json": {
+                          "value": {
+                            "value": "@string(activity('lkp_column_map').output.value)",
+                            "type": "Expression"
+                          },
+                          "type": "string"
+                        }
+                      }
+                    }
+                  },
+                  {
+                    "name": "sp_mark_silver_refreshed",
+                    "type": "SqlServerStoredProcedure",
+                    "dependsOn": [
+                      {
+                        "activity": "nb_refresh_silver_view",
+                        "dependencyConditions": [
+                          "Succeeded"
+                        ]
+                      }
+                    ],
+                    "policy": {
+                      "timeout": "0.00:05:00",
+                      "retry": 2,
+                      "retryIntervalInSeconds": 30,
+                      "secureOutput": false,
+                      "secureInput": false
+                    },
+                    "typeProperties": {
+                      "storedProcedureName": "[meta].[usp_mark_silver_refreshed]",
+                      "storedProcedureParameters": {
+                        "cycle_id": {
+                          "value": {
+                            "value": "@pipeline().RunId",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "load_group": {
+                          "value": {
+                            "value": "@pipeline().parameters.load_group",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "sap_table": {
+                          "value": {
+                            "value": "@item().sap_table",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "bronze_version": {
+                          "value": {
+                            "value": "@item().bronze_version",
+                            "type": "Expression"
+                          },
+                          "type": "Int64"
+                        }
+                      }
+                    },
+                    "externalReferences": {
+                      "connection": "<connection-id>"
+                    }
+                  },
+                  {
+                    "name": "sp_log_silver_failed",
+                    "type": "SqlServerStoredProcedure",
+                    "dependsOn": [
+                      {
+                        "activity": "nb_refresh_silver_view",
+                        "dependencyConditions": [
+                          "Failed"
+                        ]
+                      }
+                    ],
+                    "policy": {
+                      "timeout": "0.00:05:00",
+                      "retry": 2,
+                      "retryIntervalInSeconds": 30,
+                      "secureOutput": false,
+                      "secureInput": false
+                    },
+                    "typeProperties": {
+                      "storedProcedureName": "[meta].[usp_log_run]",
+                      "storedProcedureParameters": {
+                        "cycle_id": {
+                          "value": {
+                            "value": "@pipeline().RunId",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "load_group": {
+                          "value": {
+                            "value": "@pipeline().parameters.load_group",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "object_name": {
+                          "value": {
+                            "value": "@item().silver_view",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "status": {
+                          "value": {
+                            "value": "failed",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "reason": {
+                          "value": {
+                            "value": "@activity('nb_refresh_silver_view').error.message",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "source_marker": {
+                          "value": {
+                            "value": "@string(item().bronze_version)",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        }
+                      }
+                    },
+                    "externalReferences": {
+                      "connection": "<connection-id>"
+                    }
+                  }
+                ],
+                "ifFalseActivities": [
+                  {
+                    "name": "sp_log_silver_skipped",
+                    "type": "SqlServerStoredProcedure",
+                    "dependsOn": [],
+                    "policy": {
+                      "timeout": "0.00:05:00",
+                      "retry": 2,
+                      "retryIntervalInSeconds": 30,
+                      "secureOutput": false,
+                      "secureInput": false
+                    },
+                    "typeProperties": {
+                      "storedProcedureName": "[meta].[usp_log_run]",
+                      "storedProcedureParameters": {
+                        "cycle_id": {
+                          "value": {
+                            "value": "@pipeline().RunId",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "load_group": {
+                          "value": {
+                            "value": "@pipeline().parameters.load_group",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "object_name": {
+                          "value": {
+                            "value": "@item().silver_view",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "status": {
+                          "value": {
+                            "value": "@if(equals(item().bronze_version, -1), 'failed', 'skipped')",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "reason": {
+                          "value": {
+                            "value": "@if(equals(item().bronze_version, -1), 'Bronze Delta log unreadable', 'no Bronze change')",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        },
+                        "source_marker": {
+                          "value": {
+                            "value": "@string(item().bronze_version)",
+                            "type": "Expression"
+                          },
+                          "type": "String"
+                        }
+                      }
+                    },
+                    "externalReferences": {
+                      "connection": "<connection-id>"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "lkp_gold_gate",
+        "type": "Lookup",
+        "dependsOn": [
+          {
+            "activity": "fe_silver_views",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {
+              "value": "SELECT source_marker, last_marker, input_changed FROM meta.v_gold_gate WHERE load_group = '@{pipeline().parameters.load_group}'",
+              "type": "Expression"
+            },
+            "queryTimeout": "00:05:00"
+          },
+          "datasetSettings": {
+            "type": "AzureSqlTable",
+            "typeProperties": {
+              "database": "sqldb_meta"
+            },
+            "externalReferences": {
+              "connection": "<connection-id>"
+            }
+          },
+          "firstRowOnly": true
+        }
+      },
+      {
+        "name": "if_silver_changed",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "lkp_gold_gate",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "description": "Gold gate: rebuild Gold only when a Silver view changed since the last Gold refresh.",
+        "typeProperties": {
+          "expression": {
+            "value": "@equals(activity('lkp_gold_gate').output.firstRow.input_changed, 1)",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "nb_refresh_gold_workcentre",
+              "type": "TridentNotebook",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.00:30:00",
+                "retry": 0,
+                "retryIntervalInSeconds": 30,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "notebookId": "00000000-0000-0000-0000-000000003004",
+                "workspaceId": "00000000-0000-0000-0000-000000000000",
+                "parameters": {
+                  "cycle_id": {
+                    "value": {
+                      "value": "@pipeline().RunId",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "source_marker": {
+                    "value": {
+                      "value": "@activity('lkp_gold_gate').output.firstRow.source_marker",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  },
+                  "last_marker": {
+                    "value": {
+                      "value": "@activity('lkp_gold_gate').output.firstRow.last_marker",
+                      "type": "Expression"
+                    },
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            {
+              "name": "sp_log_gold",
+              "type": "SqlServerStoredProcedure",
+              "dependsOn": [
+                {
+                  "activity": "nb_refresh_gold_workcentre",
+                  "dependencyConditions": [
+                    "Succeeded"
+                  ]
+                }
+              ],
+              "policy": {
+                "timeout": "0.00:05:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 30,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "storedProcedureName": "[meta].[usp_log_gold_run]",
+                "storedProcedureParameters": {
+                  "cycle_id": {
+                    "value": {
+                      "value": "@pipeline().RunId",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "load_group": {
+                    "value": {
+                      "value": "@pipeline().parameters.load_group",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "object_name": {
+                    "value": {
+                      "value": "gold.fact_workcentre_day",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "status": {
+                    "value": {
+                      "value": "@json(activity('nb_refresh_gold_workcentre').output.result.exitValue).status",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "reason": {
+                    "value": {
+                      "value": "@json(activity('nb_refresh_gold_workcentre').output.result.exitValue).reason",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "source_marker": {
+                    "value": {
+                      "value": "@json(activity('nb_refresh_gold_workcentre').output.result.exitValue).source_marker",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "content_value": {
+                    "value": {
+                      "value": "@json(activity('nb_refresh_gold_workcentre').output.result.exitValue).content_value",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  }
+                }
+              },
+              "externalReferences": {
+                "connection": "<connection-id>"
+              }
+            },
+            {
+              "name": "sp_log_gold_failed",
+              "type": "SqlServerStoredProcedure",
+              "dependsOn": [
+                {
+                  "activity": "nb_refresh_gold_workcentre",
+                  "dependencyConditions": [
+                    "Failed"
+                  ]
+                }
+              ],
+              "policy": {
+                "timeout": "0.00:05:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 30,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "storedProcedureName": "[meta].[usp_log_run]",
+                "storedProcedureParameters": {
+                  "cycle_id": {
+                    "value": {
+                      "value": "@pipeline().RunId",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "load_group": {
+                    "value": {
+                      "value": "@pipeline().parameters.load_group",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "object_name": {
+                    "value": {
+                      "value": "gold.fact_workcentre_day",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "status": {
+                    "value": {
+                      "value": "failed",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "reason": {
+                    "value": {
+                      "value": "@activity('nb_refresh_gold_workcentre').error.message",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "source_marker": {
+                    "value": {
+                      "value": "@activity('lkp_gold_gate').output.firstRow.source_marker",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  }
+                }
+              },
+              "externalReferences": {
+                "connection": "<connection-id>"
+              }
+            }
+          ],
+          "ifFalseActivities": [
+            {
+              "name": "sp_log_gold_skipped",
+              "type": "SqlServerStoredProcedure",
+              "dependsOn": [],
+              "policy": {
+                "timeout": "0.00:05:00",
+                "retry": 2,
+                "retryIntervalInSeconds": 30,
+                "secureOutput": false,
+                "secureInput": false
+              },
+              "typeProperties": {
+                "storedProcedureName": "[meta].[usp_log_gold_run]",
+                "storedProcedureParameters": {
+                  "cycle_id": {
+                    "value": {
+                      "value": "@pipeline().RunId",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "load_group": {
+                    "value": {
+                      "value": "@pipeline().parameters.load_group",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "object_name": {
+                    "value": {
+                      "value": "gold.fact_workcentre_day",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "status": {
+                    "value": {
+                      "value": "skipped",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "reason": {
+                    "value": {
+                      "value": "no Silver change",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "source_marker": {
+                    "value": {
+                      "value": "@activity('lkp_gold_gate').output.firstRow.source_marker",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  },
+                  "content_value": {
+                    "value": {
+                      "value": "",
+                      "type": "Expression"
+                    },
+                    "type": "String"
+                  }
+                }
+              },
+              "externalReferences": {
+                "connection": "<connection-id>"
+              }
+            }
+          ]
+        }
+      },
+      {
+        "name": "lkp_cycle_log",
+        "type": "Lookup",
+        "dependsOn": [
+          {
+            "activity": "if_silver_changed",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "source": {
+            "type": "AzureSqlSource",
+            "sqlReaderQuery": {
+              "value": "SELECT cycle_id, object_name, status, reason, CONVERT(VARCHAR(19), logged_at, 120) AS logged_at FROM meta.run_log WHERE cycle_id = '@{pipeline().RunId}'",
+              "type": "Expression"
+            },
+            "queryTimeout": "00:05:00"
+          },
+          "datasetSettings": {
+            "type": "AzureSqlTable",
+            "typeProperties": {
+              "database": "sqldb_meta"
+            },
+            "externalReferences": {
+              "connection": "<connection-id>"
+            }
+          },
+          "firstRowOnly": false
+        }
+      },
+      {
+        "name": "nb_check_cycle_health",
+        "type": "TridentNotebook",
+        "dependsOn": [
+          {
+            "activity": "lkp_cycle_log",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 0,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000003005",
+          "workspaceId": "00000000-0000-0000-0000-000000000000",
+          "parameters": {
+            "cycle_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "expected_json": {
+              "value": {
+                "value": "@string(activity('lkp_cycle_tables').output.value)",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "cycle_log_json": {
+              "value": {
+                "value": "@string(activity('lkp_cycle_log').output.value)",
+                "type": "Expression"
+              },
+              "type": "string"
+            },
+            "gold_object": {
+              "value": {
+                "value": "gold.fact_workcentre_day",
+                "type": "Expression"
+              },
+              "type": "string"
+            }
+          }
+        }
+      },
+      {
+        "name": "sp_cycle_ended",
+        "type": "SqlServerStoredProcedure",
+        "dependsOn": [
+          {
+            "activity": "nb_check_cycle_health",
+            "dependencyConditions": [
+              "Succeeded"
+            ]
+          }
+        ],
+        "description": "Closes this run's row in meta.cycle_run with the health verdict and its message.",
+        "policy": {
+          "timeout": "0.00:05:00",
+          "retry": 2,
+          "retryIntervalInSeconds": 30,
+          "secureOutput": false,
+          "secureInput": false
+        },
+        "typeProperties": {
+          "storedProcedureName": "[meta].[usp_cycle_ended]",
+          "storedProcedureParameters": {
+            "cycle_id": {
+              "value": {
+                "value": "@pipeline().RunId",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "status": {
+              "value": {
+                "value": "@if(json(activity('nb_check_cycle_health').output.result.exitValue).healthy, 'succeeded', 'failed')",
+                "type": "Expression"
+              },
+              "type": "String"
+            },
+            "message": {
+              "value": {
+                "value": "@json(activity('nb_check_cycle_health').output.result.exitValue).message",
+                "type": "Expression"
+              },
+              "type": "String"
+            }
+          }
+        },
+        "externalReferences": {
+          "connection": "<connection-id>"
+        }
+      },
+      {
+        "name": "if_cycle_unhealthy",
+        "type": "IfCondition",
+        "dependsOn": [
+          {
+            "activity": "sp_cycle_ended",
+            "dependencyConditions": [
+              "Completed"
+            ]
+          }
+        ],
+        "description": "The single gate that closes the run: red when any expected object failed or never reported.",
+        "typeProperties": {
+          "expression": {
+            "value": "@not(json(activity('nb_check_cycle_health').output.result.exitValue).healthy)",
+            "type": "Expression"
+          },
+          "ifTrueActivities": [
+            {
+              "name": "fail_cycle_unhealthy",
+              "type": "Fail",
+              "dependsOn": [],
+              "typeProperties": {
+                "message": {
+                  "value": "@json(activity('nb_check_cycle_health').output.result.exitValue).message",
+                  "type": "Expression"
+                },
+                "errorCode": "CYCLE_HEALTH"
+              }
+            }
+          ],
+          "ifFalseActivities": []
+        }
+      }
+    ]
+  }
+}

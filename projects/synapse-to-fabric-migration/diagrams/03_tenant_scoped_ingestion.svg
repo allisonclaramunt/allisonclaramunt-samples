@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="960" viewBox="0 0 1240 960"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="960" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">03 - Multi-tenant Graph ingestion, scoped to one tenant per run</text>
+<rect x="30" y="60" width="730" height="650" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="80.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">pl_ingest_graph (daily)</text>
+<rect x="45" y="190" width="700" height="505" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="245" y="210.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">For each tenant, 4 in parallel: nb_ingest_graph, one tenant per run</text>
+<rect x="60" y="100" width="330" height="62" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="225.0" y="126.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">1. Lookup active tenants</text>
+<text x="225.0" y="143.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">meta.graph_tenant: contoso, fabrikam</text>
+<rect x="60" y="235" width="330" height="62" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="225.0" y="261.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">2. Get the app token</text>
+<text x="225.0" y="278.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">app key from the tenant&#x27;s Key Vault secret</text>
+<rect x="60" y="330" width="330" height="62" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="225.0" y="356.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">3. Read every page</text>
+<text x="225.0" y="373.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">follow @odata.nextLink to the last page</text>
+<rect x="60" y="425" width="330" height="62" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="225.0" y="451.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">4. Flatten and stamp</text>
+<text x="225.0" y="468.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">JSON to text columns, tenant_id on each row</text>
+<polygon points="225.0,518.0 350.0,560 225.0,602.0 100.0,560" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="225.0" y="555.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">5. Only this</text>
+<text x="225.0" y="571.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">tenant&#x27;s rows?</text>
+<rect x="470" y="529" width="260" height="62" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="600.0" y="555.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8e1b1b">Stop before the write</text>
+<text x="600.0" y="572.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">the run fails, Bronze is untouched</text>
+<rect x="60" y="625" width="330" height="62" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="225.0" y="651.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">6. Replace this tenant&#x27;s rows</text>
+<text x="225.0" y="668.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">replaceWhere tenant_id = &#x27;&lt;tenant&gt;&#x27;</text>
+<path d="M840,102 A165.0,10 0 0,1 1170,102 L1170,162 A165.0,10 0 0,1 840,162 Z" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<path d="M840,102 A165.0,10 0 0,0 1170,102" fill="none" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1005.0" y="131.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">sqldb_meta</text>
+<text x="1005.0" y="148.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">meta.graph_tenant (one row per tenant)</text>
+<rect x="840" y="235" width="330" height="62" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1005.0" y="261.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Key Vault</text>
+<text x="1005.0" y="278.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">one app key secret per tenant</text>
+<rect x="840" y="330" width="330" height="62" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1005.0" y="356.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Microsoft Graph</text>
+<text x="1005.0" y="373.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">/v1.0/users of Contoso or Fabrikam</text>
+<path d="M840,620 A165.0,10 0 0,1 1170,620 L1170,684 A165.0,10 0 0,1 840,684 Z" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<path d="M840,620 A165.0,10 0 0,0 1170,620" fill="none" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="1005.0" y="651.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8a3c00">lh_bronze.graph_users</text>
+<text x="1005.0" y="668.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8a3c00">all tenants, partitioned by tenant_id</text>
+<rect x="800" y="745" width="410" height="62" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1005.0" y="771.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">7. Read through dbo.v_graph_users</text>
+<text x="1005.0" y="788.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">or tenant_scope.py: granted tenants only</text>
+<rect x="800" y="845" width="410" height="62" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1005.0" y="871.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8e1b1b">Another tenant asked for</text>
+<text x="1005.0" y="888.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">no rows from the view, CrossTenantError in Python</text>
+<path d="M840,132 L392,131" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="559.7" y="113" width="80.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="600" y="125.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">active rows</text>
+<path d="M225.0,162 L225.0,233" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M840,266 L392,266" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="572.9" y="248" width="54.199999999999996" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="600" y="260.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">app key</text>
+<path d="M225.0,297 L225.0,328" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M840,361 L392,361" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="563.0" y="343" width="74.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="600" y="355.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">JSON pages</text>
+<path d="M225.0,392 L225.0,423" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M225.0,487 L225.0,516" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M350.0,560 L468,560" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="434.4" y="542" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="445" y="554.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">no</text>
+<path d="M225.0,602 L225.0,623" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="231.0" y="598" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="235.0" y="610.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<path d="M390,656 L838,656" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="559.7" y="638" width="80.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="600" y="650.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">Delta write</text>
+<path d="M1005,694 L1005,743" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M1005,807 L1005,843" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1011" y="810" width="87.19999999999999" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1015" y="822.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">other tenant</text>
+<text x="30" y="742.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Numbers = execution order of one tenant&#x27;s run.</text>
+<text x="30" y="762.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Every run holds one tenant&#x27;s token,</text>
+<text x="30" y="782.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">rows and write; readers see only the</text>
+<text x="30" y="802.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">tenants granted to them.</text>
+<text x="30" y="940" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="927" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="940" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="927" width="16" height="16" rx="3" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="283.29999999999995" y="940" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Changes on every run</text>
+<rect x="421.29999999999995" y="927" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="443.29999999999995" y="940" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="600.1999999999999" y="927" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="622.1999999999999" y="940" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="709.8" y="927" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="731.8" y="940" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<polygon points="846.3,926 855.3,935 846.3,944 837.3,935" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="860.3" y="940" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Decision (yes / no)</text></svg>

@@ -1,0 +1,35 @@
+{
+  "properties": {
+    "parameters": {
+      "source_system": { "type": "string", "defaultValue": "SYS_B" }
+    },
+    "activities": [
+      {
+        "name": "run_nb_load_silver_sales",
+        "type": "TridentNotebook",
+        "dependsOn": [],
+        "policy": { "timeout": "0.02:00:00", "retry": 0 },
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000022002",
+          "workspaceId": "00000000-0000-0000-0000-0000000022a1",
+          "parameters": {
+            "source_system": { "value": { "value": "@pipeline().parameters.source_system", "type": "Expression" }, "type": "string" }
+          }
+        }
+      },
+      {
+        "name": "run_nb_transform_profitability",
+        "type": "TridentNotebook",
+        "dependsOn": [ { "activity": "run_nb_load_silver_sales", "dependencyConditions": [ "Succeeded" ] } ],
+        "policy": { "timeout": "0.02:00:00", "retry": 0 },
+        "typeProperties": {
+          "notebookId": "00000000-0000-0000-0000-000000022001",
+          "workspaceId": "00000000-0000-0000-0000-0000000022a1",
+          "parameters": {
+            "source_system": { "value": { "value": "@pipeline().parameters.source_system", "type": "Expression" }, "type": "string" }
+          }
+        }
+      }
+    ]
+  }
+}

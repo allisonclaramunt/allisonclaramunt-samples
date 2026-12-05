@@ -6,11 +6,11 @@ Every sample's diagrams are drawn in plain Python as SVG files, with `svgkit.py`
 |---|---|
 | `svgkit.py` | Boxes, databases, decisions, frames, arrows, tables and a legend |
 | `render_png.py` | PNG previews with Microsoft Edge (headless), written to the temp folder `diagram_previews` |
-| `samples/<name>/diagrams/source/diagrams.py` | The script that draws that sample's diagrams |
+| `projects/<name>/diagrams/source/diagrams.py` | The script that draws that sample's diagrams |
 
 ```
-python samples/<name>/diagrams/source/diagrams.py     # writes samples/<name>/diagrams/*.svg
-python tools/diagrams/render_png.py samples/<name>/diagrams/*.svg
+python projects/<name>/diagrams/source/diagrams.py     # writes projects/<name>/diagrams/*.svg
+python tools/diagrams/render_png.py projects/<name>/diagrams/*.svg
 ```
 
 ## Colours (the same in every diagram)

@@ -1,0 +1,11 @@
+{
+  "key_columns": ["source_system", "document_number_BELNR", "item_POSNR", "currency_type_PALEDGER"],
+  "group_columns": ["source_system", "fiscal_year", "currency_type_PALEDGER"],
+  "fixed_systems": ["SYS_B"],
+  "fixed_kpi": "material_costs",
+  "raw_kpi": "raw_material_costs",
+  "margin_columns": ["material_margin", "net_contribution", "gross_margin"],
+  "open_year": 2026,
+  "row_tolerance": 0.005,
+  "total_tolerance": 0.05
+}

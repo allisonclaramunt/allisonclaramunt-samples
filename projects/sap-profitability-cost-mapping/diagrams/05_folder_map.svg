@@ -1,0 +1,89 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="620" viewBox="0 0 1240 620"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="620" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Folder map: every folder and file, and when it is used</text>
+<rect x="40" y="60" width="360" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Folder / file</text>
+<rect x="400" y="60" width="560" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">What it holds</text>
+<rect x="960" y="60" width="240" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Used</text>
+<rect x="40" y="93" width="360" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">fabric/nb_transform_profitability</text>
+<rect x="400" y="93" width="560" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the shared transformation: field lookup by SAP code,</text>
+<text x="408" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the three rules, KPIs, margins</text>
+<rect x="960" y="93" width="240" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">step 4a of every run</text>
+<rect x="40" y="143" width="360" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">fabric/nb_reconcile_snapshots</text>
+<rect x="400" y="143" width="560" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">snapshots, before vs after, planted-fault self-test;</text>
+<text x="408" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">plain Python, also used on a laptop</text>
+<rect x="960" y="143" width="240" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">steps 3 and 5</text>
+<rect x="40" y="193" width="360" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">fabric/pl_refresh_profitability</text>
+<rect x="400" y="193" width="560" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the pipeline: six activities</text>
+<rect x="960" y="193" width="240" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="211" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">every run</text>
+<rect x="40" y="226" width="360" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="244" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sql/01 to 03</text>
+<rect x="400" y="226" width="560" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="244" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">control tables meta.load_table, meta.column_map, meta.kpi_field,</text>
+<text x="408" y="261" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">seed rows and the coverage view</text>
+<rect x="960" y="226" width="240" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="244" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">once, then a row per change</text>
+<rect x="40" y="276" width="360" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sql/04_gold_checks.sql</text>
+<rect x="400" y="276" width="560" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">totals, schema and row formulas on the SQL endpoint,</text>
+<text x="408" y="311" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">for real volumes</text>
+<rect x="960" y="276" width="240" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">before and after a fix</text>
+<rect x="40" y="326" width="360" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="344" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">data/ce1oc01_sys_a.csv, ce1oc02_sys_b.csv</text>
+<rect x="400" y="326" width="560" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="344" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">fake CO-PA line items of both SAP systems</text>
+<rect x="960" y="326" width="240" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="344" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">tests</text>
+<rect x="40" y="359" width="360" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="377" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">data/column_map_before / after_rename.csv</text>
+<rect x="400" y="359" width="560" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="377" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the control rows before and after the regeneration</text>
+<rect x="960" y="359" width="240" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="377" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">tests</text>
+<rect x="40" y="392" width="360" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="410" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">data/kpi_field.csv, reconcile_rule.json</text>
+<rect x="400" y="392" width="560" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="410" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the KPI control rows and the reconciliation rule</text>
+<rect x="960" y="392" width="240" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="410" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">tests, checks, pipeline</text>
+<rect x="40" y="425" width="360" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="443" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">data/snapshots/before, after</text>
+<rect x="400" y="425" width="560" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="443" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the Gold fact before and after the fix</text>
+<rect x="960" y="425" width="240" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="443" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">checks, tests</text>
+<rect x="40" y="458" width="360" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="476" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">legacy/old_name_based.py</text>
+<rect x="400" y="458" width="560" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="476" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the calculation before the fix, to reproduce the fault</text>
+<rect x="960" y="458" width="240" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="476" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">tests, make_snapshots</text>
+<rect x="40" y="491" width="360" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="509" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">checks/compare_snapshots.py</text>
+<rect x="400" y="491" width="560" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="509" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the reconciliation from the command line</text>
+<rect x="960" y="491" width="240" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="509" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">by hand</text>
+<rect x="40" y="524" width="360" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="542" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">checks/make_snapshots.py</text>
+<rect x="400" y="524" width="560" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="542" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">builds data/snapshots on local Spark</text>
+<rect x="960" y="524" width="240" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="542" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">by hand</text>
+<rect x="40" y="557" width="360" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="575" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">tests/</text>
+<rect x="400" y="557" width="560" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="408" y="575" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">four pytest modules (see 06_tests)</text>
+<rect x="960" y="557" width="240" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="968" y="575" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">every change</text></svg>

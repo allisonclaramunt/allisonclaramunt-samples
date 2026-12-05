@@ -1,0 +1,30 @@
+/// One row per unit of measure (T006.MSEHI).
+table dim_unit_of_measure
+
+	column unit_key
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: unit_key
+
+	/// Unit code, for example ST (pieces) or M (metres).
+	column unit_code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: unit_code
+
+	column unit_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: unit_name
+
+	partition dim_unit_of_measure = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(GoldSqlEndpoint, GoldDatabase),
+				    Data = Source{[Schema="gold", Item="dim_unit_of_measure"]}[Data]
+				in
+				    Data
+

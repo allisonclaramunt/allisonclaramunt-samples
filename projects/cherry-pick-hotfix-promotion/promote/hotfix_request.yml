@@ -1,0 +1,15 @@
+# Hotfix request: what goes to the next stage, and what the hotfix may touch.
+#
+# Read by promote/build_promote_branch.py. The flags of the script (--commits, --allow, ...) override it,
+# which is how the Azure DevOps pipeline passes the commits typed in when the run is started.
+#
+# change:        short name, used in the branch name promote/<change>-to-<target branch>
+# source_branch: the development branch the commits come from
+# commits:       the hotfix commits, any order (the script orders them as on the source branch)
+# allowed_paths: the only folders (ending in /) or file patterns the commits may touch.
+#                A commit that touches anything else is refused before any branch is created.
+
+change: fix-material-cost
+source_branch: dev
+commits: ["<commit-id>"]
+allowed_paths: ["fabric/process/nb_transform_profitability.Notebook/"]

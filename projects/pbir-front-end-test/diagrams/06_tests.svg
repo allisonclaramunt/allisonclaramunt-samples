@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="902" viewBox="0 0 1240 902"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="902" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Tests: each module, what it proves and the fake data it uses</text>
+<text x="30" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">Fake data it uses</text>
+<text x="400" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">Test module</text>
+<text x="690" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">What it proves</text>
+<rect x="30" y="90" width="330" height="109.5" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="121.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">sm_plant_output (TMDL)</text>
+<text x="46" y="139.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="139.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the 5 table files</text>
+<text x="46" y="156.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="156.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">one inline table file</text>
+<text x="58" y="174.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">with quoted names</text>
+<rect x="400" y="90" width="250" height="109.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="138.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_fe_model_reader.py</text>
+<text x="525.0" y="155.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">tmdl_model.py</text>
+<rect x="690" y="90" width="520" height="109.5" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="113.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">The model is read right</text>
+<text x="706" y="130.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="130.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">5 tables; columns and measures kept apart</text>
+<text x="706" y="148.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="148.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">Calendar: Year -&gt; year, Month -&gt; month_name, Week -&gt; iso_week</text>
+<text x="706" y="165.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="165.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a level&#x27;s column line is not a table column</text>
+<text x="706" y="183.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="183.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">&#x27;Scrap %&#x27; and &#x27;Plant&#x27;&#x27;s name&#x27; lose their quotes</text>
+<path d="M360,144.75 L398,144.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,144.75 L688,144.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="217.5" width="330" height="127.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="258.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">rep_plant_output (PBIR)</text>
+<text x="46" y="275.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="275.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the clean report</text>
+<text x="46" y="293.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="293.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the defects copy</text>
+<text x="46" y="310.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="310.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">an alias-only reference</text>
+<rect x="400" y="217.5" width="250" height="127.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="275.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_fe_report_reader.py</text>
+<text x="525.0" y="292.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">pbir_report.py</text>
+<rect x="690" y="217.5" width="520" height="127.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="240.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">The report is read right</text>
+<text x="706" y="258.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="258.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">tabs in pageOrder; visuals per page 5 / 7 / 5 / 7</text>
+<text x="706" y="275.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="275.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the model found through byPath, from both reports</text>
+<text x="706" y="293.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="293.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">page and bookmark button links; a text box has none</text>
+<text x="706" y="310.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="310.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">fields from projections, filters and saved levels</text>
+<text x="706" y="328.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="328.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a reference through a query alias is not a model field</text>
+<path d="M360,281.0 L398,281.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,281.0 L688,281.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="362.5" width="330" height="144.5" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="411.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">defects copy + writable copy</text>
+<text x="46" y="429.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="429.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">9 planted defects</text>
+<text x="46" y="446.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="446.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a copy of the clean report</text>
+<text x="58" y="464.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">changed by one test each</text>
+<rect x="400" y="362.5" width="250" height="144.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="428.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_fe_checks.py</text>
+<text x="525.0" y="445.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">front_end_test.py</text>
+<rect x="690" y="362.5" width="520" height="144.5" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="385.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Each check finds its defect, and only it</text>
+<text x="706" y="403.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="403.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">clean report: no findings</text>
+<text x="706" y="420.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="420.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">defects copy: exactly the 9 (check, page, visual) planted</text>
+<text x="706" y="438.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="438.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">messages name the kind, the field and the target</text>
+<text x="706" y="455.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="455.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">a row added on top shifts the saved level: found</text>
+<text x="706" y="473.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="473.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">more saved levels than rows; no saved state passes</text>
+<text x="706" y="490.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="490.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">bookmarks.json vs files; tabs vs folders; hidden empty page OK</text>
+<path d="M360,434.75 L398,434.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,434.75 L688,434.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="525.0" width="330" height="109.5" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="565.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">clean report</text>
+<text x="46" y="583.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="583.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">3 slicer pages: 3, 2, 4</text>
+<text x="46" y="600.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="600.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">3 matrices, 8 buttons</text>
+<rect x="400" y="525.0" width="250" height="109.5" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="573.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_fe_test_plan.py</text>
+<text x="525.0" y="590.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">front_end_test.py</text>
+<rect x="690" y="525.0" width="520" height="109.5" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="548.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">The test plan is complete</text>
+<text x="706" y="565.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="565.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">4 tabs, 8 buttons, 5 matrix levels</text>
+<text x="706" y="583.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="583.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">per page: n alone, n several, n(n-1)/2 pairs,</text>
+<text x="718" y="600.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">all together when n &gt;= 3: 9 + 9 + 10 + 2</text>
+<text x="706" y="618.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="618.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">20 distinct fields; CSV with 47 rows and a result column</text>
+<path d="M360,579.75 L398,579.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,579.75 L688,579.75" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="652.5" width="330" height="92.0" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="44" y="684.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">both reports</text>
+<text x="46" y="701.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">•</text>
+<text x="58" y="701.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">an empty folder</text>
+<text x="58" y="719.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">as a missing model</text>
+<rect x="400" y="652.5" width="250" height="92.0" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="525.0" y="692.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">test_fe_cli.py</text>
+<text x="525.0" y="709.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">front_end_test.py</text>
+<rect x="690" y="652.5" width="520" height="92.0" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="704" y="675.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">The command line</text>
+<text x="706" y="693.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="693.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">clean: exit 0, &quot;Findings: 0&quot;, total 47</text>
+<text x="706" y="710.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="710.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">defects: exit 1, every finding names page and visual</text>
+<text x="706" y="728.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">•</text>
+<text x="718" y="728.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">no model: exit 2; --model and --plan work</text>
+<path d="M360,698.5 L398,698.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M650,698.5 L688,698.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="766.5" width="1180" height="56" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="620.0" y="788.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Run from the repository root (Python 3.8 venv; pytest only, no Spark)</text>
+<text x="620.0" y="806.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">.venv\Scripts\python -m pytest projects/pbir-front-end-test/tests</text>
+<text x="30" y="850" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Arrows: the fake data feeds the module; the module proves the results on the right. Nothing is opened in a report editor by the tests.</text>
+<text x="30" y="882" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="869" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="882" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="869" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="283.29999999999995" y="882" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="440.19999999999993" y="869" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="462.19999999999993" y="882" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<rect x="568.6999999999999" y="869" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="590.6999999999999" y="882" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

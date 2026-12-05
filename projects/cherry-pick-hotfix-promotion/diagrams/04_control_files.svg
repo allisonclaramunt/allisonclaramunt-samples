@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="641" viewBox="0 0 1240 641"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="641" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">The files that steer a promotion, field by field</text>
+<rect x="100.0" y="60" width="230" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">File</text>
+<rect x="330.0" y="60" width="200" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Field</text>
+<rect x="530.0" y="60" width="330" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">What it controls</text>
+<rect x="860.0" y="60" width="280" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Example</text>
+<rect x="100.0" y="93" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">promote/hotfix_request.yml</text>
+<rect x="330.0" y="93" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">change</text>
+<rect x="530.0" y="93" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">name of the promote branch</text>
+<rect x="860.0" y="93" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">fix-material-cost</text>
+<rect x="100.0" y="126" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="144" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20"></text>
+<rect x="330.0" y="126" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="144" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">source_branch</text>
+<rect x="530.0" y="126" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="144" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">where the commits come from</text>
+<rect x="860.0" y="126" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="144" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">dev</text>
+<rect x="100.0" y="159" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="177" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20"></text>
+<rect x="330.0" y="159" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="177" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">commits</text>
+<rect x="530.0" y="159" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="177" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the hotfix commits (any order)</text>
+<rect x="860.0" y="159" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="177" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">[&lt;commit-id&gt;]</text>
+<rect x="100.0" y="192" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20"></text>
+<rect x="330.0" y="192" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">allowed_paths</text>
+<rect x="530.0" y="192" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the only folders / files they may touch</text>
+<rect x="860.0" y="192" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">[fabric/process/nb_transform_...]</text>
+<rect x="100.0" y="225" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="243" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">release/release_scope.yml</text>
+<rect x="330.0" y="225" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="243" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">workspace_folder</text>
+<rect x="530.0" y="225" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="243" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the ONE folder released (repository_directory)</text>
+<rect x="860.0" y="225" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="243" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">process</text>
+<rect x="100.0" y="258" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="276" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">(one block per stage)</text>
+<rect x="330.0" y="258" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="276" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">folder_exclude_regex</text>
+<rect x="530.0" y="258" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="276" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">fabric-cicd folder_path_exclude_regex</text>
+<rect x="860.0" y="258" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="276" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">^/InDevelopment(?:/|$)</text>
+<rect x="100.0" y="291" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="309" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20"></text>
+<rect x="330.0" y="291" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="309" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">items_to_include</text>
+<rect x="530.0" y="291" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="309" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">optional: named items only</text>
+<rect x="860.0" y="291" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="309" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">[] = the whole folder</text>
+<rect x="100.0" y="324" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="342" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20"></text>
+<rect x="330.0" y="324" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="342" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">unpublish_orphans</text>
+<rect x="530.0" y="324" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="342" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">delete items that are not in git</text>
+<rect x="860.0" y="324" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="342" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">false for a hotfix</text>
+<rect x="100.0" y="357" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="375" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20"></text>
+<rect x="330.0" y="357" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="375" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">in_development_folders</text>
+<rect x="530.0" y="357" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="375" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">never published; tested by path</text>
+<rect x="860.0" y="357" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="375" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">[InDevelopment]</text>
+<rect x="100.0" y="390" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="408" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20"></text>
+<rect x="330.0" y="390" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="408" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">required_release_files</text>
+<rect x="530.0" y="390" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="408" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">release stops if one is missing</text>
+<rect x="860.0" y="390" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="408" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">3 files</text>
+<rect x="100.0" y="423" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="441" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">checks/compare_rules.yml</text>
+<rect x="330.0" y="423" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="441" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">fixed_column, fixed_where</text>
+<rect x="530.0" y="423" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="441" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the value the hotfix corrects, and where</text>
+<rect x="860.0" y="423" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="441" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">material_cost, SYS_B</text>
+<rect x="100.0" y="456" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="474" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20"></text>
+<rect x="330.0" y="456" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="474" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">follows_fixed</text>
+<rect x="530.0" y="456" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="474" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">columns that move by exactly its change</text>
+<rect x="860.0" y="456" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="474" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">[material_margin]</text>
+<rect x="100.0" y="489" width="230" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="507" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20"></text>
+<rect x="330.0" y="489" width="200" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="507" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">unchanged_when_fixed</text>
+<rect x="530.0" y="489" width="330" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="507" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">columns that must not move</text>
+<rect x="860.0" y="489" width="280" height="33" fill="#e8f5e9" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="507" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">[row_count, net_sales, ...]</text>
+<rect x="100.0" y="522" width="230" height="33" fill="#fff3e0" stroke="#b0bec5" stroke-width="1"/>
+<text x="108.0" y="540" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8a3c00">data/*_totals.csv</text>
+<rect x="330.0" y="522" width="200" height="33" fill="#fff3e0" stroke="#b0bec5" stroke-width="1"/>
+<text x="338.0" y="540" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">one row per key</text>
+<rect x="530.0" y="522" width="330" height="33" fill="#fff3e0" stroke="#b0bec5" stroke-width="1"/>
+<text x="538.0" y="540" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">Gold totals before, after, reference</text>
+<rect x="860.0" y="522" width="280" height="33" fill="#fff3e0" stroke="#b0bec5" stroke-width="1"/>
+<text x="868.0" y="540" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8a3c00">SYS_A / SYS_B x year x currency</text>
+<text x="30" y="589" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Green: written once and reviewed in the pull request. Orange: written on every run.</text>
+<text x="30" y="621" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="608" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="621" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="608" width="16" height="16" rx="3" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="283.29999999999995" y="621" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Changes on every run</text></svg>

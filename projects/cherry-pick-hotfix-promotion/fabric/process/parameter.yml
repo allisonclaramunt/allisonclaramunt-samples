@@ -1,0 +1,28 @@
+# Stage values for fabric-cicd (find_replace) of the workspace folder "process".
+#
+# fabric-cicd reads parameter.yml from the root of its repository_directory, which for a scoped release is
+# this folder. The item files hold the DEV values; at release time each find_value is replaced by the
+# value of the target stage. The scoped release needs this file on the branch it releases: the
+# pre-release check lists it in required_release_files.
+
+find_replace:
+  # Data workspace that holds lh_silver and lh_gold
+  - find_value: "00000000-0000-0000-0000-0000000022a0"
+    replace_value:
+      DEV: "00000000-0000-0000-0000-0000000022a0"
+      QA: "00000000-0000-0000-0000-0000000022b0"
+      PROD: "00000000-0000-0000-0000-0000000022c0"
+
+  # lh_silver (default lakehouse of nb_load_silver_sales)
+  - find_value: "00000000-0000-0000-0000-0000000022a2"
+    replace_value:
+      DEV: "00000000-0000-0000-0000-0000000022a2"
+      QA: "00000000-0000-0000-0000-0000000022b2"
+      PROD: "00000000-0000-0000-0000-0000000022c2"
+
+  # lh_gold (default lakehouse of nb_transform_profitability)
+  - find_value: "00000000-0000-0000-0000-0000000022a3"
+    replace_value:
+      DEV: "00000000-0000-0000-0000-0000000022a3"
+      QA: "00000000-0000-0000-0000-0000000022b3"
+      PROD: "00000000-0000-0000-0000-0000000022c3"

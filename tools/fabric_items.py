@@ -13,7 +13,7 @@ The rules follow the Fabric git format as used in real workspaces:
   matching the page folders, every page and visual JSON parses.
 
 Example:
-    for item in find_items(Path("samples")):
+    for item in find_items(Path("projects")):
         print(item.name, check_item(item, all_items))
 """
 
@@ -58,8 +58,8 @@ def find_items(root):
 
 def deployment_find_values(item):
     """Values a fabric-cicd parameter.yml in the same sample replaces at deployment (find_value entries)."""
-    # The sample folder is the one directly under 'samples/', e.g. samples/<name>/fabric/nb_x.Notebook
-    sample = next((parent for parent in item.parents if parent.parent.name == "samples"), None)
+    # The sample folder is the one directly under 'projects/', e.g. projects/<name>/fabric/nb_x.Notebook
+    sample = next((parent for parent in item.parents if parent.parent.name == "projects"), None)
     if sample is None:
         return set()
     values = set()

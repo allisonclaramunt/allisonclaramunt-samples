@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="601" viewBox="0 0 1240 601"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="601" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Folder map: every folder and file, and when it is used</text>
+<text x="46" y="70" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Folder / file</text>
+<text x="410" y="70" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">What it is</text>
+<text x="930" y="70" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">When it is used</text>
+<rect x="30" y="82" width="1180" height="82" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="104" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">fabric/</text>
+<text x="112.69999999999999" y="104" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the report and its model, in Fabric git format</text>
+<line x1="38" y1="114" x2="1202" y2="114" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="130" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">rep_plant_output.Report/</text>
+<text x="410" y="130" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the clean PBIR report: 4 tabs, 24 visuals, 2 bookmarks</text>
+<text x="930" y="130" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">input of every run</text>
+<text x="46" y="151" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">sm_plant_output.SemanticModel/</text>
+<text x="410" y="151" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">TMDL: 1 fact, 4 dimensions, 6 measures, 1 hierarchy</text>
+<text x="930" y="151" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">found through definition.pbir</text>
+<rect x="30" y="176" width="1180" height="103" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="198" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">checks/</text>
+<text x="112.69999999999999" y="198" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the front-end test, standard library only</text>
+<line x1="38" y1="208" x2="1202" y2="208" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="224" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">front_end_test.py</text>
+<text x="410" y="224" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the six checks, the test plan, its CSV, the command line</text>
+<text x="930" y="224" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">every run</text>
+<text x="46" y="245" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">pbir_report.py</text>
+<text x="410" y="245" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">reads pages, visuals, bookmarks and the fields of a visual</text>
+<text x="930" y="245" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">steps 1 and 3</text>
+<text x="46" y="266" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">tmdl_model.py</text>
+<text x="410" y="266" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">reads tables, columns, measures and hierarchy levels</text>
+<text x="930" y="266" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">step 2</text>
+<rect x="30" y="291" width="1180" height="103" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="313" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">tests/</text>
+<text x="104.6" y="313" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">pytest, pure Python (see 06_tests)</text>
+<line x1="38" y1="323" x2="1202" y2="323" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="339" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">conftest.py</text>
+<text x="410" y="339" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">loads the modules; the clean report, the defects copy, a writable copy</text>
+<text x="930" y="339" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">pytest</text>
+<text x="46" y="360" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">test_fe_*.py (5 modules)</text>
+<text x="410" y="360" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">model reader, report reader, checks, test plan, command line</text>
+<text x="930" y="360" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">pytest</text>
+<text x="46" y="381" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">fixtures/rep_plant_output_defects.Report/</text>
+<text x="410" y="381" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the clean report with 9 planted defects</text>
+<text x="930" y="381" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">pytest</text>
+<rect x="30" y="406" width="1180" height="103" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="46" y="428" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#263238">documentation</text>
+<text x="161.3" y="428" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">read by people, never by a run</text>
+<line x1="38" y1="438" x2="1202" y2="438" stroke="#90a4ae" stroke-width="1"/>
+<text x="46" y="454" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">README.md</text>
+<text x="410" y="454" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">this project explained, diagram by diagram</text>
+<text x="930" y="454" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<text x="46" y="475" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">diagram.md</text>
+<text x="410" y="475" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">one run as a Mermaid chart</text>
+<text x="930" y="475" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<text x="46" y="496" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">diagrams/</text>
+<text x="410" y="496" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">these pictures; source/diagrams.py draws them</text>
+<text x="930" y="496" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<text x="30" y="531" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Step numbers = the execution order of 02_run. White = documentation, never used by a run.</text>
+<text x="30" y="549" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Folders under tests/fixtures are skipped by the repository&#x27;s Fabric item validator: the defects copy is broken on purpose.</text>
+<text x="30" y="581" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="568" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="581" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="568" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="283.29999999999995" y="581" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="720" viewBox="0 0 1240 720"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="720" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Metadata-driven file ingestion: control tables, pipeline, loader and Bronze</text>
+<rect x="30" y="60" width="360" height="545" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="80.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">sqldb_meta (control tables)</text>
+<rect x="50" y="95" width="320" height="88" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="210.0" y="116.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">meta.file_registry</text>
+<text x="210.0" y="134.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">one row per file: file-name pattern, folder,</text>
+<text x="210.0" y="151.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">sheet, header row, target table,</text>
+<text x="210.0" y="169.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">load mode, source-tag rule, active flag</text>
+<rect x="100" y="212" width="270" height="52" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="235.0" y="233.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">meta.load_group_file</text>
+<text x="235.0" y="250.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">which files belong to which load group</text>
+<rect x="50" y="296" width="320" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="210.0" y="317.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">meta.v_file_orchestration</text>
+<text x="210.0" y="334.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the active files of one load group</text>
+<text x="210.0" y="352.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">(link active and file active)</text>
+<rect x="50" y="490" width="320" height="92" rx="8" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="210.0" y="513.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8a3c00">meta.run_log</text>
+<text x="210.0" y="531.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8a3c00">records one row per failed file:</text>
+<text x="210.0" y="548.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8a3c00">run id, load group, file, folder,</text>
+<text x="210.0" y="566.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8a3c00">error message and time</text>
+<path d="M70,183 L70,294" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M235,264 L235,294" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="490" y="60" width="320" height="52" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="650.0" y="81.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Pipeline schedule</text>
+<text x="650.0" y="98.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">one per load group: planning, sales</text>
+<rect x="470" y="135" width="360" height="330" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="484" y="155.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">pl_load_files run</text>
+<rect x="490" y="168" width="320" height="110" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="650.0" y="191.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">pl_load_files</text>
+<text x="650.0" y="209.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">Lookup: the active files of the group</text>
+<text x="650.0" y="226.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">ForEach: nb_load_file per file, 10 at a time</text>
+<text x="650.0" y="244.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">a failed file is logged, the others go on</text>
+<text x="650.0" y="261.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">end: the run fails if any file failed</text>
+<rect x="490" y="338" width="320" height="110" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="650.0" y="361.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">nb_load_file</text>
+<text x="650.0" y="379.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">finds the newest file matching the pattern,</text>
+<text x="650.0" y="396.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">reads every value as text, adds</text>
+<text x="650.0" y="414.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">_source_file, _source_tag, _loaded_at,</text>
+<text x="650.0" y="431.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">writes REPLACE or FULL, returns JSON</text>
+<path d="M490,520 A160.0,10 0 0,1 810,520 L810,584 A160.0,10 0 0,1 490,584 Z" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<path d="M490,520 A160.0,10 0 0,0 810,520" fill="none" stroke="#1565c0" stroke-width="1.6"/>
+<text x="650.0" y="542.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d3c78">lh_bronze Delta tables</text>
+<text x="650.0" y="560.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#0d3c78">one raw table per registered file</text>
+<text x="650.0" y="578.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#0d3c78">(file_budget, file_price_list, ...)</text>
+<path d="M650,112 L650,166" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="650" cy="150" r="11" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="650" y="154.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<text x="668" y="129.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">passes load_group</text>
+<path d="M370,331 L420,331 L420,200 L488,200" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="420" cy="265" r="11" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="420" y="269.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<path d="M650,278 L650,336" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="650" cy="307" r="11" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="650" y="311.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<text x="668" y="311.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">one control row per file</text>
+<rect x="890" y="349" width="320" height="88" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1050.0" y="379.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Excel files</text>
+<text x="1050.0" y="396.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">business workbooks in the lh_bronze Files</text>
+<text x="1050.0" y="414.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">area: Files/business_files/&lt;folder_path&gt;</text>
+<path d="M890,393 L812,393" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="860" cy="393" r="11" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="860" y="397.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<path d="M650,448 L650,508" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<circle cx="650" cy="486" r="11" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="650" y="490.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">5</text>
+<text x="668" y="490.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">REPLACE or FULL</text>
+<defs><marker id="arrowred" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker></defs>
+<path d="M490,255 L455,255 L455,536 L372,536" fill="none" stroke="#c62828" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrowred)"/>
+<circle cx="455" cy="400" r="11" fill="#c62828" stroke="#ffffff" stroke-width="1.5"/>
+<text x="455" y="404.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">6</text>
+<rect x="890" y="60" width="320" height="70" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="1050.0" y="81.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Adding a file: two control rows</text>
+<text x="1050.0" y="98.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">one in meta.file_registry, one in</text>
+<text x="1050.0" y="116.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">meta.load_group_file; no code change</text>
+<rect x="890" y="512" width="320" height="70" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="1050.0" y="542.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Silver / Gold (not in this project)</text>
+<text x="1050.0" y="559.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">typing, unpivot, business rules</text>
+<path d="M810,552 L888,552" fill="none" stroke="#455a64" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<circle cx="42" cy="646" r="11" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="42" y="650.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<text x="60" y="650" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Numbers = execution order. Step 6 runs only for a file that failed: the pipeline writes its meta.run_log row and the other files go on.</text>
+<text x="30" y="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="687" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="687" width="16" height="16" rx="3" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="283.29999999999995" y="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Changes on every run</text>
+<rect x="421.29999999999995" y="687" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="443.29999999999995" y="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="600.1999999999999" y="687" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="622.1999999999999" y="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<rect x="728.6999999999999" y="687" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="750.6999999999999" y="700" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

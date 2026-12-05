@@ -1,0 +1,159 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="929" viewBox="0 0 1240 929"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="929" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Shared-code fix: tables registered only for intraday loads got no columns</text>
+<text x="450" y="70.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">meta.load_table (batch driver)</text>
+<rect x="300" y="80" width="150" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="308" y="98" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">source_system</text>
+<rect x="450" y="80" width="150" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="458" y="98" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">source_table</text>
+<rect x="300" y="113" width="150" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="308" y="131" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SYS_A</text>
+<rect x="450" y="113" width="150" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="458" y="131" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">AFKO</text>
+<rect x="300" y="146" width="150" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="308" y="164" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SYS_A</text>
+<rect x="450" y="146" width="150" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="458" y="164" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">AFPO</text>
+<rect x="300" y="179" width="150" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="308" y="197" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SYS_B</text>
+<rect x="450" y="179" width="150" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="458" y="197" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">AFKO</text>
+<text x="970" y="70.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">meta.load_table_intraday (intraday driver)</text>
+<rect x="820" y="80" width="150" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="828" y="98" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">source_system</text>
+<rect x="970" y="80" width="150" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="978" y="98" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">source_table</text>
+<rect x="820" y="113" width="150" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="828" y="131" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SYS_A</text>
+<rect x="970" y="113" width="150" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="978" y="131" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">AFRU</text>
+<rect x="820" y="146" width="150" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="828" y="164" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SYS_A</text>
+<rect x="970" y="146" width="150" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="978" y="164" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">AFKO</text>
+<text x="970" y="196" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#455a64">AFRU is registered here only</text>
+<rect x="30" y="260" width="580" height="330" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="280.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">meta.usp_build_column_map BEFORE the fix</text>
+<path d="M450,212 L450,368" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="240" y="330" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#78909c">(no database guard)</text>
+<rect x="50" y="370" width="540" height="56" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="320.0" y="392.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">registered_table</text>
+<text x="320.0" y="409.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">SELECT DISTINCT ... FROM meta.load_table: the batch driver only</text>
+<circle cx="53" cy="373" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="53" y="377.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<rect x="50" y="446" width="540" height="56" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="320.0" y="468.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">INSERT INTO meta.column_map</text>
+<text x="320.0" y="485.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">every column of meta.source_column that has no map row yet</text>
+<circle cx="53" cy="449" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="53" y="453.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<rect x="50" y="522" width="540" height="50" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="320.0" y="541.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">rows_added</text>
+<text x="320.0" y="558.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">SELECT @@ROWCOUNT</text>
+<circle cx="53" cy="525" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="53" y="529.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<path d="M320,426 L320,444" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M320,502 L320,520" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="630" y="260" width="580" height="330" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="780" y="280.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">meta.usp_build_column_map AFTER the fix</text>
+<path d="M600,146 L700,146 L700,368" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M820,130 L740,130 L740,368" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="790" y="296" width="400" height="52" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="990.0" y="316.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Database guard</text>
+<text x="990.0" y="333.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">THROW 50001 unless the database is sqldb_meta</text>
+<circle cx="793" cy="299" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="793" y="303.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">0</text>
+<rect x="650" y="370" width="540" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="920.0" y="392.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">registered_table</text>
+<text x="920.0" y="409.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">meta.load_table UNION meta.load_table_intraday</text>
+<circle cx="653" cy="373" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="653" y="377.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<rect x="650" y="446" width="540" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="920.0" y="468.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">INSERT INTO meta.column_map</text>
+<text x="920.0" y="485.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the same insert: only missing rows, never an update or a delete</text>
+<circle cx="653" cy="449" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="653" y="453.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<rect x="650" y="522" width="540" height="50" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="920.0" y="541.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">rows_added</text>
+<text x="920.0" y="558.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">a second run adds 0 rows</text>
+<circle cx="653" cy="525" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="653" y="529.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<path d="M990,348 L990,368" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M920,426 L920,444" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M920,502 L920,520" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M320,572 L320,618" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="620" width="120" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="638" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Table</text>
+<rect x="150" y="620" width="260" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="158" y="638" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Map rows after the run</text>
+<rect x="410" y="620" width="200" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="638" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Silver view</text>
+<rect x="30" y="653" width="120" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="671" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SYS_A AFKO</text>
+<rect x="150" y="653" width="260" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="158" y="671" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">kept: order_number,</text>
+<text x="158" y="688" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">planned_quantity</text>
+<rect x="410" y="653" width="200" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="671" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">columns as before</text>
+<rect x="30" y="703" width="120" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="721" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SYS_A AFPO</text>
+<rect x="150" y="703" width="260" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="158" y="721" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">added: order_number,</text>
+<text x="158" y="738" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">order_item</text>
+<rect x="410" y="703" width="200" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="721" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">has columns</text>
+<rect x="30" y="753" width="120" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="771" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SYS_B AFKO</text>
+<rect x="150" y="753" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="158" y="771" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">added: order_number</text>
+<rect x="410" y="753" width="200" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="771" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">has columns</text>
+<rect x="30" y="786" width="120" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="804" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">SYS_A AFRU</text>
+<rect x="150" y="786" width="260" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="158" y="804" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">none</text>
+<rect x="410" y="786" width="200" height="50" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="418" y="804" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">no columns,</text>
+<text x="418" y="821" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">and nothing fails</text>
+<path d="M920,572 L920,618" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="630" y="620" width="120" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="638" y="638" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Table</text>
+<rect x="750" y="620" width="260" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="758" y="638" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Map rows after the run</text>
+<rect x="1010" y="620" width="200" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="1018" y="638" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Silver view</text>
+<rect x="630" y="653" width="120" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="638" y="671" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SYS_A AFKO</text>
+<rect x="750" y="653" width="260" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="758" y="671" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">kept: order_number,</text>
+<text x="758" y="688" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">planned_quantity</text>
+<rect x="1010" y="653" width="200" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1018" y="671" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">columns as before</text>
+<rect x="630" y="703" width="120" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="638" y="721" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SYS_A AFPO</text>
+<rect x="750" y="703" width="260" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="758" y="721" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">added: order_number,</text>
+<text x="758" y="738" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">order_item</text>
+<rect x="1010" y="703" width="200" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="1018" y="721" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">has columns</text>
+<rect x="630" y="753" width="120" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="638" y="771" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">SYS_B AFKO</text>
+<rect x="750" y="753" width="260" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="758" y="771" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">added: order_number</text>
+<rect x="1010" y="753" width="200" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1018" y="771" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">has columns</text>
+<rect x="630" y="786" width="120" height="50" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="638" y="804" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">SYS_A AFRU</text>
+<rect x="750" y="786" width="260" height="50" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="758" y="804" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">added: confirmation_number,</text>
+<text x="758" y="821" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">confirmation_counter, zzshift</text>
+<rect x="1010" y="786" width="200" height="50" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="1018" y="804" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">has columns</text>
+<text x="30" y="859" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Numbers in dark circles = the execution order inside the procedure. Dashed frames = one run of each version.</text>
+<text x="30" y="877" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">A table in both drivers (SYS_A AFKO) is mapped once (UNION). Proof: a dry run in a rolled-back transaction, and test_std_column_map.py.</text>
+<text x="30" y="909" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="896" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="909" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="896" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="283.29999999999995" y="909" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="440.19999999999993" y="896" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="462.19999999999993" y="909" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="549.8" y="896" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="571.8" y="909" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text></svg>

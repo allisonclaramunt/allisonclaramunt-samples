@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="860" viewBox="0 0 1240 860"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="860" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Profitability data from two SAP source systems: layers, control tables and checks</text>
+<rect x="300" y="60" width="380" height="76" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="490.0" y="84.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Two SAP source systems</text>
+<text x="490.0" y="101.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">SYS_A: CE1OC01, SYS_B: CE1OC02</text>
+<text x="490.0" y="119.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">CO-PA line items, value fields VVxxx</text>
+<path d="M490.0,136 L490.0,168" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M300,180 A190.0,10 0 0,1 680,180 L680,244 A190.0,10 0 0,1 300,244 Z" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<path d="M300,180 A190.0,10 0 0,0 680,180" fill="none" stroke="#546e7a" stroke-width="1.6"/>
+<text x="490.0" y="202.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Bronze</text>
+<text x="490.0" y="219.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">one Delta table per SAP table,</text>
+<text x="490.0" y="237.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">every source column</text>
+<path d="M490.0,254 L490.0,288" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M300,300 A190.0,10 0 0,1 680,300 L680,364 A190.0,10 0 0,1 300,364 Z" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<path d="M300,300 A190.0,10 0 0,0 680,300" fill="none" stroke="#546e7a" stroke-width="1.6"/>
+<text x="490.0" y="322.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">lh_silver</text>
+<text x="490.0" y="339.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">rename only: &lt;long name&gt;_&lt;SAP field&gt;,</text>
+<text x="490.0" y="357.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">from meta.column_map</text>
+<path d="M490.0,374 L490.0,408" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="300" y="410" width="380" height="96" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="490.0" y="435.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">nb_transform_profitability</text>
+<text x="490.0" y="453.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the shared transformation, once per SAP system:</text>
+<text x="490.0" y="470.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">KPIs picked by SAP field code from</text>
+<text x="490.0" y="488.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">meta.kpi_field, then the margins</text>
+<path d="M490.0,506 L490.0,538" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M300,550 A190.0,10 0 0,1 680,550 L680,614 A190.0,10 0 0,1 300,614 Z" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<path d="M300,550 A190.0,10 0 0,0 680,550" fill="none" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="490.0" y="572.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">lh_gold: gold.fact_profitability</text>
+<text x="490.0" y="589.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">both SAP systems, every Silver column,</text>
+<text x="490.0" y="607.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">KPIs and margins</text>
+<path d="M490.0,624 L490.0,658" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="300" y="660" width="380" height="60" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="490.0" y="685.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">Profitability model and report</text>
+<text x="490.0" y="702.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">read the fact; not part of this project</text>
+<rect x="30" y="410" width="230" height="96" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="145.0" y="436.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">pl_refresh_profitability</text>
+<text x="145.0" y="453.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">runs the steps in order:</text>
+<text x="145.0" y="470.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">snapshot, transform,</text>
+<text x="145.0" y="487.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">reconcile (see 02_run)</text>
+<path d="M260,458 L298,458" fill="none" stroke="#455a64" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="261.8" y="440" width="34.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="279" y="452.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">runs</text>
+<path d="M820,130 A190.0,10 0 0,1 1200,130 L1200,250 A190.0,10 0 0,1 820,250 Z" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<path d="M820,130 A190.0,10 0 0,0 1200,130" fill="none" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1010.0" y="163.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">sqldb_meta: control tables</text>
+<text x="1010.0" y="180.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">meta.load_table: the SAP systems and tables</text>
+<text x="1010.0" y="197.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">meta.column_map: Silver name per SAP column</text>
+<text x="1010.0" y="214.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">meta.kpi_field: SAP fields of each KPI,</text>
+<text x="1010.0" y="231.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">with their sign</text>
+<path d="M860,260 L860,320 L682,320" fill="none" stroke="#455a64" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="733.0" y="302" width="74.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="770" y="314.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">column map</text>
+<path d="M1010,260 L1010,450 L682,450" fill="none" stroke="#455a64" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="809.0" y="432" width="74.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="846" y="444.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">KPI fields</text>
+<rect x="820" y="540" width="380" height="84" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1010.0" y="568.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">nb_reconcile_snapshots</text>
+<text x="1010.0" y="585.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">before vs after, column by column and</text>
+<text x="1010.0" y="603.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">row by row; self-test with planted faults</text>
+<path d="M682,582 L818,582" fill="none" stroke="#455a64" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="716.3" y="564" width="67.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="750" y="576.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">snapshots</text>
+<path d="M820,670 A190.0,10 0 0,1 1200,670 L1200,720 A190.0,10 0 0,1 820,720 Z" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<path d="M820,670 A190.0,10 0 0,0 1200,670" fill="none" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="1010.0" y="694.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8a3c00">Snapshot files</text>
+<text x="1010.0" y="711.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8a3c00">before and after, one folder per run</text>
+<path d="M1010,624 L1010,658" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="30" y="780.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Solid arrows: data flow.  Dashed arrows: what the pipeline runs and what the notebooks read.</text>
+<text x="30" y="840" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="827" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="840" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="827" width="16" height="16" rx="3" fill="#fff3e0" stroke="#ef6c00" stroke-width="1.6"/>
+<text x="283.29999999999995" y="840" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Changes on every run</text>
+<rect x="421.29999999999995" y="827" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="443.29999999999995" y="840" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="600.1999999999999" y="827" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="622.1999999999999" y="840" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text></svg>

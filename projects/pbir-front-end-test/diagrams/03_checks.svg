@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="662" viewBox="0 0 1240 662"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="662" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">The six static checks: what each reads, its rule and the defect planted for it</text>
+<text x="30" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">Check</text>
+<text x="230" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">Reads</text>
+<text x="560" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">Rule</text>
+<text x="900" y="72" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#455a64">Planted in the defects copy</text>
+<rect x="30" y="88" width="170" height="77" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="115.0" y="129.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b5e20">field</text>
+<rect x="230" y="88" width="300" height="77" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="380.0" y="112.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">every field reference</text>
+<text x="380.0" y="129.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">in visual.json: projections,</text>
+<text x="380.0" y="146.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">sorts, filters, saved levels</text>
+<rect x="560" y="88" width="310" height="77" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="715.0" y="120.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">the table holds it as a column,</text>
+<text x="715.0" y="137.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">a measure or a hierarchy level</text>
+<rect x="900" y="88" width="310" height="77" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1055.0" y="120.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">measure Scrap Rate % (renamed in</text>
+<text x="1055.0" y="137.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">the model); filter on a dropped column</text>
+<path d="M200,126.5 L228,126.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M530,126.5 L558,126.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M870,126.5 L898,126.5" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="181" width="170" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="115.0" y="214.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b5e20">matrix</text>
+<rect x="230" y="181" width="300" height="60" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="380.0" y="205.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">queryState of every</text>
+<text x="380.0" y="222.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">pivotTable visual</text>
+<rect x="560" y="181" width="310" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="715.0" y="213.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Rows and Values both bound</text>
+<rect x="900" y="181" width="310" height="60" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1055.0" y="205.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">matrix_output_by_work_centre:</text>
+<text x="1055.0" y="222.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">values removed, rows left</text>
+<path d="M200,211.0 L228,211.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M530,211.0 L558,211.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M870,211.0 L898,211.0" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="257" width="170" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="115.0" y="290.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b5e20">level_key</text>
+<rect x="230" y="257" width="300" height="60" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="380.0" y="281.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">expansionStates of every</text>
+<text x="380.0" y="298.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">matrix, and the row fields</text>
+<rect x="560" y="257" width="310" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="715.0" y="281.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">saved level i is keyed to the row</text>
+<text x="715.0" y="298.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">field at position i (see 07)</text>
+<rect x="900" y="257" width="310" height="60" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1055.0" y="281.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">a level keyed to another column;</text>
+<text x="1055.0" y="298.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">a level with no identity key</text>
+<path d="M200,287.0 L228,287.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M530,287.0 L558,287.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M870,287.0 L898,287.0" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="333" width="170" height="77" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="115.0" y="374.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b5e20">button</text>
+<rect x="230" y="333" width="300" height="77" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="380.0" y="365.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">visualLink of every</text>
+<text x="380.0" y="382.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">action button</text>
+<rect x="560" y="333" width="310" height="77" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="715.0" y="357.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">a page button opens a page</text>
+<text x="715.0" y="374.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">that exists; a bookmark button</text>
+<text x="715.0" y="391.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">applies a bookmark that exists</text>
+<rect x="900" y="333" width="310" height="77" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1055.0" y="365.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">a home button to a removed page;</text>
+<text x="1055.0" y="382.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">a button to a deleted bookmark</text>
+<path d="M200,371.5 L228,371.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M530,371.5 L558,371.5" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M870,371.5 L898,371.5" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="426" width="170" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="115.0" y="459.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b5e20">bookmark</text>
+<rect x="230" y="426" width="300" height="60" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="380.0" y="450.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">.bookmark.json and</text>
+<text x="380.0" y="467.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">bookmarks.json</text>
+<rect x="560" y="426" width="310" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="715.0" y="450.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">the bookmark opens a page</text>
+<text x="715.0" y="467.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">that exists; list = files</text>
+<rect x="900" y="426" width="310" height="60" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1055.0" y="450.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">bm_scrap_pl01 opens a page</text>
+<text x="1055.0" y="467.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">that was renamed</text>
+<path d="M200,456.0 L228,456.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M530,456.0 L558,456.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M870,456.0 L898,456.0" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="30" y="502" width="170" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="115.0" y="535.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b5e20">tab</text>
+<rect x="230" y="502" width="300" height="60" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="380.0" y="526.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">pages.json pageOrder,</text>
+<text x="380.0" y="543.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">page folders, page.json</text>
+<rect x="560" y="502" width="310" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="715.0" y="526.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">every tab has a folder, every folder</text>
+<text x="715.0" y="543.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">a tab; a visible tab has visuals</text>
+<rect x="900" y="502" width="310" height="60" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1055.0" y="526.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">page_1: an empty page</text>
+<text x="1055.0" y="543.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">left in the tabs</text>
+<path d="M200,532.0 L228,532.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M530,532.0 L558,532.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M870,532.0 L898,532.0" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="30" y="592" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Every row: the check reads the grey part of the files, applies the green rule, and finds the red defect planted for it.</text>
+<text x="30" y="610" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">The defects copy holds 9 defects; the clean report holds none. The first line of each card is bold for reading only.</text>
+<text x="30" y="642" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="629" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="642" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="629" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="283.29999999999995" y="642" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="440.19999999999993" y="629" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="462.19999999999993" y="642" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text></svg>

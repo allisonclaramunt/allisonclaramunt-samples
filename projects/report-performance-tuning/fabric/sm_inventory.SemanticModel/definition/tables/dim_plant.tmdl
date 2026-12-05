@@ -1,0 +1,36 @@
+/// One row per plant (T001W.WERKS). Each plant has its own currency, so unit prices never add up across plants.
+table dim_plant
+
+	column plant_key
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: plant_key
+
+	/// Plant code (T001W.WERKS).
+	column plant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plant
+
+	column plant_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plant_name
+
+	/// Local currency of the plant.
+	column currency
+		dataType: string
+		summarizeBy: none
+		sourceColumn: currency
+
+	partition dim_plant = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(GoldSqlEndpoint, GoldDatabase),
+				    Data = Source{[Schema="gold", Item="dim_plant"]}[Data]
+				in
+				    Data
+

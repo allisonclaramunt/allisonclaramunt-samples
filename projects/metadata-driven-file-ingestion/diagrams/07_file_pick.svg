@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="945" viewBox="0 0 1240 945"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="945" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">nb_load_file: which file is loaded, and which source tag it gets</text>
+<text x="30" y="75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Example: file_name_pattern ^FY\d{4}_Budget\.xlsx$</text>
+<rect x="30" y="88" width="200" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="105" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">File in planning/budget</text>
+<rect x="230" y="88" width="60" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="237" y="105" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">saved</text>
+<rect x="290" y="88" width="230" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="297" y="105" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">In this run</text>
+<rect x="30" y="119" width="200" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="136" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">FY2025_Budget.xlsx</text>
+<rect x="230" y="119" width="60" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="237" y="136" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">08:01</text>
+<rect x="290" y="119" width="230" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="297" y="136" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">matches, but older</text>
+<rect x="30" y="150" width="200" height="31" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="167" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">FY2026_Budget.xlsx</text>
+<rect x="230" y="150" width="60" height="31" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="237" y="167" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">08:05</text>
+<rect x="290" y="150" width="230" height="31" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="297" y="167" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">picked: the newest match</text>
+<rect x="30" y="181" width="200" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="198" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">FY2026_Budget_copy.xlsx</text>
+<rect x="230" y="181" width="60" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="237" y="198" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">08:09</text>
+<rect x="290" y="181" width="230" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="297" y="198" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">dropped: name does not match</text>
+<rect x="30" y="212" width="200" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="229" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">~$FY2026_Budget.xlsx</text>
+<rect x="230" y="212" width="60" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="237" y="229" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">08:09</text>
+<rect x="290" y="212" width="230" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="297" y="229" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">dropped: Excel lock file</text>
+<rect x="30" y="243" width="200" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="260" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Budget_notes.txt</text>
+<rect x="230" y="243" width="60" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="237" y="260" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">08:09</text>
+<rect x="290" y="243" width="230" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="297" y="260" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">dropped: not an .xlsx file</text>
+<rect x="30" y="274" width="200" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="291" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Readme_Budget.xlsx</text>
+<rect x="230" y="274" width="60" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="237" y="291" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">08:09</text>
+<rect x="290" y="274" width="230" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="297" y="291" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">dropped: name does not match</text>
+<rect x="560" y="50" width="650" height="570" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="574" y="70.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">nb_load_file: find the file, then its tag</text>
+<rect x="600" y="95" width="380" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="790.0" y="120.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">is_excel_candidate</text>
+<text x="790.0" y="137.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">.xlsx files only; skips Excel lock files (~$...)</text>
+<circle cx="600" cy="95" r="11" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="600" y="99.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<path d="M520,125 L598,125" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="528" y="117.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">listing</text>
+<path d="M790,155 L790,183" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="600" y="185" width="380" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="790.0" y="210.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">matching_entries</text>
+<text x="790.0" y="227.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the registered regex on the name, ignoring case</text>
+<circle cx="600" cy="185" r="11" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="600" y="189.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<path d="M790,245 L790,263" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polygon points="790,264.0 920.0,300 790,336.0 660.0,300" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="790" y="303.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">Any file left?</text>
+<defs><marker id="arrowred" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker></defs>
+<path d="M920,300 L978,300" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrowred)"/>
+<text x="949" y="294.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">no</text>
+<rect x="980" y="265" width="215" height="92" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1087.5" y="288.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8e1b1b">FileNotFoundError</text>
+<text x="1087.5" y="306.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">No file matches pattern;</text>
+<text x="1087.5" y="323.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">the file&#x27;s result is failed</text>
+<text x="1087.5" y="341.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">and the pipeline logs it</text>
+<path d="M790,336 L790,368" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="800" y="357.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<rect x="600" y="370" width="380" height="60" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="790.0" y="395.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">pick_newest_match</text>
+<text x="790.0" y="412.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">latest modified time; the name breaks a tie</text>
+<circle cx="600" cy="370" r="11" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="600" y="374.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<path d="M790,430 L790,458" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="600" y="460" width="380" height="76" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="790.0" y="484.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">derive_source_tag</text>
+<text x="790.0" y="501.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">capture groups of source_tag_rule joined by _;</text>
+<text x="790.0" y="519.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">empty rule = file name without .xlsx</text>
+<circle cx="600" cy="460" r="11" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="600" y="464.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<path d="M790,536 L790,556" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="600" y="558" width="380" height="50" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="790.0" y="578.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">FY2026_Budget.xlsx, source tag FY2026</text>
+<text x="790.0" y="595.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">then the sheet is read (08_read_as_text)</text>
+<text x="30" y="360" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Good to know</text>
+<text x="30" y="385" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Newest = saved last, not the highest year:</text>
+<text x="30" y="403" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">FY2025_Budget.xlsx saved again becomes the newest</text>
+<text x="30" y="421" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">match and is the one loaded.</text>
+<text x="30" y="447" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">One file per run: older matches stay in the folder</text>
+<text x="30" y="465" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">and are not loaded.</text>
+<text x="30" y="491" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">The load mode and the header row are checked</text>
+<text x="30" y="509" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">before a file is picked: an unknown mode fails</text>
+<text x="30" y="527" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">before any file is read.</text>
+<text x="30" y="662" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">Step 4 examples (all in the tests)</text>
+<rect x="30" y="675" width="230" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="692" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">File name</text>
+<rect x="260" y="675" width="270" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="267" y="692" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">source_tag_rule</text>
+<rect x="530" y="675" width="240" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="537" y="692" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Source tag</text>
+<rect x="30" y="706" width="230" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="723" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">FY2026_Budget.xlsx</text>
+<rect x="260" y="706" width="270" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="267" y="723" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">^(FY\d{4})_</text>
+<rect x="530" y="706" width="240" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="537" y="723" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">FY2026</text>
+<rect x="30" y="737" width="230" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="754" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">FY2026_Forecast_Q2.xlsx</text>
+<rect x="260" y="737" width="270" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="267" y="754" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">^(FY\d{4})_Forecast_(Q[1-4])</text>
+<rect x="530" y="737" width="240" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="537" y="754" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">FY2026_Q2</text>
+<rect x="30" y="768" width="230" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="785" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Sales_Targets_2025.xlsx</text>
+<rect x="260" y="768" width="270" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="267" y="785" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">_(\d{4})\.xlsx$</text>
+<rect x="530" y="768" width="240" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="537" y="785" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2025</text>
+<rect x="30" y="799" width="230" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="816" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Price_List_2026-11.xlsx</text>
+<rect x="260" y="799" width="270" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="267" y="816" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(empty)</text>
+<rect x="530" y="799" width="240" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="537" y="816" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Price_List_2026-11</text>
+<rect x="30" y="830" width="230" height="31" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="37" y="847" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Budget_final.xlsx</text>
+<rect x="260" y="830" width="270" height="31" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="267" y="847" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">^(FY\d{4})_</text>
+<rect x="530" y="830" width="240" height="31" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="537" y="847" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">fails: the rule captures nothing</text>
+<circle cx="42" cy="888" r="11" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="42" y="892.3" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<text x="60" y="892" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Numbers = execution order inside nb_load_file, before the sheet is read.</text>
+<text x="30" y="925" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="912" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="925" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="912" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="283.29999999999995" y="925" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="370.9" y="912" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="392.9" y="925" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<polygon points="507.4,911 516.4,920 507.4,929 498.4,920" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="521.4" y="925" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Decision (yes / no)</text></svg>

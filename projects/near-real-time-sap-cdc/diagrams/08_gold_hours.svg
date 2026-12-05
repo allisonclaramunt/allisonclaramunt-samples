@@ -1,0 +1,289 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1346" viewBox="0 0 1240 1346"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1346" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Gold: how actual, planned and target hours are computed, on the sample data</text>
+<rect x="30" y="52" width="1180" height="690" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="72.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">build_workcentre_day in nb_refresh_gold_workcentre (step 5a of the cycle)</text>
+<rect x="45" y="90" width="370" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="230.0" y="112.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">lh_silver.sap.afru</text>
+<text x="230.0" y="129.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">confirmations (AFRU), renamed only</text>
+<path d="M230,146 L230,178" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="45" y="180" width="370" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="230.0" y="200.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">drop_duplicate_confirmations</text>
+<text x="230.0" y="217.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">one row per AFRU.RUECK + AFRU.RMZHL:</text>
+<text x="230.0" y="234.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">a replayed package never counts twice</text>
+<circle cx="48" cy="183" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="48" y="187.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<path d="M230,250 L230,268" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="45" y="270" width="370" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="230.0" y="290.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">to_hours</text>
+<text x="230.0" y="307.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">AFRU.ISM01 in the unit AFRU.ILE01: H as is,</text>
+<text x="230.0" y="324.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">MIN / 60; another unit gives NULL</text>
+<circle cx="48" cy="273" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="48" y="277.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<path d="M230,340 L230,358" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="45" y="360" width="370" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="230.0" y="380.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">signed_actual_hours</text>
+<text x="230.0" y="397.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">AFRU.STZHL set (not blank, not 00000000)</text>
+<text x="230.0" y="414.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">= a reversal: its hours count negative</text>
+<circle cx="48" cy="363" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="48" y="367.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<path d="M230,430 L230,448" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="45" y="450" width="370" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="230.0" y="470.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">aggregate_actual_hours</text>
+<text x="230.0" y="487.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">sum per posting day (AFRU.BUDAT) x plant</text>
+<text x="230.0" y="504.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">x work centre: actual_hours</text>
+<circle cx="48" cy="453" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="48" y="457.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<rect x="435" y="90" width="370" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="112.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">lh_silver.sap.operations</text>
+<text x="620.0" y="129.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">operations (AFVV planning fields)</text>
+<path d="M620,146 L620,178" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="435" y="180" width="370" height="88" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="201.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">planned_operation_hours</text>
+<text x="620.0" y="218.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">AFVV.VGW03 x AFVV.MGVRG / AFVV.BMSCH</text>
+<text x="620.0" y="235.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">(0 or blank reads as 1), in hours by the</text>
+<text x="620.0" y="252.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">unit AFVV.VGE03: H as is, MIN / 60</text>
+<circle cx="438" cy="183" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="438" y="187.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">5</text>
+<path d="M620,268 L620,286" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="435" y="288" width="370" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="308.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">aggregate_planned_hours</text>
+<text x="620.0" y="325.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">sum per scheduled start day (AFVV.FSAVD)</text>
+<text x="620.0" y="342.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">x plant x work centre: planned_hours</text>
+<circle cx="438" cy="291" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="438" y="295.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">6</text>
+<rect x="825" y="90" width="370" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1010.0" y="112.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">workcentre_targets</text>
+<text x="1010.0" y="129.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the raw workbook, one column per weekday</text>
+<path d="M1010,146 L1010,178" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="825" y="180" width="370" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1010.0" y="200.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">unpivot_targets</text>
+<text x="1010.0" y="217.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">one row per plant, work centre and</text>
+<text x="1010.0" y="234.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">weekday; a blank cell is dropped</text>
+<circle cx="828" cy="183" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="828" y="187.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">8</text>
+<rect x="45" y="560" width="760" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="425.0" y="580.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">build_workcentre_day: the join</text>
+<text x="425.0" y="597.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">actual hours FULL OUTER JOIN planned hours on day x plant x work centre:</text>
+<text x="425.0" y="614.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">every row that has actual or planned hours</text>
+<circle cx="48" cy="563" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="48" y="567.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">7</text>
+<path d="M230,520 L230,558" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M620,358 L620,558" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="825" y="560" width="370" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1010.0" y="580.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">add_target_hours</text>
+<text x="1010.0" y="597.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">joined on plant, work centre and the weekday</text>
+<text x="1010.0" y="614.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">of the day (2026-11-02 is a Monday)</text>
+<circle cx="828" cy="563" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="828" y="567.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">9</text>
+<path d="M1010,250 L1010,558" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M805,595 L823,595" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="45" y="650" width="1150" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="670.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">finish_gold_columns</text>
+<text x="620.0" y="687.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">missing hours = 0; rounded to 2 decimals; work_centre_key = plant|work_centre;</text>
+<text x="620.0" y="704.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">then refresh_gold_table writes it over lh_gold.gold.fact_workcentre_day</text>
+<circle cx="48" cy="653" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="48" y="657.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">10</text>
+<path d="M1010,630 L1010,648" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="30" y="785" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#37474f">The result on data/: lh_gold.gold.fact_workcentre_day (as the test expects it)</text>
+<rect x="30" y="797" width="120" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">production_day</text>
+<rect x="150" y="797" width="70" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="156" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">plant</text>
+<rect x="220" y="797" width="100" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="226" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">work_centre</text>
+<rect x="320" y="797" width="130" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="326" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">work_centre_key</text>
+<rect x="450" y="797" width="105" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="456" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">actual_hours</text>
+<rect x="555" y="797" width="110" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="561" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">planned_hours</text>
+<rect x="665" y="797" width="105" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="671" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">target_hours</text>
+<rect x="770" y="797" width="240" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="776" y="813" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">why</text>
+<rect x="30" y="826" width="120" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="842" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">2026-11-02</text>
+<rect x="150" y="826" width="70" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="156" y="842" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">PL01</text>
+<rect x="220" y="826" width="100" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="226" y="842" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">ASM01</text>
+<rect x="320" y="826" width="130" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="326" y="842" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">PL01|ASM01</text>
+<rect x="450" y="826" width="105" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="456" y="842" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">5.5</text>
+<rect x="555" y="826" width="110" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="561" y="842" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">6.0</text>
+<rect x="665" y="826" width="105" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="671" y="842" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">8.0</text>
+<rect x="770" y="826" width="240" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="776" y="842" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">see the rows below</text>
+<rect x="30" y="855" width="120" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="871" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">2026-11-02</text>
+<rect x="150" y="855" width="70" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="156" y="871" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">PL01</text>
+<rect x="220" y="855" width="100" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="226" y="871" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">PNT01</text>
+<rect x="320" y="855" width="130" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="326" y="871" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">PL01|PNT01</text>
+<rect x="450" y="855" width="105" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="456" y="871" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">3.25</text>
+<rect x="555" y="855" width="110" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="561" y="871" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">3.0</text>
+<rect x="665" y="855" width="105" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="671" y="871" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">4.0</text>
+<rect x="770" y="855" width="240" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="776" y="871" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">120 MIN + 1.25 H</text>
+<rect x="30" y="884" width="120" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="900" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">2026-11-03</text>
+<rect x="150" y="884" width="70" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="156" y="900" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">PL01</text>
+<rect x="220" y="884" width="100" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="226" y="900" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">ASM01</text>
+<rect x="320" y="884" width="130" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="326" y="900" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">PL01|ASM01</text>
+<rect x="450" y="884" width="105" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="456" y="900" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">1.5</text>
+<rect x="555" y="884" width="110" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="561" y="900" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">6.0</text>
+<rect x="665" y="884" width="105" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="671" y="900" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">8.0</text>
+<rect x="770" y="884" width="240" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="776" y="900" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">4.0 - 2.5 (late reversal)</text>
+<rect x="30" y="913" width="120" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="929" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">2026-11-03</text>
+<rect x="150" y="913" width="70" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="156" y="929" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">PL01</text>
+<rect x="220" y="913" width="100" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="226" y="929" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">PCK01</text>
+<rect x="320" y="913" width="130" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="326" y="929" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">PL01|PCK01</text>
+<rect x="450" y="913" width="105" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="456" y="929" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">0.0</text>
+<rect x="555" y="913" width="110" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="561" y="929" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">2.0</text>
+<rect x="665" y="913" width="105" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="671" y="929" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">0.0</text>
+<rect x="770" y="913" width="240" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="776" y="929" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">planned only, no target row</text>
+<rect x="30" y="942" width="120" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="958" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">2026-11-03</text>
+<rect x="150" y="942" width="70" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="156" y="958" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">PL02</text>
+<rect x="220" y="942" width="100" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="226" y="958" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">ASM01</text>
+<rect x="320" y="942" width="130" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="326" y="958" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">PL02|ASM01</text>
+<rect x="450" y="942" width="105" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="456" y="958" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">7.5</text>
+<rect x="555" y="942" width="110" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="561" y="958" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">8.0</text>
+<rect x="665" y="942" width="105" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="671" y="958" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">7.5</text>
+<rect x="770" y="942" width="240" height="29" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="776" y="958" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">base quantity 0 read as 1</text>
+<text x="30" y="1011" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#37474f">The AFRU rows of PL01 / ASM01 in data/afru.csv (leading zeros cut)</text>
+<rect x="30" y="1023" width="110" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="1039" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">RUECK / RMZHL</text>
+<rect x="140" y="1023" width="110" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="146" y="1039" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">posted (BUDAT)</text>
+<rect x="250" y="1023" width="115" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="256" y="1039" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">entered (ERSDA)</text>
+<rect x="365" y="1023" width="95" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="371" y="1039" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">ISM01 ILE01</text>
+<rect x="460" y="1023" width="90" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="466" y="1039" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">STZHL</text>
+<rect x="550" y="1023" width="70" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="556" y="1039" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">counts</text>
+<rect x="620" y="1023" width="590" height="29" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="626" y="1039" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">why</text>
+<rect x="30" y="1052" width="110" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="1068" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">4711 / 1</text>
+<rect x="140" y="1052" width="110" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="146" y="1068" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026-11-02</text>
+<rect x="250" y="1052" width="115" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="256" y="1068" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026-11-02</text>
+<rect x="365" y="1052" width="95" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="371" y="1068" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2.5 H</text>
+<rect x="460" y="1052" width="90" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="466" y="1068" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">00000000</text>
+<rect x="550" y="1052" width="70" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="556" y="1068" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">+2.5</text>
+<rect x="620" y="1052" width="590" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="626" y="1068" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a normal confirmation</text>
+<rect x="30" y="1081" width="110" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="1097" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">4711 / 2</text>
+<rect x="140" y="1081" width="110" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="146" y="1097" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026-11-02</text>
+<rect x="250" y="1081" width="115" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="256" y="1097" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026-11-02</text>
+<rect x="365" y="1081" width="95" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="371" y="1097" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">90 MIN</text>
+<rect x="460" y="1081" width="90" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="466" y="1097" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">00000000</text>
+<rect x="550" y="1081" width="70" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="556" y="1097" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">+1.5</text>
+<rect x="620" y="1081" width="590" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="626" y="1097" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">minutes / 60</text>
+<rect x="30" y="1110" width="110" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="1126" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">4711 / 3</text>
+<rect x="140" y="1110" width="110" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="146" y="1126" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026-11-02</text>
+<rect x="250" y="1110" width="115" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="256" y="1126" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026-11-02</text>
+<rect x="365" y="1110" width="95" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="371" y="1126" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">90 MIN</text>
+<rect x="460" y="1110" width="90" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="466" y="1126" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">00000002</text>
+<rect x="550" y="1110" width="70" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="556" y="1126" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-1.5</text>
+<rect x="620" y="1110" width="590" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="626" y="1126" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">reverses 4711 / 2 on the same day: the pair nets to 0</text>
+<rect x="30" y="1139" width="110" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="1155" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">4712 / 1</text>
+<rect x="140" y="1139" width="110" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="146" y="1155" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026-11-02</text>
+<rect x="250" y="1139" width="115" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="256" y="1155" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026-11-04</text>
+<rect x="365" y="1139" width="95" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="371" y="1155" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">3.0 H</text>
+<rect x="460" y="1139" width="90" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="466" y="1155" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">00000000</text>
+<rect x="550" y="1139" width="70" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="556" y="1155" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">+3.0</text>
+<rect x="620" y="1139" width="590" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="626" y="1155" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">late posting: counts on BUDAT; it arrives twice, counts once</text>
+<rect x="30" y="1168" width="110" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="1184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">4713 / 1</text>
+<rect x="140" y="1168" width="110" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="146" y="1184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026-11-03</text>
+<rect x="250" y="1168" width="115" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="256" y="1184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026-11-03</text>
+<rect x="365" y="1168" width="95" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="371" y="1184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">4.0 H</text>
+<rect x="460" y="1168" width="90" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="466" y="1184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">00000000</text>
+<rect x="550" y="1168" width="70" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="556" y="1184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">+4.0</text>
+<rect x="620" y="1168" width="590" height="29" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="626" y="1184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a normal confirmation</text>
+<rect x="30" y="1197" width="110" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="36" y="1213" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">4711 / 4</text>
+<rect x="140" y="1197" width="110" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="146" y="1213" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026-11-03</text>
+<rect x="250" y="1197" width="115" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="256" y="1213" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2026-11-03</text>
+<rect x="365" y="1197" width="95" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="371" y="1213" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">2.5 H</text>
+<rect x="460" y="1197" width="90" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="466" y="1213" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">00000001</text>
+<rect x="550" y="1197" width="70" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="556" y="1213" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-2.5</text>
+<rect x="620" y="1197" width="590" height="29" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="626" y="1213" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">reverses 4711 / 1 on a later day: negative on 2026-11-03</text>
+<text x="30" y="1248" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#37474f">2026-11-02: 2.5 + 1.5 - 1.5 + 3.0 = 5.5 hours.   2026-11-03: 4.0 - 2.5 = 1.5 hours.   AFRU.STOKZ is landed in Silver but not read: the sign comes from AFRU.STZHL alone.</text>
+<text x="30" y="1276" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Numbers 1 to 10 = the order inside build_workcentre_day; each box is named after its function. Dashed frame = what the notebook runs when the Gold gate opens.</text>
+<text x="30" y="1294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Planned 2026-11-02, PL01 / ASM01: 30 MIN x 10 / 1 = 5.0 h, plus 0.5 H x 4 / 2 = 1.0 h, gives 6.0 h.</text>
+<text x="30" y="1326" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1313" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1326" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="1313" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="283.29999999999995" y="1326" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text></svg>

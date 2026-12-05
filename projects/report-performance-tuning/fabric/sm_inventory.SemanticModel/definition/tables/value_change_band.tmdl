@@ -1,0 +1,60 @@
+/// The bands of the stock value change in EUR (last day minus first day of the picked dates), for a slicer with multiple selection. No relationship: the measure
+/// [Value Change In Selected Bands] returns 1 for the rows whose change lies in a picked band; use it as a visual filter "is 1".
+/// Built in Gold by nb_build_change_bands from its band definitions (gold.dim_change_band).
+table value_change_band
+
+	/// The band group; one per slicer.
+	column band_group
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: band_group
+
+	/// Slicer order: biggest increase first.
+	column band_sort
+		dataType: int64
+		formatString: 0
+		isHidden
+		summarizeBy: none
+		sourceColumn: band_sort
+
+	/// The band people pick.
+	column band_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: band_name
+		sortByColumn: band_sort
+
+	/// Lowest change of the band, included. Empty = open.
+	column lower_value
+		dataType: double
+		formatString: #,0
+		isHidden
+		summarizeBy: none
+		sourceColumn: lower_value
+
+	/// Upper limit, excluded. Empty = open.
+	column upper_value
+		dataType: double
+		formatString: #,0
+		isHidden
+		summarizeBy: none
+		sourceColumn: upper_value
+
+	/// range (a change other than 0 between the limits), zero (exactly 0) or blank (no value on one of the days).
+	column band_kind
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: band_kind
+
+	partition value_change_band = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(GoldSqlEndpoint, GoldDatabase),
+				    Data = Source{[Schema="gold", Item="dim_change_band"]}[Data],
+				    Rows = Table.SelectRows(Data, each [band_group] = "Stock value change")
+				in
+				    Rows
+

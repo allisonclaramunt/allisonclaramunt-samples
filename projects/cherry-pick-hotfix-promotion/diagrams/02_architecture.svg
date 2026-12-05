@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="634" viewBox="0 0 1240 634"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="634" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Architecture: what lives in git, in Azure DevOps and in Fabric</text>
+<rect x="30" y="60" width="360" height="440" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="80.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Git repository</text>
+<rect x="50" y="95" width="320" height="70" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="210.0" y="124.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">dev</text>
+<text x="210.0" y="141.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">development; every change lands here first</text>
+<rect x="50" y="185" width="320" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="210.0" y="215.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">promote/&lt;change&gt;-to-qa</text>
+<text x="210.0" y="232.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">built from qa by the pipeline:</text>
+<text x="210.0" y="250.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the hotfix commits only</text>
+<rect x="50" y="295" width="320" height="70" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="210.0" y="324.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">qa, prod</text>
+<text x="210.0" y="341.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">one branch per stage; branch policy:</text>
+<text x="210" y="357" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">one reviewer, no squash merge</text>
+<rect x="50" y="385" width="320" height="95" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="210.0" y="409.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">Files of this project</text>
+<text x="210.0" y="426.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">hotfix_request.yml, release_scope.yml,</text>
+<text x="210.0" y="444.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">compare_rules.yml,</text>
+<text x="210.0" y="461.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">one parameter.yml per workspace folder</text>
+<rect x="440" y="60" width="360" height="440" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="454" y="80.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Azure DevOps</text>
+<rect x="460" y="95" width="320" height="90" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="125.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">promote-hotfix.yml</text>
+<text x="620.0" y="142.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">started by hand with stage, change</text>
+<text x="620.0" y="160.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">and commit ids</text>
+<rect x="460" y="205" width="320" height="90" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="620.0" y="235.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Environments with approvals</text>
+<text x="620.0" y="252.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">&lt;stage&gt;-hotfix-release</text>
+<text x="620.0" y="270.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">&lt;stage&gt;-hotfix-verify</text>
+<rect x="460" y="315" width="320" height="75" rx="8" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.6"/>
+<text x="620.0" y="346.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#4a148c">Pull request into qa / prod</text>
+<text x="620.0" y="364.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#4a148c">opened and reviewed by people</text>
+<rect x="460" y="410" width="320" height="70" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="620.0" y="439.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Variable group (Key Vault)</text>
+<text x="620.0" y="456.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">service principal of the release</text>
+<rect x="850" y="60" width="360" height="440" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="864" y="80.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Microsoft Fabric, per stage</text>
+<rect x="870" y="95" width="320" height="80" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="1030.0" y="129.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">process workspace</text>
+<text x="1030.0" y="146.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">the only one a hotfix release publishes</text>
+<rect x="870" y="195" width="320" height="80" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1030.0" y="229.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">orchestrate workspace</text>
+<text x="1030.0" y="246.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">pipelines and schedules: not touched</text>
+<rect x="870" y="295" width="320" height="80" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1030.0" y="329.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">model workspace</text>
+<text x="1030.0" y="346.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">semantic models: not touched</text>
+<path d="M870,405 A160.0,10 0 0,1 1190,405 L1190,470 A160.0,10 0 0,1 870,470 Z" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<path d="M870,405 A160.0,10 0 0,0 1190,405" fill="none" stroke="#546e7a" stroke-width="1.6"/>
+<text x="1030.0" y="436.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">lh_gold</text>
+<text x="1030.0" y="454.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="400" fill="#263238">the Gold fact; totals read before and after</text>
+<path d="M460,160 L415,160 L415,230 L372,230" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M460,352 L372,330" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="395.5" y="315" width="41.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="416" y="327.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">merge</text>
+<path d="M780,137 L868,137" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<text x="30" y="564" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Arrows: the pipeline builds the promote branch and releases the process workspace; people merge the pull request.</text>
+<text x="30" y="582" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">The pipeline never writes to qa or prod itself. Only a reviewed pull request does.</text>
+<text x="30" y="614" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="601" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="614" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="601" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="283.29999999999995" y="614" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="440.19999999999993" y="601" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="462.19999999999993" y="614" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<rect x="568.6999999999999" y="601" width="16" height="16" rx="3" fill="#f3e5f5" stroke="#6a1b9a" stroke-width="1.6"/>
+<text x="590.6999999999999" y="614" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Person</text></svg>

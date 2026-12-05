@@ -1,0 +1,26 @@
+/// One row per plant (T001W.WERKS).
+table dim_plant
+
+	column plant_key
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: plant_key
+
+	column plant
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plant
+
+	column plant_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: plant_name
+
+	partition dim_plant = entity
+		mode: directLake
+		source
+			entityName: dim_plant
+			schemaName: gold
+			expressionSource: DatabaseQuery

@@ -1,0 +1,37 @@
+/// One row per material (MARA.MATNR), with its material group.
+table dim_material
+
+	column material_key
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: material_key
+
+	/// SAP material number (MARA.MATNR), leading zeros kept.
+	column material
+		dataType: string
+		summarizeBy: none
+		sourceColumn: material
+
+	/// Short text (MAKT.MAKTX), English first.
+	column material_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: material_name
+
+	/// Material group (MARA.MATKL): the first row level of the inventory matrix.
+	column material_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: material_group
+
+	partition dim_material = m
+		mode: import
+		source =
+				let
+				    Source = Sql.Database(GoldSqlEndpoint, GoldDatabase),
+				    Data = Source{[Schema="gold", Item="dim_material"]}[Data]
+				in
+				    Data
+

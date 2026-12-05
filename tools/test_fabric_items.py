@@ -7,18 +7,18 @@ import pytest
 from fabric_items import check_item, duplicate_logical_ids, find_items, logical_ids_by_type
 
 ROOT = Path(__file__).resolve().parent.parent
-ITEMS = find_items(ROOT / "samples")
+ITEMS = find_items(ROOT / "projects")
 INDEX = logical_ids_by_type(ITEMS)
 
 
 def item_id(item):
     """Short test id: '<sample folder>/<item folder>'."""
-    sample = item.parts[item.parts.index("samples") + 1]
+    sample = item.parts[item.parts.index("projects") + 1]
     return "%s/%s" % (sample, item.name)
 
 
 def test_samples_have_items():
-    assert ITEMS, "no Fabric items found under samples/"
+    assert ITEMS, "no Fabric items found under projects/"
 
 
 @pytest.mark.parametrize("item", ITEMS, ids=[item_id(i) for i in ITEMS])

@@ -1,35 +1,39 @@
-# Microsoft Fabric data engineering samples
+# Microsoft Fabric engineering portfolio
 
-Eight self-contained samples of patterns I use when building data platforms on Microsoft Fabric: conformed dimensions, metadata-driven orchestration and ingestion, near-real-time SAP change data capture, data-quality monitoring, CI/CD, platform standards and a simulated Synapse-to-Fabric migration. Each sample holds Fabric items in git format, T-SQL for a metadata database, small fake SAP-shaped data, diagrams and pytest tests that run the logic locally. All names and data are fictitious.
+Each folder rebuilds one pattern from data platforms I designed and delivered for clients: conformed dimensions over two SAP source systems, metadata-driven orchestration and ingestion, near-real-time SAP change data capture, profitability analysis, data quality, report performance and testing, CI/CD with hotfix promotion, platform standards and a Synapse-to-Fabric migration. Client code and data are confidential, so I rewrote each pattern from scratch: the data is invented; the projects are real. Every folder holds Fabric items in git format, the control tables that drive them (rows in a metadata database that tell the pipelines what to load, from where and how; a new table or file is a new row, not new code), small SAP-shaped data, diagrams and tests that run the logic on a laptop.
 
 ## Start here
 
-1. **The overview below** shows where each sample sits on a Microsoft Fabric platform.
-2. **Pick a sample** from the table and open its README: every section starts with a diagram (at a glance, architecture, how a run works, data model, key logic, folder map, tests), so you can follow it without reading the code.
+1. **The overview below** shows where each project sits on a Microsoft Fabric platform.
+2. **Pick a project** from the table and open its README: every section starts with a diagram (at a glance, architecture, how a run works, data model, key logic, folder map, tests), so you can follow it without reading the code.
 3. **Run the tests** if you want to see it work: no Fabric workspace needed.
 
-![What every sample folder holds](diagrams/01_sample_anatomy.svg)
+![What every project folder holds](diagrams/01_project_anatomy.svg)
 
-## How the samples fit together
+## How the projects fit together
 
-![Where each sample sits on a Microsoft Fabric data platform](diagrams/00_overview.svg)
+![Where each project sits on a Microsoft Fabric data platform](diagrams/00_overview.svg)
 
-Every sample's own README opens with its diagrams: at a glance, architecture, the run step by step, the data model, the key logic, the folder map and the tests.
+Every project's own README opens with its diagrams: at a glance, architecture, the run step by step, the data model, the key logic, the folder map and the tests.
 
-## Samples
+## Projects
 
-| Sample | Pattern | Main technologies |
-|---|---|---|
-| [conformed-dimensions-scd2](samples/conformed-dimensions-scd2/) | Conformed Gold dimensions from a template and a shared library: business keys from config, SCD Type 2, two source systems harmonised field by field, text-language preference, -1 / -2 members, DQ checks | Fabric notebooks, PySpark, T-SQL metadata |
-| [orchestration-dependency-layers](samples/orchestration-dependency-layers/) | Dimension loads ordered in dependency layers from config, parallel inside a layer, a failure gate before the fact build; idempotent daily and incremental snapshots | Fabric data pipelines, PySpark, Delta `replaceWhere`, T-SQL |
-| [data-quality-monitoring](samples/data-quality-monitoring/) | Data-quality checks as config rows, one stored result per check and run, freshness from the source age, a pipeline that fails when the data is wrong; table lineage and a permissions history | Fabric notebooks and pipelines, PySpark, Direct Lake semantic model (TMDL), T-SQL |
-| [metadata-driven-file-ingestion](samples/metadata-driven-file-ingestion/) | Excel files registered as config rows and loaded raw to Bronze by one reusable notebook per load group; a new file is a new row, not new code | Fabric data pipelines, PySpark, openpyxl, T-SQL |
-| [near-real-time-sap-cdc](samples/near-real-time-sap-cdc/) | SAP change data capture refreshed every 12 minutes, with a change gate at every layer: Silver only for tables whose Bronze version moved, Gold only when Silver changed; one log row per object and cycle, a health gate that fails the run, freshness statistics | Fabric data pipelines, mirrored database, materialized lake views, PySpark, Direct Lake semantic model (TMDL), T-SQL |
-| [cicd-azure-devops-fabric](samples/cicd-azure-devops-fabric/) | One artifact released to DEV, QA and PROD with stage values in a parameter file, pull-request checks, and the metadata database released in the same run | Azure DevOps YAML pipelines, fabric-cicd, SqlPackage, Python |
-| [platform-standards-linter](samples/platform-standards-linter/) | A written rule set, a linter for the rules a machine can check, a review checklist for the rest, and an additive fix to a shared procedure | Python, Fabric git format, TMDL, T-SQL |
-| [synapse-to-fabric-migration](samples/synapse-to-fabric-migration/) | A simulated Synapse workspace moved to Fabric in waves: an inventory that grades every object, pipeline and notebook converters with a manual-review list, a dedicated-pool T-SQL compatibility check, parity on old vs new extracts; plus multi-tenant Microsoft Graph ingestion with tenant-scoped reads | Python, Fabric data pipelines and notebooks, Fabric Warehouse T-SQL, fabric-cicd, Microsoft Graph REST |
+| Project | What it is for | How it works | Main technologies |
+|---|---|---|---|
+| [conformed-dimensions-scd2](projects/conformed-dimensions-scd2/) | **Every report uses the same customers, products and plants, with their full history**, even when they come from two SAP source systems. | Conformed Gold dimensions (Kimball) from one template and a shared library: business keys from control tables, SCD Type 2, the two SAP source systems harmonised field by field, text-language preference, -1 / -2 members, DQ checks | Fabric notebooks, PySpark, T-SQL metadata |
+| [orchestration-dependency-layers](projects/orchestration-dependency-layers/) | **Loads run in the right order and in parallel, and a broken dimension stops the fact build** before wrong figures reach a report. | Dimension loads ordered in dependency layers from control tables, parallel inside a layer, a failure gate before the fact build; idempotent daily and incremental snapshots | Fabric data pipelines, PySpark, Delta `replaceWhere`, T-SQL |
+| [metadata-driven-file-ingestion](projects/metadata-driven-file-ingestion/) | **Business teams' Excel files (budgets, targets, price lists) reach the platform by adding one row,** not by writing new code. | Files registered as control rows and loaded raw to Bronze by one reusable notebook per load group | Fabric data pipelines, PySpark, openpyxl, T-SQL |
+| [near-real-time-sap-cdc](projects/near-real-time-sap-cdc/) | **Shop-floor figures from SAP every 12 minutes instead of the next morning,** without reprocessing what did not change. | SAP change data capture with a change gate at every layer: Silver only for tables whose Bronze version moved, Gold only when Silver changed; one log row per object and cycle, a health gate that fails the run, freshness statistics; the 20-minute SLA measured on the latency of cycles that carried new data, from T-SQL views over the run log (no Spark) | Fabric data pipelines, mirrored database, materialized lake views, PySpark, Direct Lake semantic model (TMDL), T-SQL |
+| [sap-profitability-cost-mapping](projects/sap-profitability-cost-mapping/) | **Profitability figures stay right when column names change:** a cost line that had dropped to zero comes back, and the fix is proven to move nothing else. | A shared PySpark transformation picks the cost fields by SAP field code from control rows (empty = 0, missing = warning, two columns = error), margins built on them, and a before/after reconciliation, column by column and row by row, that must first find planted faults | Fabric notebooks and pipelines, PySpark, T-SQL control tables |
+| [data-quality-monitoring](projects/data-quality-monitoring/) | **Wrong data is caught before the business sees it:** the run turns red, and every check keeps its result. | Data-quality checks as control rows, one stored result per check and run, freshness from the source age, a pipeline that fails when the data is wrong; table lineage and a permissions history | Fabric notebooks and pipelines, PySpark, Direct Lake semantic model (TMDL), T-SQL |
+| [report-performance-tuning](projects/report-performance-tuning/) | **Slow Power BI pages made fast, with every figure proven unchanged.** | The real visual query from Performance Analyzer exports, slow and fast measures side by side, a value-band table built in Gold, and a guard that reports no speed-up unless the result rows match | Power BI semantic model (TMDL), DAX, Fabric notebook, Python, T-SQL |
+| [pbir-front-end-test](projects/pbir-front-end-test/) | **Every report page checked before release:** fields, matrices, buttons, bookmarks and slicer combinations. | A test of a PBIR report against its TMDL model (every field exists, matrices bound, saved levels keyed right, buttons and bookmarks land), then a click-through plan of every tab, matrix level and slicer alone, in pairs and all together | Python, PBIR, TMDL |
+| [cicd-azure-devops-fabric](projects/cicd-azure-devops-fabric/) | **Changes reach production the same way every time:** reviewed, checked and released as one package to DEV, QA and PROD. | One artifact released to DEV, QA and PROD with stage values in a parameter file, pull-request checks, and the metadata database released in the same run; pipeline schedules switched per stage (off in git, on in QA) | Azure DevOps YAML pipelines, fabric-cicd, SqlPackage, Python |
+| [cherry-pick-hotfix-promotion](projects/cherry-pick-hotfix-promotion/) | **One urgent fix reaches the next stage without redeploying the platform:** cherry-picked, reviewed, released to one workspace and proven in figures. | A promote branch built from the target with scope refusal, a one-workspace fabric-cicd release scope, a pre-release check of what would be published, and a before/after comparison with planted faults | Git, Azure DevOps YAML with approvals, fabric-cicd, Python |
+| [platform-standards-linter](projects/platform-standards-linter/) | **Every team builds the same way:** written rules, and a tool that checks the ones a machine can check before review. | A written rule set, a linter for the rules a machine can check, a review checklist for the rest, and an additive fix to a shared procedure | Python, Fabric git format, TMDL, T-SQL |
+| [synapse-to-fabric-migration](projects/synapse-to-fabric-migration/) | **A Synapse estate moves to Fabric in planned waves, with proof that the new results match the old.** | An inventory that grades every object, pipeline and notebook converters with a manual-review list, a dedicated-pool T-SQL compatibility check, parity on old vs new extracts; plus multi-tenant Microsoft Graph ingestion with tenant-scoped reads | Python, Fabric data pipelines and notebooks, Fabric Warehouse T-SQL, fabric-cicd, Microsoft Graph REST |
 
-Each sample folder has its own README with what it shows, its files, how to run its tests and what it leaves out. [CONVENTIONS.md](CONVENTIONS.md) describes the layout and the rules the samples follow.
+Each project folder has its own README with what it shows, its files, how to run its tests and what it leaves out. [HOW_TO_READ.md](HOW_TO_READ.md) explains the names you will see (they are invented, because client work is confidential) and what each folder holds. [KIMBALL_REFERENCES.md](KIMBALL_REFERENCES.md) lists every technique from Kimball's framework that the projects use, with chapter and page.
 
 ## Running the tests
 
@@ -49,7 +53,7 @@ The tests run locally on Windows with Python 3.8 to 3.11 and Java 8 or later. Lo
    .venv\Scripts\python -m pip install pyspark==3.5.3 pandas pytest openpyxl
    ```
 
-3. Run every sample's tests, each sample in its own process:
+3. Run every project's tests, each project in its own process:
 
    ```
    .venv\Scripts\python tools\run_all_tests.py
@@ -57,10 +61,10 @@ The tests run locally on Windows with Python 3.8 to 3.11 and Java 8 or later. Lo
 
    It prints one summary line per test folder and exits with code 1 if any folder failed.
 
-To run one sample only:
+To run one project only:
 
 ```
-.venv\Scripts\python -m pytest samples/<name>/tests
+.venv\Scripts\python -m pytest projects/<name>/tests
 ```
 
 The tests need no Fabric workspace and no network. Notebook cells that only work inside Fabric start with `# fabric-only` and are skipped by the local loader in `tools/notebook_loader.py`.

@@ -16,7 +16,7 @@ SUMMARY = re.compile(r"(\d+ (passed|failed|error)[^\n]*) in [\d.]+s")
 def test_folders():
     """The shared tools tests first, then each sample's tests folder in project order."""
     folders = [ROOT / "tools"]
-    folders += sorted(p for p in (ROOT / "samples").glob("*/tests") if p.is_dir())
+    folders += sorted(p for p in (ROOT / "projects").glob("*/tests") if p.is_dir())
     return folders
 
 

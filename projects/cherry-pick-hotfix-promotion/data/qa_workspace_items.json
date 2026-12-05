@@ -1,0 +1,4 @@
+[
+  { "name": "nb_load_silver_sales", "type": "Notebook" },
+  { "name": "nb_transform_profitability", "type": "Notebook" }
+]

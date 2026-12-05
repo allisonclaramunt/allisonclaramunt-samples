@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1330" viewBox="0 0 1240 1330"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1330" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Data model: the key control rows, the Silver inputs of both SAP systems and the Gold dimensions</text>
+<rect x="30" y="60" width="1180" height="250" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="80.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">sqldb_meta (schema meta)</text>
+<rect x="50" y="95" width="560" height="192" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="62" y="116" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b5e20">meta.column_map</text>
+<text x="62" y="133" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the fields of each Silver table, and which of them form the SAP key;</text>
+<text x="62" y="149" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">table_name + column_name is unique (18 seed rows)</text>
+<text x="62" y="165" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">seed: KNA1 key MANDT, KUNNR; T005 key MANDT, LAND1; T005T key MANDT, SPRAS, LAND1</text>
+<line x1="58" y1="175" x2="602" y2="175" stroke="#2e7d32" stroke-width="0.8" opacity="0.6"/>
+<text x="62" y="189" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">column_map_id</text>
+<text x="180" y="189" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2e7d32">PK</text>
+<text x="214" y="189" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">identity</text>
+<text x="62" y="206" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">table_name</text>
+<text x="214" y="206" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">SAP table: KNA1, T005, T005T</text>
+<text x="62" y="223" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">column_name</text>
+<text x="214" y="223" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">SAP field, for example KUNNR</text>
+<text x="62" y="240" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">data_type</text>
+<text x="214" y="240" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">for example nvarchar(10)</text>
+<text x="62" y="257" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">is_key</text>
+<text x="214" y="257" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">&#x27;X&#x27; = a field of the SAP primary key</text>
+<text x="62" y="274" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">column_order</text>
+<text x="214" y="274" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the field&#x27;s position in the table</text>
+<rect x="640" y="95" width="550" height="193" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="652" y="116" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#1b5e20">meta.dq_check</text>
+<text x="652" y="133" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">one row per check on a Gold table, run by the platform&#x27;s DQ engine</text>
+<text x="652" y="149" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">after the load; check_name + target_table is unique</text>
+<line x1="648" y1="159" x2="1182" y2="159" stroke="#2e7d32" stroke-width="0.8" opacity="0.6"/>
+<text x="652" y="173" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">dq_check_id</text>
+<text x="770" y="173" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2e7d32">PK</text>
+<text x="804" y="173" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">identity</text>
+<text x="652" y="190" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">check_name</text>
+<text x="804" y="190" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">one of the three rules at the bottom</text>
+<text x="652" y="207" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">target_table</text>
+<text x="770" y="207" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#2e7d32">FK</text>
+<text x="804" y="207" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the Gold table: lh_gold.dim_&lt;dimension&gt;</text>
+<text x="652" y="224" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">severity</text>
+<text x="804" y="224" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">stop (fails the run) or warn (reports only)</text>
+<text x="652" y="241" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">rule_text</text>
+<text x="804" y="241" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the rule in plain words</text>
+<text x="652" y="258" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">check_sql</text>
+<text x="804" y="258" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Spark SQL that returns the failing rows</text>
+<text x="652" y="275" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">is_active</text>
+<text x="804" y="275" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">1 = the engine runs it</text>
+<rect x="30" y="350" width="490" height="665" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="370.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">lh_silver (Silver)</text>
+<rect x="45" y="390" width="460" height="176" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="57" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">sys_a_t005, sys_b_t005</text>
+<text x="57" y="428" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">country master T005, one table per system;</text>
+<text x="57" y="444" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">one row per change</text>
+<line x1="53" y1="454" x2="497" y2="454" stroke="#546e7a" stroke-width="0.8" opacity="0.6"/>
+<text x="57" y="468" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">source_system</text>
+<text x="209" y="468" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">SYS_A or SYS_B</text>
+<text x="57" y="485" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">valid_from</text>
+<text x="209" y="485" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the day this change row starts</text>
+<text x="57" y="502" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">MANDT</text>
+<text x="209" y="502" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">SAP client: a key field, never in Gold</text>
+<text x="57" y="519" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">LAND1</text>
+<text x="175" y="519" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#546e7a">BK</text>
+<text x="209" y="519" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">country code</text>
+<text x="57" y="536" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">WAERS</text>
+<text x="209" y="536" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">currency</text>
+<text x="57" y="553" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">INTCA</text>
+<text x="209" y="553" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">ISO country code</text>
+<rect x="45" y="586" width="460" height="176" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="57" y="607" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">sys_a_t005t, sys_b_t005t</text>
+<text x="57" y="624" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">country names T005T: one row per country,</text>
+<text x="57" y="640" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">language and change</text>
+<line x1="53" y1="650" x2="497" y2="650" stroke="#546e7a" stroke-width="0.8" opacity="0.6"/>
+<text x="57" y="664" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">source_system</text>
+<text x="209" y="664" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">SYS_A or SYS_B</text>
+<text x="57" y="681" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">valid_from</text>
+<text x="209" y="681" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the day this change row starts</text>
+<text x="57" y="698" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">MANDT</text>
+<text x="209" y="698" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">SAP client: dropped from the key</text>
+<text x="57" y="715" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">SPRAS</text>
+<text x="209" y="715" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">language: E, D, ES, FR; dropped from the key</text>
+<text x="57" y="732" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">LAND1</text>
+<text x="175" y="732" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#546e7a">BK</text>
+<text x="209" y="732" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">country code</text>
+<text x="57" y="749" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">LANDX</text>
+<text x="209" y="749" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the country name</text>
+<rect x="45" y="782" width="460" height="210" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="57" y="803" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">sys_a_kna1, sys_b_kna1</text>
+<text x="57" y="820" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">customer master KNA1, one table per system;</text>
+<text x="57" y="836" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">one row per change</text>
+<line x1="53" y1="846" x2="497" y2="846" stroke="#546e7a" stroke-width="0.8" opacity="0.6"/>
+<text x="57" y="860" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">source_system</text>
+<text x="209" y="860" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">SYS_A or SYS_B</text>
+<text x="57" y="877" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">valid_from</text>
+<text x="209" y="877" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the day this change row starts</text>
+<text x="57" y="894" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">MANDT</text>
+<text x="209" y="894" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">SAP client: a key field, never in Gold</text>
+<text x="57" y="911" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">KUNNR</text>
+<text x="175" y="911" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#546e7a">BK</text>
+<text x="209" y="911" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">customer number, leading zeros kept</text>
+<text x="57" y="928" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">NAME1, ORT01</text>
+<text x="209" y="928" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">name, city</text>
+<text x="57" y="945" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">PSTLZ, LAND1</text>
+<text x="209" y="945" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">postcode, country code</text>
+<text x="57" y="962" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">SPRAS, STCEG</text>
+<text x="209" y="962" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">language, VAT number</text>
+<text x="57" y="979" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">KTOKD, LOEVM</text>
+<text x="209" y="979" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">account group, deletion flag</text>
+<rect x="650" y="350" width="570" height="715" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="664" y="370.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">lh_gold (Gold)</text>
+<rect x="665" y="390" width="450" height="227" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="677" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d3c78">dim_country</text>
+<text x="677" y="428" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">one row per version of a country,</text>
+<text x="677" y="444" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">plus the -1 and -2 rows</text>
+<line x1="673" y1="454" x2="1107" y2="454" stroke="#1565c0" stroke-width="0.8" opacity="0.6"/>
+<text x="677" y="468" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">member_key</text>
+<text x="795" y="468" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1565c0">MK</text>
+<text x="829" y="468" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the same on every version of the country</text>
+<text x="677" y="485" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">version_key</text>
+<text x="795" y="485" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1565c0">VK</text>
+<text x="829" y="485" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">new on every version; unique per row</text>
+<text x="677" y="502" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">CountryCode</text>
+<text x="795" y="502" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1565c0">BK</text>
+<text x="829" y="502" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the code, from T005.LAND1</text>
+<text x="677" y="519" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">source_system</text>
+<text x="829" y="519" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">SYS_A, or SYS_B for a SYS_B-only code</text>
+<text x="677" y="536" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">WAERS, INTCA</text>
+<text x="829" y="536" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">SYS_A wins, SYS_B fills empty fields</text>
+<text x="677" y="553" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">LANDX</text>
+<text x="829" y="553" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the name: E, then D, then local</text>
+<text x="677" y="570" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">valid_from</text>
+<text x="829" y="570" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">first day of the version</text>
+<text x="677" y="587" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">valid_to</text>
+<text x="829" y="587" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">last day; 9999-12-31 when open</text>
+<text x="677" y="604" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">is_current</text>
+<text x="829" y="604" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">true on the open version</text>
+<text x="665" y="652.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Reserved rows in both dimensions (member_key = version_key)</text>
+<rect x="665" y="662" width="64" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="673" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">keys</text>
+<rect x="729" y="662" width="40" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="737" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">code</text>
+<rect x="769" y="662" width="106" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="777" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">name</text>
+<rect x="875" y="662" width="86" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="883" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">CountryKey</text>
+<rect x="961" y="662" width="154" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="969" y="680" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">valid</text>
+<rect x="665" y="695" width="64" height="33" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="673" y="713" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">-1</text>
+<rect x="729" y="695" width="40" height="33" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="737" y="713" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">-1</text>
+<rect x="769" y="695" width="106" height="33" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="777" y="713" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">Not available</text>
+<rect x="875" y="695" width="86" height="33" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="883" y="713" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">-1</text>
+<rect x="961" y="695" width="154" height="33" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="969" y="713" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">1900-01-01 to 9999-12-31</text>
+<rect x="665" y="728" width="64" height="33" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="673" y="746" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">-2</text>
+<rect x="729" y="728" width="40" height="33" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="737" y="746" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">-2</text>
+<rect x="769" y="728" width="106" height="33" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="777" y="746" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">Not assigned</text>
+<rect x="875" y="728" width="86" height="33" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="883" y="746" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">-2</text>
+<rect x="961" y="728" width="154" height="33" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="969" y="746" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">1900-01-01 to 9999-12-31</text>
+<rect x="665" y="785" width="450" height="261" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="677" y="806" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#0d3c78">dim_customer</text>
+<text x="677" y="823" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">one row per version of a customer,</text>
+<text x="677" y="839" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">plus the -1 and -2 rows</text>
+<line x1="673" y1="849" x2="1107" y2="849" stroke="#1565c0" stroke-width="0.8" opacity="0.6"/>
+<text x="677" y="863" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">member_key</text>
+<text x="795" y="863" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1565c0">MK</text>
+<text x="829" y="863" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the same on every version of the customer</text>
+<text x="677" y="880" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">version_key</text>
+<text x="795" y="880" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1565c0">VK</text>
+<text x="829" y="880" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">new on every version; unique per row</text>
+<text x="677" y="897" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">CustomerCode</text>
+<text x="795" y="897" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1565c0">BK</text>
+<text x="829" y="897" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the code, from KNA1.KUNNR</text>
+<text x="677" y="914" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">source_system</text>
+<text x="829" y="914" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">SYS_A, or SYS_B for a SYS_B-only code</text>
+<text x="677" y="931" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">NAME1 to LOEVM</text>
+<text x="829" y="931" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the other KNA1 fields but MANDT;</text>
+<text x="829" y="948" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">SYS_A wins, SYS_B fills empty fields</text>
+<text x="677" y="965" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">LAND1</text>
+<text x="829" y="965" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">the country code, kept next to its key</text>
+<text x="677" y="982" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">CountryKey</text>
+<text x="795" y="982" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#1565c0">FK</text>
+<text x="829" y="982" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">member_key of dim_country, or -1 / -2</text>
+<text x="677" y="999" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">valid_from</text>
+<text x="829" y="999" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">first day of the version</text>
+<text x="677" y="1016" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">valid_to</text>
+<text x="829" y="1016" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">last day; 9999-12-31 when open</text>
+<text x="677" y="1033" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">is_current</text>
+<text x="829" y="1033" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">true on the open version</text>
+<path d="M450,287 L450,388" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="454" y="320" width="179.6" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="458" y="332.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">is_key flags per SAP table</text>
+<path d="M900,288 L900,388" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="904" y="320" width="87.19999999999999" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="908" y="332.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">target_table</text>
+<path d="M505,478.0 L663,478.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="534.8" y="460.0" width="100.39999999999999" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="585" y="472.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">nb_dim_country</text>
+<path d="M505,674.0 L585,674.0 L585,560 L663,560" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<path d="M505,887.0 L663,887.0" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="531.5" y="869.0" width="107.0" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="585" y="881.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">nb_dim_customer</text>
+<path d="M1115,978 L1160,978 L1160,464 L1117,464" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1164" y="703.0" width="34.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1168" y="715.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">many</text>
+<rect x="1164" y="719.0" width="47.599999999999994" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1168" y="731.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">to one</text>
+<text x="30" y="1098" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13" font-weight="700" fill="#263238">The 6 seed rows of meta.dq_check: the same three stop rules for each dimension</text>
+<rect x="30" y="1110" width="200" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">check_name</text>
+<rect x="230" y="1110" width="330" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="238" y="1128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">target_table</text>
+<rect x="560" y="1110" width="80" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="568" y="1128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">severity</text>
+<rect x="640" y="1110" width="570" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="648" y="1128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">rule_text (check_sql returns the rows that break it)</text>
+<rect x="30" y="1143" width="200" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">one_current_version</text>
+<rect x="230" y="1143" width="330" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="238" y="1161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">lh_gold.dim_customer and lh_gold.dim_country</text>
+<rect x="560" y="1143" width="80" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="568" y="1161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">stop</text>
+<rect x="640" y="1143" width="570" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="648" y="1161" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Every member has exactly one current version</text>
+<rect x="30" y="1176" width="200" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1194" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">no_gaps_or_overlaps</text>
+<rect x="230" y="1176" width="330" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="238" y="1194" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">lh_gold.dim_customer and lh_gold.dim_country</text>
+<rect x="560" y="1176" width="80" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="568" y="1194" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">stop</text>
+<rect x="640" y="1176" width="570" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="648" y="1194" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Each version starts the day after the previous one ends</text>
+<rect x="30" y="1209" width="200" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="38" y="1227" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">unique_version_key</text>
+<rect x="230" y="1209" width="330" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="238" y="1227" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">lh_gold.dim_customer and lh_gold.dim_country</text>
+<rect x="560" y="1209" width="80" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="568" y="1227" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">stop</text>
+<rect x="640" y="1209" width="570" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="648" y="1227" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">No two rows share a version key</text>
+<text x="30" y="1262" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Key markers: PK primary key, BK business key (the SAP code), MK member key, VK version key, FK points to another table. The dashed frames are where the tables live.</text>
+<text x="30" y="1279" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">The same three rules also run inside each dimension notebook during the load (diagram 02).</text>
+<text x="30" y="1310" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1297" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1310" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="1297" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="283.29999999999995" y="1310" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="440.19999999999993" y="1297" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="462.19999999999993" y="1310" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text></svg>

@@ -1,0 +1,27 @@
+relationship inventory_to_date
+	fromColumn: fact_inventory_position.snapshot_date_key
+	toColumn: dim_date.date_key
+
+relationship inventory_to_material
+	fromColumn: fact_inventory_position.material_key
+	toColumn: dim_material.material_key
+
+relationship inventory_to_plant
+	fromColumn: fact_inventory_position.plant_key
+	toColumn: dim_plant.plant_key
+
+relationship order_line_to_date
+	fromColumn: fact_sales_order_line.order_date_key
+	toColumn: dim_date.date_key
+
+relationship order_line_to_material
+	fromColumn: fact_sales_order_line.material_key
+	toColumn: dim_material.material_key
+
+relationship order_line_to_plant
+	fromColumn: fact_sales_order_line.plant_key
+	toColumn: dim_plant.plant_key
+
+relationship order_line_to_unit
+	fromColumn: fact_sales_order_line.unit_key
+	toColumn: dim_unit_of_measure.unit_key

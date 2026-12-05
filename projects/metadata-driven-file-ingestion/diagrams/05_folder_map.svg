@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1009" viewBox="0 0 1240 1009"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1009" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Folder map: what each file is, and which step it serves</text>
+<rect x="30" y="60" width="1180" height="261" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="80.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">sql/  T-SQL for the control tables in sqldb_meta (schema meta)</text>
+<rect x="60" y="92" width="300" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="109" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">File or folder</text>
+<rect x="360" y="92" width="520" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="109" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">What it is</text>
+<rect x="880" y="92" width="300" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="109" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Serves</text>
+<rect x="60" y="123" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="140" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">01_meta_file_registry.sql</text>
+<rect x="360" y="123" width="520" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="140" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">meta.file_registry: one row per file</text>
+<rect x="880" y="123" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="140" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Set-up; read in step 1 (view)</text>
+<rect x="60" y="154" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="171" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">02_meta_load_group_file.sql</text>
+<rect x="360" y="154" width="520" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="171" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">meta.load_group_file: which files a load group loads</text>
+<rect x="880" y="154" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="171" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Set-up; read in step 1 (view)</text>
+<rect x="60" y="185" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="202" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">03_v_file_orchestration.sql</text>
+<rect x="360" y="185" width="520" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="202" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">meta.v_file_orchestration: the active files of a group</text>
+<rect x="880" y="185" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="202" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Step 1: the Lookup reads it</text>
+<rect x="60" y="216" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="233" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">04_meta_run_log.sql</text>
+<rect x="360" y="216" width="520" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="233" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">meta.run_log and meta.usp_log_file_failure</text>
+<rect x="880" y="216" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="233" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Step 4a: logs a failed file</text>
+<rect x="60" y="247" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="264" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">05_seed_file_registry.sql</text>
+<rect x="360" y="247" width="520" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="264" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">five fictitious files in two load groups, guarded</text>
+<rect x="880" y="247" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="264" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Set-up: the first control rows</text>
+<rect x="60" y="278" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="295" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">06_register_new_file_example.sql</text>
+<rect x="360" y="278" width="520" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="295" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">onboarding a new file: two rows, a check, rollback</text>
+<rect x="880" y="278" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="295" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Adding a file later</text>
+<rect x="30" y="339" width="1180" height="137" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="359.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">fabric/  Fabric items in git format</text>
+<rect x="60" y="371" width="300" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="388" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">File or folder</text>
+<rect x="360" y="371" width="520" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="388" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">What it is</text>
+<rect x="880" y="371" width="300" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="388" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Serves</text>
+<rect x="60" y="402" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="419" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">pl_load_files.DataPipeline/</text>
+<rect x="360" y="402" width="520" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="419" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">parameter load_group; Lookup, ForEach of 10, failure log, check</text>
+<rect x="880" y="402" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="419" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Steps 1 to 6</text>
+<rect x="60" y="433" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="450" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">nb_load_file.Notebook/</text>
+<rect x="360" y="433" width="520" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="450" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the loader: newest match, text read, lineage, REPLACE or FULL</text>
+<rect x="880" y="433" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="450" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Step 3, once per file</text>
+<rect x="30" y="494" width="1180" height="230" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="514.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">tests/  pytest on local Spark; no Excel file is stored</text>
+<rect x="60" y="526" width="300" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="543" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">File or folder</text>
+<rect x="360" y="526" width="520" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="543" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">What it is</text>
+<rect x="880" y="526" width="300" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="543" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Serves</text>
+<rect x="60" y="557" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="574" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">conftest.py</text>
+<rect x="360" y="557" width="520" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="574" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">builds the workbooks, in-memory Bronze, run_load_group</text>
+<rect x="880" y="557" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="574" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Plays steps 1 to 3 locally</text>
+<rect x="60" y="588" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="605" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_file_pattern_matching.py</text>
+<rect x="360" y="588" width="520" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="605" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">which file is picked, which source tag it gets</text>
+<rect x="880" y="588" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="605" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Proves step 3</text>
+<rect x="60" y="619" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="636" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_excel_read_as_text.py</text>
+<rect x="360" y="619" width="520" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="636" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">every value as text, Delta-safe names, lineage</text>
+<rect x="880" y="619" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="636" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Proves step 3</text>
+<rect x="60" y="650" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="667" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_replace_and_full_writes.py</text>
+<rect x="360" y="650" width="520" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="667" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">REPLACE and FULL never duplicate rows</text>
+<rect x="880" y="650" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="667" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Proves step 3</text>
+<rect x="60" y="681" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="698" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_load_group_run.py</text>
+<rect x="360" y="681" width="520" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="698" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">one bad file fails alone; a new file is only control rows</text>
+<rect x="880" y="681" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="698" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Proves steps 2 to 4</text>
+<rect x="30" y="742" width="1180" height="199" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="762.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Top level and diagrams/</text>
+<rect x="60" y="774" width="300" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="791" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">File or folder</text>
+<rect x="360" y="774" width="520" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="791" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">What it is</text>
+<rect x="880" y="774" width="300" height="31" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="791" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Serves</text>
+<rect x="60" y="805" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="822" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">README.md</text>
+<rect x="360" y="805" width="520" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="822" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">this guide, section by section</text>
+<rect x="880" y="805" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="822" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Reading</text>
+<rect x="60" y="836" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="853" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">diagram.md</text>
+<rect x="360" y="836" width="520" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="853" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the flow as one Mermaid diagram (GitHub renders it)</text>
+<rect x="880" y="836" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="853" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Reading</text>
+<rect x="60" y="867" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="884" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">diagrams/*.svg</text>
+<rect x="360" y="867" width="520" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="884" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the pictures in the README</text>
+<rect x="880" y="867" width="300" height="31" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="884" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Reading</text>
+<rect x="60" y="898" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="67" y="915" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">diagrams/source/diagrams.py</text>
+<rect x="360" y="898" width="520" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="367" y="915" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">draws every picture with tools/diagrams/svgkit.py</text>
+<rect x="880" y="898" width="300" height="31" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="887" y="915" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">Re-drawing</text>
+<text x="30" y="971" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Steps = the numbers in 02_pipeline_run.svg: 1 Lookup, 2 ForEach, 3 Load file, 4a/4b a failed file, 5 any file failed, 6 fail the run.</text>
+<text x="30" y="993" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Set-up = run once in each environment before the first load.</text></svg>

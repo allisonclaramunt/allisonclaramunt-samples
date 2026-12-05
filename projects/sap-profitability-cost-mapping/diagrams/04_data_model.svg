@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="910" viewBox="0 0 1240 910"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="910" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Data model: the control tables, the coverage view and the Gold fact</text>
+<text x="40" y="70.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#37474f">meta.load_table (01)</text>
+<rect x="40" y="82" width="150" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="100" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Column</text>
+<rect x="190" y="82" width="220" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="198" y="100" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Meaning</text>
+<rect x="40" y="115" width="150" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="133" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">load_group</text>
+<rect x="190" y="115" width="220" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="198" y="133" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">profitability</text>
+<rect x="40" y="148" width="150" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">source_system</text>
+<rect x="190" y="148" width="220" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="198" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">SYS_A, SYS_B</text>
+<rect x="40" y="181" width="150" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="199" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sap_table</text>
+<rect x="190" y="181" width="220" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="198" y="199" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">CE1OC01, CE1OC02</text>
+<rect x="40" y="214" width="150" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="232" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">silver_table</text>
+<rect x="190" y="214" width="220" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="198" y="232" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">lh_silver.profitability.&lt;table&gt;</text>
+<rect x="40" y="247" width="150" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="265" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">is_active</text>
+<rect x="190" y="247" width="220" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="198" y="265" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">1 = in the run</text>
+<text x="450" y="70.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#37474f">meta.column_map (02)</text>
+<rect x="450" y="82" width="150" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="458" y="100" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Column</text>
+<rect x="600" y="82" width="230" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="608" y="100" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Meaning</text>
+<rect x="450" y="115" width="150" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="458" y="133" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sap_table</text>
+<rect x="600" y="115" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="608" y="133" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">CE1OC02</text>
+<rect x="450" y="148" width="150" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="458" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">source_column</text>
+<rect x="600" y="148" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="608" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">SAP field: VV216</text>
+<rect x="450" y="181" width="150" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="458" y="199" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">silver_column</text>
+<rect x="600" y="181" width="230" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="608" y="199" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">&lt;long name&gt;_&lt;field&gt;</text>
+<rect x="450" y="214" width="150" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="458" y="232" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238"></text>
+<rect x="600" y="214" width="230" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="608" y="232" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">e.g. not_set_VV216</text>
+<text x="870" y="70.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#37474f">meta.kpi_field (03)</text>
+<rect x="870" y="82" width="130" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="878" y="100" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Column</text>
+<rect x="1000" y="82" width="200" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="1008" y="100" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Meaning</text>
+<rect x="870" y="115" width="130" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="878" y="133" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">kpi_name</text>
+<rect x="1000" y="115" width="200" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1008" y="133" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_costs, ...</text>
+<rect x="870" y="148" width="130" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="878" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">source_system</text>
+<rect x="1000" y="148" width="200" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="1008" y="166" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">SYS_A, SYS_B</text>
+<rect x="870" y="181" width="130" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="878" y="199" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sap_table</text>
+<rect x="1000" y="181" width="200" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1008" y="199" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">CE1OC02</text>
+<rect x="870" y="214" width="130" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="878" y="232" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sap_field</text>
+<rect x="1000" y="214" width="200" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="1008" y="232" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">VV216 (a code)</text>
+<rect x="870" y="247" width="130" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="878" y="265" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">sign</text>
+<rect x="1000" y="247" width="200" height="33" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="1008" y="265" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-1 cost, +1 credit</text>
+<path d="M640,250 L640,330" fill="none" stroke="#455a64" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="646" y="282" width="186.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="650" y="294.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">name ends with _&lt;sap_field&gt;</text>
+<path d="M1035,270 L1035,360 L842,360" fill="none" stroke="#455a64" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<rect x="440" y="332" width="400" height="84" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="640.0" y="360.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">meta.v_kpi_field_coverage (03)</text>
+<text x="640.0" y="377.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">per KPI field: how many Silver columns</text>
+<text x="640.0" y="394.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">1 = ok, 0 = warning, 2+ = the run stops</text>
+<text x="40" y="470.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#37474f">gold.fact_profitability (one row per CO-PA line item and currency type)</text>
+<rect x="40" y="482" width="150" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="500" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Group</text>
+<rect x="190" y="482" width="640" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="198" y="500" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Columns</text>
+<rect x="830" y="482" width="370" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="838" y="500" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Where they come from</text>
+<rect x="40" y="515" width="150" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="533" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Key</text>
+<rect x="190" y="515" width="640" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="198" y="533" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">source_system, document_number_BELNR, item_POSNR,</text>
+<text x="198" y="550" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">currency_type_PALEDGER</text>
+<rect x="830" y="515" width="370" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="838" y="533" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the run and Silver</text>
+<rect x="40" y="565" width="150" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="583" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Time</text>
+<rect x="190" y="565" width="640" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="198" y="583" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">fiscal_year (from period_PERIO = YYYYPPP)</text>
+<rect x="830" y="565" width="370" height="33" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="838" y="583" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">computed</text>
+<rect x="40" y="598" width="150" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="616" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Silver columns</text>
+<rect x="190" y="598" width="640" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="198" y="616" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">every Silver column of both SAP systems, raw:</text>
+<text x="198" y="633" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">components_VV210 (SYS_A), not_set_VV216 (SYS_B), ...</text>
+<rect x="830" y="598" width="370" height="50" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="838" y="616" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">lh_silver, unchanged</text>
+<rect x="40" y="648" width="150" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="666" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">KPIs</text>
+<rect x="190" y="648" width="640" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="198" y="666" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">ex_factory_sales, material_costs, raw_material_costs,</text>
+<text x="198" y="683" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">production_costs, fixed_production_costs</text>
+<rect x="830" y="648" width="370" height="50" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="838" y="666" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">sign x SAP fields from meta.kpi_field</text>
+<rect x="40" y="698" width="150" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="716" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">Margins</text>
+<rect x="190" y="698" width="640" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="198" y="716" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">material_margin = sales + material</text>
+<text x="198" y="733" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">net_contribution = material_margin + production</text>
+<text x="198" y="750" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">gross_margin = net_contribution + fixed production</text>
+<rect x="830" y="698" width="370" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="838" y="716" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">sums of the KPIs (costs are negative)</text>
+<text x="40" y="820.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">A column of the other SAP system is empty on a row: the union keeps every column of both SAP systems.</text>
+<text x="40" y="837.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">The checks find a field by its code and use the column that has a value on that row.</text>
+<text x="30" y="890" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="877" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="890" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text></svg>

@@ -1,0 +1,12 @@
+# Stage values for fabric-cicd (find_replace) of the workspace folder "orchestrate".
+#
+# A full release publishes this folder too; a hotfix release does not touch it (release/release_scope.yml
+# names only "process"), so the pipelines and their schedules in the target stage stay as they are.
+
+find_replace:
+  # Workspace of the "process" folder: the pipeline calls its notebooks there
+  - find_value: "00000000-0000-0000-0000-0000000022a1"
+    replace_value:
+      DEV: "00000000-0000-0000-0000-0000000022a1"
+      QA: "00000000-0000-0000-0000-0000000022b1"
+      PROD: "00000000-0000-0000-0000-0000000022c1"

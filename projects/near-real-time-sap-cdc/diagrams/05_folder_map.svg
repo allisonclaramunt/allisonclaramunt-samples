@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1040" viewBox="0 0 1240 1040"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="1040" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Folder map: every folder and file, and when it is used</text>
+<rect x="30" y="55" width="280" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="170.0" y="77.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Set-up, once</text>
+<text x="170.0" y="94.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">sql/01 to 05 in sqldb_meta</text>
+<rect x="330" y="55" width="280" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="470.0" y="77.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Every 12 minutes</text>
+<text x="470.0" y="94.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">pl_cycle_intraday: steps 1 to 8</text>
+<path d="M310,83 L328,83" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="630" y="55" width="280" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="770.0" y="77.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Any time</text>
+<text x="770.0" y="94.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">SLA views, model, report</text>
+<path d="M610,83 L628,83" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="930" y="55" width="280" height="56" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1070.0" y="77.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">On a laptop</text>
+<text x="1070.0" y="94.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">pytest with the data/ files</text>
+<text x="46" y="150" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">Folder / file</text>
+<text x="370" y="150" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">What it is</text>
+<text x="910" y="150" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">When it is used</text>
+<rect x="30" y="162" width="1180" height="166" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">fabric/</text>
+<text x="112.69999999999999" y="184" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the Fabric items, in git format</text>
+<line x1="38" y1="194" x2="1202" y2="194" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">pl_cycle_intraday.DataPipeline/</text>
+<text x="370" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the cycle: lookups, Silver gate per table, Gold gate, health, Fail</text>
+<text x="910" y="210" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">steps 1 to 8, every 12 minutes</text>
+<text x="46" y="231" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">nb_read_bronze_versions.Notebook/</text>
+<text x="370" y="231" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">latest Delta version per mirrored table, pure Python</text>
+<text x="910" y="231" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">step 2</text>
+<text x="46" y="252" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">nb_refresh_silver_view.Notebook/</text>
+<text x="370" y="252" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">creates the rename-only view if missing, then refreshes it</text>
+<text x="910" y="252" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">step 3a</text>
+<text x="46" y="273" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">nb_refresh_gold_workcentre.Notebook/</text>
+<text x="370" y="273" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the change gate, the Gold logic, the log row it returns</text>
+<text x="910" y="273" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">step 5a</text>
+<text x="46" y="294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">nb_check_cycle_health.Notebook/</text>
+<text x="370" y="294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">cycle health; the freshness statistics in Python</text>
+<text x="910" y="294" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">step 7</text>
+<text x="46" y="315" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">sm_production_hours.SemanticModel/</text>
+<text x="370" y="315" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">Direct Lake model in TMDL: 1 fact, 2 dimensions, 3 measures</text>
+<text x="910" y="315" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">reads Gold after step 5a</text>
+<rect x="30" y="340" width="1180" height="145" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="362" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">sql/</text>
+<text x="88.4" y="362" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">T-SQL of sqldb_meta, and the Silver view in Spark SQL</text>
+<line x1="38" y1="372" x2="1202" y2="372" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="388" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">01_meta_load_table.sql</text>
+<text x="370" y="388" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">driver table + 6 seed rows, column map table, v_cycle_tables</text>
+<text x="910" y="388" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">set-up; read at steps 1 and 3a</text>
+<text x="46" y="409" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">02_meta_run_log.sql</text>
+<text x="370" y="409" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">run log, usp_log_run, usp_mark_silver_refreshed, v_gold_gate</text>
+<text x="910" y="409" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">set-up; used at steps 3 to 6</text>
+<text x="46" y="430" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">03_freshness_views.sql</text>
+<text x="370" y="430" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">gaps between Gold refreshes, median / max, windows over 20 minutes</text>
+<text x="910" y="430" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">set-up; read any time</text>
+<text x="46" y="451" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">04_silver_mlv.sql</text>
+<text x="370" y="451" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the rename-only view of AFRU (lh_silver)</text>
+<text x="910" y="451" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the text step 3a creates</text>
+<text x="46" y="472" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">05_sla_measures.sql</text>
+<text x="370" y="472" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">cycle log, Gold stamp, the SLA views: latency, data age, failed cycles</text>
+<text x="910" y="472" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">set-up; written every run, read any time</text>
+<rect x="30" y="497" width="1180" height="61" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="519" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">sla/</text>
+<text x="88.4" y="519" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the SLA reading in plain Python, for the tests</text>
+<line x1="38" y1="529" x2="1202" y2="529" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="545" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">sla_measures.py</text>
+<text x="370" y="545" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the logic of 05_sla_measures.sql: latency, data age, cadence, failed cycles</text>
+<text x="910" y="545" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">on a laptop (pytest)</text>
+<rect x="30" y="570" width="1180" height="187" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="592" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">data/</text>
+<text x="96.5" y="592" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">small SAP-shaped CSV files, read only by the tests</text>
+<line x1="38" y1="602" x2="1202" y2="602" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="618" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">afru.csv</text>
+<text x="370" y="618" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">10 confirmations: reversals, a late posting, a duplicate</text>
+<text x="910" y="618" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">tests: Gold</text>
+<text x="46" y="639" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">operations.csv</text>
+<text x="370" y="639" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">6 operations, for the Silver join of AFKO, AFVC, AFVV, CRHD</text>
+<text x="910" y="639" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">tests: Gold</text>
+<text x="46" y="660" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">targets.csv</text>
+<text x="370" y="660" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">target hours per weekday; Sat and Sun blank</text>
+<text x="910" y="660" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">tests: Gold</text>
+<text x="46" y="681" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">column_map.csv</text>
+<text x="370" y="681" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the meta.column_map rows of AFRU and OPERATIONS</text>
+<text x="910" y="681" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">tests: Silver, Gold</text>
+<text x="46" y="702" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">run_log_sample.csv</text>
+<text x="370" y="702" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">12 cycles of log rows: skips, a failure, a missing row</text>
+<text x="910" y="702" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">tests: health, freshness</text>
+<text x="46" y="723" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">run_log_sla.csv</text>
+<text x="370" y="723" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">Gold rows of 52 cycles: evening, a night with no postings, morning</text>
+<text x="910" y="723" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">tests: SLA</text>
+<text x="46" y="744" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">cycle_run_sla.csv</text>
+<text x="370" y="744" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">the cycle log of the same 54 runs: 1 failed, 1 never finished</text>
+<text x="910" y="744" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">tests: SLA</text>
+<rect x="30" y="769" width="1180" height="82" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="46" y="791" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#1b5e20">tests/</text>
+<text x="104.6" y="791" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">pytest, local Spark except the SLA module (see 06_tests)</text>
+<line x1="38" y1="801" x2="1202" y2="801" stroke="#2e7d32" stroke-width="1"/>
+<text x="46" y="817" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">conftest.py</text>
+<text x="370" y="817" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">loads the notebooks; reads the CSVs as text; renames them like Silver</text>
+<text x="910" y="817" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">on a laptop (pytest)</text>
+<text x="46" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#1b5e20">test_nrt_*.py (6 modules)</text>
+<text x="370" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">change gate, cycle health, Gold, freshness, Silver definition, SLA</text>
+<text x="910" y="838" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">on a laptop (pytest)</text>
+<rect x="30" y="863" width="1180" height="103" rx="8" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="46" y="885" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="13.5" font-weight="700" fill="#263238">documentation</text>
+<text x="161.3" y="885" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">read by people, never by a run</text>
+<line x1="38" y1="895" x2="1202" y2="895" stroke="#90a4ae" stroke-width="1"/>
+<text x="46" y="911" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">README.md</text>
+<text x="370" y="911" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">this project explained, diagram by diagram</text>
+<text x="910" y="911" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<text x="46" y="932" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">diagram.md</text>
+<text x="370" y="932" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the cycle as a Mermaid chart</text>
+<text x="910" y="932" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<text x="46" y="953" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="600" fill="#263238">diagrams/</text>
+<text x="370" y="953" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">these pictures; source/diagrams.py draws them</text>
+<text x="910" y="953" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">-</text>
+<text x="30" y="988" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Step numbers = the execution order of 02_cycle (1 to 8; 3a and 3b after 3, 5a and 5b after 5). White = documentation, never used by a run.</text>
+<text x="30" y="1020" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="1007" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="1020" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="1007" width="16" height="16" rx="3" fill="#ffffff" stroke="#90a4ae" stroke-width="1.6"/>
+<text x="283.29999999999995" y="1020" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Note</text></svg>

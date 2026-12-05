@@ -1,0 +1,78 @@
+# Stage values for fabric-cicd (find_replace).
+#
+# The item files in fabric/ hold the DEV values, because the DEV workspace is the one synced to git.
+# At release time fabric-cicd finds each find_value in the item files and writes the value of the
+# target stage (DEV, QA or PROD) in its place.
+#
+# Rules checked on every pull request:
+# - every entry has a DEV, a QA and a PROD value;
+# - an ID in an item file is either listed here as a find_value or is the logicalId of an item.
+#
+# "$workspace.id" is a fabric-cicd dynamic value: the ID of the workspace being deployed to.
+# References between items of this repository (logicalIds) are swapped by fabric-cicd itself.
+
+find_replace:
+  # Items workspace: the workspace the release publishes to (the pipeline calls the notebook there)
+  - find_value: "00000000-0000-0000-0000-00000000a100"
+    replace_value:
+      DEV: "$workspace.id"
+      QA: "$workspace.id"
+      PROD: "$workspace.id"
+
+  # Data workspace that holds lh_gold
+  - find_value: "00000000-0000-0000-0000-00000000a001"
+    replace_value:
+      DEV: "00000000-0000-0000-0000-00000000a001"
+      QA: "00000000-0000-0000-0000-00000000b001"
+      PROD: "00000000-0000-0000-0000-00000000c001"
+
+  # lh_gold lakehouse (default lakehouse of the notebooks)
+  - find_value: "00000000-0000-0000-0000-00000000a002"
+    replace_value:
+      DEV: "00000000-0000-0000-0000-00000000a002"
+      QA: "00000000-0000-0000-0000-00000000b002"
+      PROD: "00000000-0000-0000-0000-00000000c002"
+
+  # lh_gold SQL analytics endpoint (item ID)
+  - find_value: "00000000-0000-0000-0000-00000000a003"
+    replace_value:
+      DEV: "00000000-0000-0000-0000-00000000a003"
+      QA: "00000000-0000-0000-0000-00000000b003"
+      PROD: "00000000-0000-0000-0000-00000000c003"
+
+  # lh_gold SQL analytics endpoint (host name used by pipeline lookups)
+  - find_value: "gold-dev.sql.example.com"
+    replace_value:
+      DEV: "gold-dev.sql.example.com"
+      QA: "gold-qa.sql.example.com"
+      PROD: "gold-prod.sql.example.com"
+    item_type: "DataPipeline"
+
+  # Schedule of pl_daily_load, switched per stage.
+  # The .schedules file in git is committed switched off (enabled false + UserDisabled), so the DEV workspace,
+  # which is synced to git, never runs the daily load at the same hour as QA against the same source.
+  # The release switches it on in QA. PROD stays off until it goes live there: then PROD becomes
+  # "true" here and "UserEnabled" in the next rule, a one-value change in each.
+  # is_regex: fabric-cicd replaces only what the pattern's capture group matched. The pattern accepts
+  # true and false, so the rule still works if someone commits the schedule switched on.
+  - find_value: '"enabled":\s*(true|false)'
+    replace_value:
+      DEV: "false"
+      QA: "true"
+      PROD: "false"
+    is_regex: "true"
+    item_type: "DataPipeline"
+    item_name: "pl_daily_load"
+    file_path: "**/.schedules"
+
+  # Goes with the rule above: Fabric validates the two fields together (true + UserEnabled, false + UserDisabled),
+  # so each stage gets the control type that matches its enabled value.
+  - find_value: '"enabledControlType":\s*"(UserEnabled|UserDisabled)"'
+    replace_value:
+      DEV: "UserDisabled"
+      QA: "UserEnabled"
+      PROD: "UserDisabled"
+    is_regex: "true"
+    item_type: "DataPipeline"
+    item_name: "pl_daily_load"
+    file_path: "**/.schedules"

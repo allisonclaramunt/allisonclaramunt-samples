@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="714" viewBox="0 0 1240 714"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="714" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">One run of front_end_test.py, step by step</text>
+<rect x="30" y="55" width="1180" height="560" rx="12" fill="#fafafa" stroke="#90a4ae" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="44" y="75.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#455a64">python checks/front_end_test.py fabric/rep_plant_output.Report --plan test_plan.csv</text>
+<rect x="60" y="95" width="330" height="76" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="225.0" y="118.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Read definition.pbir</text>
+<text x="225.0" y="135.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">datasetReference.byPath -&gt; the model folder</text>
+<text x="225.0" y="152.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">(--model overrides it)</text>
+<circle cx="63" cy="98" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="63" y="102.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<polygon points="560,88.0 665.0,133 560,178.0 455.0,133" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="560" y="128.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">model folder</text>
+<text x="560" y="144.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">with tables?</text>
+<path d="M390,133 L453,133" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="790" y="98" width="390" height="70" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="985.0" y="127.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Exit code 2</text>
+<text x="985.0" y="144.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">&quot;MODEL not found&quot;: nothing else runs</text>
+<path d="M665,133 L788,133" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="715.4" y="109" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="726" y="121.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">no</text>
+<rect x="60" y="215" width="330" height="76" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="225.0" y="238.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">tmdl_model.read_model</text>
+<text x="225.0" y="255.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">every tables/*.tmdl: columns, measures,</text>
+<text x="225.0" y="272.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">hierarchies and the column of each level</text>
+<circle cx="63" cy="218" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="63" y="222.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<path d="M560,178 L560,196 L225,196 L225,213" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="566" y="174" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="570" y="186.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">yes</text>
+<rect x="440" y="215" width="330" height="76" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="605.0" y="238.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">pbir_report.read_report</text>
+<text x="605.0" y="255.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">pages in tab order, visuals in tab order,</text>
+<text x="605.0" y="272.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">bookmarks and bookmarks.json</text>
+<circle cx="443" cy="218" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="443" y="222.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<path d="M390,253 L438,253" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="820" y="205" width="360" height="150" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="834" y="230.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">Six static checks</text>
+<text x="836" y="248.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">•</text>
+<text x="848" y="248.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">field: every field exists in the model</text>
+<text x="836" y="265.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">•</text>
+<text x="848" y="265.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">matrix: rows and values bound</text>
+<text x="836" y="283.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">•</text>
+<text x="848" y="283.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">level_key: saved levels keyed right</text>
+<text x="836" y="300.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">•</text>
+<text x="848" y="300.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">button: page and bookmark targets exist</text>
+<text x="836" y="318.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">•</text>
+<text x="848" y="318.25" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">bookmark: target page, list = files</text>
+<text x="836" y="335.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">•</text>
+<text x="848" y="335.75" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">tab: tabs = page folders, no empty tab</text>
+<circle cx="823" cy="208" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="823" y="212.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<path d="M770,253 L818,253" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="820" y="395" width="360" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1000.0" y="424.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Print the findings</text>
+<text x="1000.0" y="441.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">grouped by check: check, page / visual, message</text>
+<circle cx="823" cy="398" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="823" y="402.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">5</text>
+<path d="M1000,355 L1000,393" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="440" y="395" width="330" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="605.0" y="424.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#1b5e20">Build the test plan</text>
+<text x="605.0" y="441.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#1b5e20">tabs, buttons, matrix levels, slicers</text>
+<circle cx="443" cy="398" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="443" y="402.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">6</text>
+<path d="M818,430 L772,430" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="395" width="330" height="70" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="225.0" y="424.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">Write test_plan.csv</text>
+<text x="225.0" y="441.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">only with --plan; empty result column</text>
+<circle cx="63" cy="398" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="63" y="402.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">7</text>
+<path d="M438,430 L392,430" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<polygon points="605,500.0 720.0,545 605,590.0 490.0,545" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="605" y="548.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#5d4300">any finding?</text>
+<path d="M605,465 L605,498" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="60" y="515" width="330" height="60" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="225.0" y="539.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">Exit code 0</text>
+<text x="225.0" y="556.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">the plan is ready to click</text>
+<path d="M490,545 L392,545" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="429.4" y="521" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="440" y="533.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<rect x="850" y="515" width="330" height="60" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1015.0" y="539.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">Exit code 1</text>
+<text x="1015.0" y="556.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">a build step that runs it fails</text>
+<path d="M720,545 L848,545" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="770.1" y="521" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="784" y="533.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">yes</text>
+<text x="30" y="644" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Numbers 1 to 7 are the execution order. Dashed frame = one run of the command.</text>
+<text x="30" y="662" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">The plan is built even when there are findings, so the person who fixes the files sees the size of the click-through.</text>
+<text x="30" y="694" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="681" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="694" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="681" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="283.29999999999995" y="694" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="370.9" y="681" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="392.9" y="694" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<polygon points="507.4,680 516.4,689 507.4,698 498.4,689" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="521.4" y="694" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Decision (yes / no)</text></svg>

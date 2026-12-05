@@ -1,0 +1,235 @@
+# Promote a hotfix to QA or PROD by cherry-pick, with a release limited to ONE workspace folder.
+#
+# Started by hand (no trigger), with the stage, a change name and the hotfix commit ids. Three stages:
+#
+#   PREPARE  builds promote/<change>-to-<target branch> from the TARGET branch with only the listed commits
+#            (promote/build_promote_branch.py refuses any commit that touches a file outside allowedPaths),
+#            runs the pre-release check on it, pushes it and saves the pull request description.
+#            People then open the pull request into the target branch, review it and complete it with
+#            "Merge (no fast-forward)", so every "cherry picked from commit" line stays.
+#
+#   RELEASE  waits for the approval of the environment "<stage>-hotfix-release": the approver confirms the
+#            pull request is merged and the moment is right (no data run in progress). The job checks the
+#            merge really is on the target branch, runs the pre-release check again on the merged commit
+#            (with the live item list of the target workspace), saves the "before" totals and publishes the
+#            one workspace folder of release/release_scope.yml. Orchestration and models are not touched.
+#
+#   VERIFY   waits for the approval of the environment "<stage>-hotfix-verify": the approver confirms the
+#            first data run with the fix has finished. The job proves the compare script still finds its
+#            planted faults, saves the "after" totals and compares them with "before".
+#
+# Set up once in Azure DevOps (not in git):
+# - environments qa-hotfix-release, qa-hotfix-verify, prod-hotfix-release, prod-hotfix-verify, each with
+#   "Approvals and checks" > Approvals (an approval waits at most the timeout set there, up to 30 days);
+# - a branch policy on qa and prod: at least one reviewer who is not the author, no squash merge;
+# - the build service may create branches named promote/* (Repos > Security), and nothing else;
+# - variable groups vg-release-qa / vg-release-prod linked to Key Vault (sp-tenant-id, sp-app-id,
+#   sp-app-secret, gold-sql-endpoint, gold-database), and the service connection <service-connection>.
+
+name: hotfix_$(Date:yyyyMMdd)$(Rev:_r)
+
+trigger: none
+pr: none
+
+parameters:
+  - name: stage
+    displayName: Target stage
+    type: string
+    values: [QA, PROD]
+  - name: change
+    displayName: Change name (used in the branch name)
+    type: string
+  - name: commits
+    displayName: Hotfix commit ids from dev (space separated)
+    type: string
+  - name: allowedPaths
+    displayName: Folders the hotfix may touch (space separated, each ending in /)
+    type: string
+    default: 'fabric/process/'
+
+variables:
+  - name: targetBranch
+    value: ${{ lower(parameters.stage) }}
+  - name: promoteBranch
+    value: promote/${{ parameters.change }}-to-${{ lower(parameters.stage) }}
+  - group: vg-release-${{ lower(parameters.stage) }}
+
+stages:
+  # -------------------------------------------------------------------------
+  - stage: PREPARE
+    displayName: Build and check the promote branch
+    jobs:
+      - job: prepare
+        pool:
+          vmImage: windows-latest
+        steps:
+          # The whole history is needed: the script checks ancestry and cherry-picks
+          - checkout: self
+            fetchDepth: 0
+            persistCredentials: true
+
+          - task: UsePythonVersion@0
+            displayName: Use Python 3.10
+            inputs:
+              versionSpec: '3.10'
+
+          # Step 1: local branches for dev and the target (the agent checks out a detached commit)
+          - pwsh: |
+              git config user.name "Hotfix promotion pipeline"
+              git config user.email "noreply@example.com"
+              git branch --force dev origin/dev
+              git branch --force $(targetBranch) origin/$(targetBranch)
+            displayName: Local dev and target branches
+
+          # Step 2: the promote branch, with only the listed commits; refused if one touches anything else
+          - pwsh: |
+              $allow = "${{ parameters.allowedPaths }}".Split(" ", [StringSplitOptions]::RemoveEmptyEntries) | ForEach-Object { "--allow"; $_ }
+              python promote/build_promote_branch.py --change "${{ parameters.change }}" `
+                --commits "${{ parameters.commits }}" @allow `
+                --source-branch dev --target-branch $(targetBranch) --stage ${{ parameters.stage }} `
+                --pr-description "$(Build.ArtifactStagingDirectory)/pull_request.md"
+              if ($LASTEXITCODE -ne 0) { exit 1 }
+            displayName: Build the promote branch (cherry-pick -x)
+
+          # Step 3: what the scoped release WOULD publish from that branch; fails before anything is pushed
+          - pwsh: |
+              git switch $(promoteBranch)
+              python release/prerelease_check.py --stage ${{ parameters.stage }} --changed-from $(targetBranch)
+              if ($LASTEXITCODE -ne 0) { exit 1 }
+            displayName: Pre-release check on the promote branch
+
+          # Step 4: push the branch (never a force push); the pull request is opened by a person
+          - pwsh: git push origin "refs/heads/$(promoteBranch):refs/heads/$(promoteBranch)"
+            displayName: Push the promote branch
+
+          - publish: $(Build.ArtifactStagingDirectory)/pull_request.md
+            artifact: pull_request
+            displayName: Save the pull request description
+
+  # -------------------------------------------------------------------------
+  - stage: RELEASE
+    displayName: Scoped release (after approval)
+    dependsOn: PREPARE
+    jobs:
+      - deployment: release
+        displayName: Release one workspace folder to ${{ parameters.stage }}
+        environment: ${{ lower(parameters.stage) }}-hotfix-release
+        pool:
+          vmImage: windows-latest
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  fetchDepth: 0
+
+                - task: UsePythonVersion@0
+                  displayName: Use Python 3.10
+                  inputs:
+                    versionSpec: '3.10'
+
+                # Step 5: the pull request must be merged into the target branch
+                - pwsh: |
+                    git merge-base --is-ancestor origin/$(promoteBranch) origin/$(targetBranch)
+                    if ($LASTEXITCODE -ne 0) { Write-Error "$(promoteBranch) is not merged into $(targetBranch)"; exit 1 }
+                    git switch --detach origin/$(targetBranch)
+                  displayName: Check the pull request is merged
+
+                # Step 6: the items now in the target workspace (Fabric REST API), for the deletion check
+                - task: AzureCLI@2
+                  displayName: List the items of the target workspace
+                  inputs:
+                    azureSubscription: '<service-connection>'
+                    scriptType: pscore
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      $workspaceId = python release/release_scope.py ${{ parameters.stage }} workspace_id
+                      $token = az account get-access-token --resource https://api.fabric.microsoft.com --query accessToken -o tsv
+                      $items = Invoke-RestMethod -Uri "https://api.fabric.microsoft.com/v1/workspaces/$workspaceId/items" `
+                        -Headers @{ Authorization = "Bearer $token" }
+                      $items.value | ForEach-Object { @{ name = $_.displayName; type = $_.type } } |
+                        ConvertTo-Json -AsArray | Set-Content "$(Agent.TempDirectory)/target_items.json" -Encoding utf8
+
+                # Step 7: the pre-release check again, on the merged commit and with the live item list
+                - pwsh: |
+                    python release/prerelease_check.py --stage ${{ parameters.stage }} --changed-from HEAD^1 `
+                      --target-inventory "$(Agent.TempDirectory)/target_items.json"
+                    if ($LASTEXITCODE -ne 0) { exit 1 }
+                  displayName: Pre-release check on the merged commit
+
+                # Step 8: the "before" totals of the Gold table
+                - task: AzureCLI@2
+                  displayName: Save the totals before
+                  inputs:
+                    azureSubscription: '<service-connection>'
+                    scriptType: pscore
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      $token = az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv
+                      New-Item -ItemType Directory -Force "$(Build.ArtifactStagingDirectory)/totals" | Out-Null
+                      Invoke-Sqlcmd -ServerInstance "$(gold-sql-endpoint)" -Database "$(gold-database)" -AccessToken $token `
+                        -InputFile sql/totals_snapshot.sql -ErrorAction Stop |
+                        Export-Csv "$(Build.ArtifactStagingDirectory)/totals/before_totals.csv" -NoTypeInformation -Encoding utf8
+
+                - publish: $(Build.ArtifactStagingDirectory)/totals
+                  artifact: totals_before
+                  displayName: Keep the totals before
+
+                # Step 9: publish ONE workspace folder (release/release_scope.yml)
+                - pwsh: |
+                    python -m pip install fabric-cicd azure-identity
+                    python release/deploy_scoped.py --stage ${{ parameters.stage }}
+                    if ($LASTEXITCODE -ne 0) { exit 1 }
+                  displayName: Scoped release
+                  env:
+                    SP_TENANT_ID: $(sp-tenant-id)
+                    SP_APP_ID: $(sp-app-id)
+                    SP_APP_SECRET: $(sp-app-secret)
+
+  # -------------------------------------------------------------------------
+  - stage: VERIFY
+    displayName: Compare before and after (after the data run)
+    dependsOn: RELEASE
+    jobs:
+      - deployment: verify
+        displayName: Compare the totals of ${{ parameters.stage }}
+        environment: ${{ lower(parameters.stage) }}-hotfix-verify
+        pool:
+          vmImage: windows-latest
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                  fetchDepth: 1
+
+                - download: current
+                  artifact: totals_before
+                  displayName: Get the totals before
+
+                - task: UsePythonVersion@0
+                  displayName: Use Python 3.10
+                  inputs:
+                    versionSpec: '3.10'
+
+                # Step 10: a green comparison is worth something only if the check still finds faults
+                - pwsh: |
+                    python checks/compare_before_after.py --self-test
+                    if ($LASTEXITCODE -ne 0) { exit 1 }
+                  displayName: Self-test of the comparison (planted faults)
+
+                # Step 11: the "after" totals and the comparison
+                - task: AzureCLI@2
+                  displayName: Save the totals after and compare
+                  inputs:
+                    azureSubscription: '<service-connection>'
+                    scriptType: pscore
+                    scriptLocation: inlineScript
+                    inlineScript: |
+                      $token = az account get-access-token --resource https://database.windows.net/ --query accessToken -o tsv
+                      Invoke-Sqlcmd -ServerInstance "$(gold-sql-endpoint)" -Database "$(gold-database)" -AccessToken $token `
+                        -InputFile sql/totals_snapshot.sql -ErrorAction Stop |
+                        Export-Csv "$(Agent.TempDirectory)/after_totals.csv" -NoTypeInformation -Encoding utf8
+                      python checks/compare_before_after.py "$(Pipeline.Workspace)/totals_before/before_totals.csv" `
+                        "$(Agent.TempDirectory)/after_totals.csv"
+                      if ($LASTEXITCODE -ne 0) { exit 1 }

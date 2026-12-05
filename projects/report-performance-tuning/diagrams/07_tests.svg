@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="470" viewBox="0 0 1240 470"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="470" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">Tests: each module, what it proves and the fake data it uses</text>
+<rect x="40" y="60" width="240" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Module</text>
+<rect x="280" y="60" width="560" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">What it proves</text>
+<rect x="840" y="60" width="360" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="78" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Fake data</text>
+<rect x="40" y="93" width="240" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_perf_change_bands.py</text>
+<rect x="280" y="93" width="560" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">every value of a wide sweep lands in exactly one band per group;</text>
+<text x="288" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">limits included / excluded; 0 and blank in their own bands;</text>
+<text x="288" y="145" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">a gap, an overlap, a closed outer end, a missing zero band are refused</text>
+<rect x="840" y="93" width="360" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="111" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">data/stock_changes.csv (20 rows: limits,</text>
+<text x="848" y="128" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">0, no price, float noise, extremes)</text>
+<rect x="40" y="160" width="240" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_perf_export.py</text>
+<rect x="280" y="160" width="560" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the export structure; time per visual and DAX time; the real query</text>
+<text x="288" y="195" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(leaf-level filter measures) saved as .dax; ranges; cautious speed-up;</text>
+<text x="288" y="212" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">the same-moment check</text>
+<rect x="840" y="160" width="360" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="178" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">data/performance_analyzer/*.json</text>
+<text x="848" y="195" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(before x2, after x2, a day later)</text>
+<rect x="40" y="227" width="240" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="245" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_perf_figure_guard.py</text>
+<rect x="280" y="227" width="560" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="245" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">equal rows in another order pass; a changed figure, a lost or new</text>
+<text x="288" y="262" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">row, a key twice, other columns fail; blank vs 0 fails; the command</text>
+<text x="288" y="279" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">line refuses the speed-up when figures differ or were not checked</text>
+<rect x="840" y="227" width="360" height="67" fill="#ffffff" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="245" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">data/results/*.csv (before, after,</text>
+<text x="848" y="262" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">after with a planted regression)</text>
+<rect x="40" y="294" width="240" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="48" y="312" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#263238">test_perf_model.py</text>
+<rect x="280" y="294" width="560" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="288" y="312" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">every (before) measure has a fast twin; fast ones never call slow ones;</text>
+<text x="288" y="329" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">SUMMARIZE for units; the empty-combination guard; price before the check;</text>
+<text x="288" y="346" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">band tables without relationships</text>
+<rect x="840" y="294" width="360" height="67" fill="#f7f9fa" stroke="#b0bec5" stroke-width="1"/>
+<text x="848" y="312" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">fabric/sm_inventory.SemanticModel</text>
+<text x="848" y="329" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#263238">(the TMDL itself)</text>
+<text x="40" y="410.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Run:  .venv\Scripts\python -m pytest projects/report-performance-tuning/tests</text>
+<text x="40" y="427.5" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#37474f">Plain Python: no Spark session starts, so the whole suite runs in about a second.</text></svg>

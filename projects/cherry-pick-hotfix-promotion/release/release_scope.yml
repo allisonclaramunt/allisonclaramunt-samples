@@ -1,0 +1,51 @@
+# Release scope of a hotfix promotion: what ONE release may publish, per stage.
+#
+# A normal release publishes every workspace folder of the branch. A hotfix release publishes one
+# workspace folder only, so the other workspaces (orchestration with its schedules, semantic models)
+# keep exactly what they have, including any fix made there by hand since the last full release.
+#
+# Read by release/deploy_scoped.py (it turns each value into a fabric-cicd argument) and by
+# release/prerelease_check.py (it lists what WOULD be published before anything is).
+#
+# items_root:             folder that holds one subfolder per workspace (fabric/process, fabric/orchestrate, ...)
+# target_branch:          the stage's branch; the release runs on its newest commit
+# workspace_folder:       the ONLY workspace folder released; becomes fabric-cicd's repository_directory
+# workspace_id:           the stage's workspace for that folder (replace the all-zero IDs with yours)
+# environment:            the column of parameter.yml used for the stage values
+# item_types_in_scope:    fabric-cicd item_type_in_scope
+# folder_exclude_regex:   fabric-cicd folder_path_exclude_regex. fabric-cicd matches it against the item's
+#                         folder path WITH a leading slash ("/InDevelopment"), so "^InDevelopment/" excludes nothing
+# item_exclude_regex:     fabric-cicd item_name_exclude_regex; "^$" = nothing excluded (never an empty pattern)
+# items_to_include:       fabric-cicd items_to_include ("name.Type"); [] = every item of the folder that passes the filters
+# unpublish_orphans:      run unpublish_all_orphan_items after the publish; a hotfix release never deletes, so false
+# in_development_folders: folders whose items must never leave DEV; the pre-release check tests this by path,
+#                         independently of folder_exclude_regex, so a regex that matches nothing is caught
+# required_release_files: files the release reads from the branch; the release stops before publishing if one is missing
+
+items_root: fabric
+
+QA:
+  target_branch: qa
+  workspace_folder: process
+  workspace_id: "00000000-0000-0000-0000-0000000022b1"
+  environment: QA
+  item_types_in_scope: [Notebook, DataPipeline]
+  folder_exclude_regex: "^/InDevelopment(?:/|$)"
+  item_exclude_regex: "^$"
+  items_to_include: []
+  unpublish_orphans: false
+  in_development_folders: [InDevelopment]
+  required_release_files: [release/deploy_scoped.py, release/release_scope.yml, fabric/process/parameter.yml]
+
+PROD:
+  target_branch: prod
+  workspace_folder: process
+  workspace_id: "00000000-0000-0000-0000-0000000022c1"
+  environment: PROD
+  item_types_in_scope: [Notebook, DataPipeline]
+  folder_exclude_regex: "^/InDevelopment(?:/|$)"
+  item_exclude_regex: "^$"
+  items_to_include: []
+  unpublish_orphans: false
+  in_development_folders: [InDevelopment]
+  required_release_files: [release/deploy_scoped.py, release/release_scope.yml, fabric/process/parameter.yml]

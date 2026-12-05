@@ -1,0 +1,31 @@
+/// One row per work centre (CRHD.ARBPL) with its group.
+table dim_work_centre
+
+	column work_centre_key
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: work_centre_key
+
+	column work_centre
+		dataType: string
+		summarizeBy: none
+		sourceColumn: work_centre
+
+	column work_centre_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: work_centre_name
+
+	column work_centre_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: work_centre_group
+
+	partition dim_work_centre = entity
+		mode: directLake
+		source
+			entityName: dim_work_centre
+			schemaName: gold
+			expressionSource: DatabaseQuery

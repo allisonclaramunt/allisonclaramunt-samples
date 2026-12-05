@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="678" viewBox="0 0 1240 678"><defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#455a64"/></marker></defs><rect width="1240" height="678" fill="#ffffff"/><text x="620.0" y="30" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="20" font-weight="700" fill="#263238">prerelease_check.py: what WOULD be published, tested two independent ways</text>
+<rect x="35" y="80" width="210" height="95" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="140.0" y="112.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">Items of the folder</text>
+<text x="140.0" y="130.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">every .platform under</text>
+<text x="140.0" y="147.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">fabric/&lt;workspace_folder&gt;</text>
+<circle cx="38" cy="83" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="38" y="87.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">1</text>
+<path d="M245,127 L273,127" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="275" y="80" width="210" height="95" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="380.0" y="121.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">Item type in scope?</text>
+<text x="380.0" y="139.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">item_types_in_scope</text>
+<circle cx="278" cy="83" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="278" y="87.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">2</text>
+<path d="M485,127 L513,127" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="515" y="80" width="210" height="95" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="620.0" y="121.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">Named item?</text>
+<text x="620.0" y="139.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">items_to_include (if set)</text>
+<circle cx="518" cy="83" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="518" y="87.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">3</text>
+<path d="M725,127 L753,127" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="755" y="80" width="210" height="95" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="860.0" y="121.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">Name excluded?</text>
+<text x="860.0" y="139.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">item_exclude_regex</text>
+<circle cx="758" cy="83" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="758" y="87.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4</text>
+<path d="M965,127 L993,127" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="995" y="80" width="210" height="95" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="1100.0" y="112.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">Folder excluded?</text>
+<text x="1100.0" y="130.25" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">folder_exclude_regex on</text>
+<text x="1100.0" y="147.75" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">the path with a leading /</text>
+<circle cx="998" cy="83" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="998" y="87.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">5</text>
+<rect x="515" y="230" width="330" height="80" rx="8" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="680.0" y="264.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#0d3c78">WOULD PUBLISH</text>
+<text x="680.0" y="281.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#0d3c78">the list printed before anything runs</text>
+<path d="M1100,175 L1100,270 L847,270" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="1104" y="207" width="34.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="1108" y="219.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">kept</text>
+<rect x="35" y="230" width="330" height="80" rx="8" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="200.0" y="264.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#263238">LEFT OUT</text>
+<text x="200.0" y="281.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#263238">printed with the reason of each item</text>
+<path d="M380,175 L380,205 L200,205 L200,228" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="259.6" y="181" width="60.8" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="290" y="193.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">filtered</text>
+<polygon points="680,345.0 845.0,395 680,445.0 515.0,395" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="680" y="390.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d4300">In an in-development folder?</text>
+<text x="680" y="406.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#5d4300">tested by PATH, not by pattern</text>
+<path d="M680,310 L680,343" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="684" y="312" width="67.4" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="688" y="324.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">each item</text>
+<rect x="980" y="360" width="230" height="70" rx="8" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="1095.0" y="389.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#8e1b1b">FAIL</text>
+<text x="1095.0" y="406.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#8e1b1b">the pattern missed it</text>
+<defs><marker id="arrow_red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#c62828"/></marker></defs>
+<path d="M845,395 L978,395" fill="none" stroke="#c62828" stroke-width="1.6" marker-end="url(#arrow_red)"/>
+<rect x="896.1" y="371" width="27.799999999999997" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="910" y="383.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#c62828">yes</text>
+<rect x="520" y="480" width="320" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="680.0" y="509.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="700" fill="#1b5e20">Other rules</text>
+<text x="680.0" y="526.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">hotfix files carried, no deletions,</text>
+<circle cx="523" cy="483" r="12" fill="#37474f" stroke="#ffffff" stroke-width="1.5"/>
+<text x="523" y="487.5" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">6</text>
+<text x="680" y="542.0" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" font-weight="400" fill="#1b5e20">release files present</text>
+<path d="M680,445 L680,478" fill="none" stroke="#455a64" stroke-width="1.6" marker-end="url(#arrow)"/>
+<rect x="684" y="448" width="21.2" height="16" fill="#ffffff" opacity="0.92"/>
+<text x="688" y="460.0" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" font-weight="400" fill="#455a64">no</text>
+<rect x="35" y="360" width="190" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="43" y="378" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Folder pattern</text>
+<rect x="225" y="360" width="170" height="33" fill="#37474f" stroke="#b0bec5" stroke-width="1"/>
+<text x="233" y="378" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#ffffff">&quot;/InDevelopment&quot;</text>
+<rect x="35" y="393" width="190" height="33" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="43" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#8e1b1b">^InDevelopment/</text>
+<rect x="225" y="393" width="170" height="33" fill="#ffebee" stroke="#b0bec5" stroke-width="1"/>
+<text x="233" y="411" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#8e1b1b">no match: published</text>
+<rect x="35" y="426" width="190" height="33" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="43" y="444" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#0d3c78">^/InDevelopment(?:/|$)</text>
+<rect x="225" y="426" width="170" height="33" fill="#e3f2fd" stroke="#b0bec5" stroke-width="1"/>
+<text x="233" y="444" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#0d3c78">match: left out</text>
+<text x="35" y="484" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Why two tests: a pattern written</text>
+<text x="35" y="501" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">without the leading slash matches</text>
+<text x="35" y="518" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">nothing, and every draft would go.</text>
+<text x="35" y="535" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">The path test catches it here.</text>
+<text x="30" y="600" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Execution order: 1 to 5 are the filters fabric-cicd applies, in its order; then the path test per item; then 6.</text>
+<text x="30" y="658" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="700" fill="#37474f">Colours:</text>
+<rect x="95" y="645" width="16" height="16" rx="3" fill="#e8f5e9" stroke="#2e7d32" stroke-width="1.6"/>
+<text x="117" y="658" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Built in this project</text>
+<rect x="261.29999999999995" y="645" width="16" height="16" rx="3" fill="#eceff1" stroke="#546e7a" stroke-width="1.6"/>
+<text x="283.29999999999995" y="658" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Source or platform item</text>
+<rect x="440.19999999999993" y="645" width="16" height="16" rx="3" fill="#ffebee" stroke="#c62828" stroke-width="1.6"/>
+<text x="462.19999999999993" y="658" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Failure path</text>
+<rect x="549.8" y="645" width="16" height="16" rx="3" fill="#e3f2fd" stroke="#1565c0" stroke-width="1.6"/>
+<text x="571.8" y="658" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Result / output</text>
+<polygon points="686.3,644 695.3,653 686.3,662 677.3,653" fill="#fffde7" stroke="#f9a825" stroke-width="1.6"/>
+<text x="700.3" y="658" text-anchor="start" font-family="Segoe UI, Arial, sans-serif" font-size="12" font-weight="400" fill="#37474f">Decision (yes / no)</text></svg>

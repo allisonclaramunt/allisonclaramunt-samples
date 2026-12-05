@@ -1,0 +1,31 @@
+/// One row per material (MARA.MATNR) with its product group.
+table dim_material
+
+	column material_key
+		dataType: string
+		isHidden
+		isKey
+		summarizeBy: none
+		sourceColumn: material_key
+
+	column material
+		dataType: string
+		summarizeBy: none
+		sourceColumn: material
+
+	column material_name
+		dataType: string
+		summarizeBy: none
+		sourceColumn: material_name
+
+	column product_group
+		dataType: string
+		summarizeBy: none
+		sourceColumn: product_group
+
+	partition dim_material = entity
+		mode: directLake
+		source
+			entityName: dim_material
+			schemaName: gold
+			expressionSource: DatabaseQuery
