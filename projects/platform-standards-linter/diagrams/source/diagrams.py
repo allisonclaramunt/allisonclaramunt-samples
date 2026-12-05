@@ -140,6 +140,24 @@ def finish(s, name, notes):
 # 01 Governance loop
 # ---------------------------------------------------------------------------
 
+def draw_at_a_glance():
+    """00_at_a_glance.svg: the idea in one line - one rule book, two ways to check it, a lesson becomes a rule."""
+    s = Svg(1240, 380, "One rule book for a shared platform, checked two ways")
+    card(s, 40, 120, 250, 110, ["1. One rule book", "28 rules every team follows,", "e.g. names, keys,", "data-quality checks"], kind="new")
+    card(s, 370, 70, 330, 90, ["2a. Checked by a tool", "6 rules a machine can check,", "on every change"], kind="new")
+    card(s, 370, 190, 330, 90, ["2b. Checked in a review", "22 rules that need judgement,", "with one checklist"], kind="actor", person=True)
+    card(s, 780, 120, 240, 110, ["3. Fixed before release", "each finding is fixed", "and checked again"], kind="ok")
+    s.arrow([(290, 160), (330, 160), (330, 115), (368, 115)])
+    s.arrow([(290, 190), (330, 190), (330, 235), (368, 235)])
+    s.arrow([(700, 115), (740, 115), (740, 160), (778, 160)])
+    s.arrow([(700, 235), (740, 235), (740, 190), (778, 190)])
+    card(s, 1060, 120, 150, 110, ["Release", "to test, then", "production"], kind="ok")
+    s.arrow([(1020, 175), (1058, 175)])
+    s.arrow([(900, 230), (900, 320), (165, 320), (165, 232)], dashed=True,
+            label="a problem found in shared code becomes a new or sharper rule", label_at=(532, 312))
+    finish(s, "00_at_a_glance.svg", ["Steps 1 to 3 in order. The full loop, step by step, is in section 3."])
+
+
 def draw_governance_loop():
     s = Svg(WIDTH, 690, "Platform standards: written rules, two ways to check them, and a loop back")
 
@@ -616,6 +634,7 @@ def draw_rule_checks():
 
 
 if __name__ == "__main__":
+    draw_at_a_glance()
     draw_governance_loop()
     draw_linter_run()
     draw_review_example()

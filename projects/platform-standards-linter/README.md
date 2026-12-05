@@ -1,22 +1,19 @@
-# Platform standards, a linter, a shared-code fix and reviews
+# Platform standards: one rule book, checked by a tool and in review
 
 From my work: rebuilt from the platform standards I wrote for a shared Fabric platform at a manufacturer: one written set of architecture rules, put into practice through shared-code fixes and reviews of new builds.
 
 Client code and data are confidential, so every name, number and row here is invented.
 
-One written set of rules for a shared Microsoft Fabric platform, checked by a linter and by a review, with a loop back that sharpens a rule each time a review improves shared code.
-
-A Fabric platform shared by several data products gets one written set of rules. The rules that a machine can check run in a linter on every change; the rest are checked in a review with a fixed checklist. When a review finds a defect in shared code, the fix is additive and the rule gets sharper.
-
-The same loop as a Mermaid chart: [diagram.md](diagram.md).
+**What it is for:** when several teams build on the same Fabric platform, everything stays consistent only if they follow the same rules. This project shows the rule book, a tool that checks the rules a machine can check on every change, and a review checklist for the rules that need a person.
 
 ## 1 At a glance
 
-![Governance loop](diagrams/01_governance_loop.svg)
+![One rule book, checked two ways](diagrams/00_at_a_glance.svg)
 
-- **One source of truth.** [standards/architecture_rules.md](standards/architecture_rules.md) holds 28 rules in 8 areas; each rule says whether the linter (6 `automated`) or a reviewer (22 `review`) checks it.
-- **Two ways to check.** [tools/lint_platform.py](tools/lint_platform.py) on every change; a person with [reviews/review_checklist.md](reviews/review_checklist.md) for the rest.
-- **Fixes feed the rules.** A defect in shared code becomes an additive fix and a new or sharper rule (CFG-04, ORC-01).
+- **One rule book.** [standards/architecture_rules.md](standards/architecture_rules.md) holds 28 rules in 8 areas, for example: names follow one pattern, every Gold table has a data-quality check, no environment ID is written into an item, Bronze keeps every source row.
+- **Checked two ways.** 6 rules are checked by a tool, [tools/lint_platform.py](tools/lint_platform.py), on every change. The other 22 need judgement, so a reviewer checks them with one checklist, [reviews/review_checklist.md](reviews/review_checklist.md).
+- **Fixed before release.** Every finding names the rule, the file and the line, and is fixed before the change goes to test and production.
+- **Lessons become rules.** When a review finds a problem in shared code, the fix only adds (nothing existing changes), and the rule book gets a new or sharper rule, so the same problem cannot come back.
 
 ## 2 Architecture
 
@@ -28,12 +25,14 @@ The same loop as a Mermaid chart: [diagram.md](diagram.md).
 
 ## 3 How a run works
 
+![The full loop, step by step](diagrams/01_governance_loop.svg)
+
+- **The full loop:** the rule book (1) feeds the tool (2) and the review (3); their findings (4) block or release the change; a problem in shared code gets an additive fix (5) and a sharper rule (6). The same loop as a Mermaid chart: [diagram.md](diagram.md).
+
 ![Linter run](diagrams/02_linter_run.svg)
 
 - **Six checks in order**, one function per automated rule, run by `lint_workspace`. Every check adds its findings; none stops the run.
 - **Output:** one line per finding, `rule ID file:line message`, sorted by file, line and rule ID, then `Findings: <count>`. Exit code 1 when there is any finding.
-- **The planted ID.** The stored bad export holds the marker `@@HARDCODED_ID@@` instead of a hard-coded GUID, because the repository's own push scan blocks every GUID that is not an all-zero placeholder: the same rule as DEP-01. The tests copy the export and plant a made-up GUID in the copy. Run on the stored copy, the linter reports every planted violation except DEP-01.
-
 Run it from this folder (exit code 1 when there are findings):
 
 ```
@@ -85,6 +84,7 @@ LAY-04 fabric/sm_sales.SemanticModel/definition/tables/fact_sales_order.tmdl:22 
 
 - **pytest, pure Python** (no Spark): five modules, each with its own fake data.
 - **The stored exports are the main fixture:** the bad one gives exactly the planted violations, the clean one none.
+- **The hard-coded ID is planted by the test.** The stored bad export holds a marker instead of a real-looking GUID, because this repository's own scan blocks any GUID that is not an all-zero placeholder (the same rule the linter checks). The test copies the export and plants a made-up GUID in the copy.
 - **The T-SQL is not executed:** its logic is played by `sql/column_map.py`, and its text is checked (both drivers read, never an update or a delete).
 
 Run from the repository root (Python 3.8 venv with pytest):
